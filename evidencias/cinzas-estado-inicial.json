@@ -1,0 +1,33 @@
+{
+  "pid": 27032,
+  "creation_filetime": 134425540617338203,
+  "image_path": "C:\\Users\\Marcos Eduardo\\Documents\\The Classic PW 1.8.7\\x64\\elementclient_64_beta.exe",
+  "sha256": "64aa608360362ec6db58d03fb35c4ef78ced4d61b4c11c5a046d17ba55373558",
+  "architecture": "AMD64",
+  "base": "0x140000000",
+  "image_size": 31502336,
+  "game": "0x141c43390",
+  "run": "0x1a0dd610",
+  "host": "0x864b71c0",
+  "player_id": 10880,
+  "character_name": "Coitadinho",
+  "ui_state": "0x33832c0",
+  "ui": "0xd323ffb0",
+  "captured_utc": "2026-12-24T19:11:12.332679+00:00",
+  "window": {
+    "hwnd": 3540094,
+    "minimized": false,
+    "rect": [
+      -8,
+      -31,
+      1928,
+      1040
+    ],
+    "client_size": [
+      1920,
+      1032
+    ]
+  },
+  "mechanism": "OpenProcess(0x1010) + ReadProcessMemory; sem entrada, escrita ou chamada remota.",
+  "screenshot": "evidencias\\cinzas-estado-inicial.png"
+}

@@ -1,0 +1,26 @@
+[
+  {
+    "candidate": "0x1405f8240",
+    "entry": "0x1405f8240",
+    "end": "0x1405f8274",
+    "reason": "M?todo virtual observado na inst?ncia real Win_ShopItemList; limites PE .pdata"
+  },
+  {
+    "candidate": "0x1405f9030",
+    "entry": "0x1405f9030",
+    "end": "0x1405f9450",
+    "reason": "M?todo virtual observado na inst?ncia real Win_ShopItemList; limites PE .pdata"
+  },
+  {
+    "candidate": "0x1405f96b0",
+    "entry": "0x1405f96b0",
+    "end": "0x1405f9929",
+    "reason": "M?todo virtual observado na inst?ncia real Win_ShopItemList; limites PE .pdata"
+  },
+  {
+    "candidate": "0x1405f9630",
+    "entry": "0x1405f9630",
+    "end": "0x1405f96ab",
+    "reason": "M?todo virtual observado na inst?ncia real Win_ShopItemList; limites PE .pdata"
+  }
+]

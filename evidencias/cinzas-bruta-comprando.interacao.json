@@ -1,0 +1,40 @@
+{
+  "started_utc": "2026-12-24T19:13:05.353948+00:00",
+  "events": [
+    {
+      "utc": "2026-12-24T19:13:05.983823+00:00",
+      "kind": "single_tab_click_prepared",
+      "control": "Rdo_Buy",
+      "position_client": [
+        1574,
+        399
+      ],
+      "pid": 27032,
+      "hwnd": 3540094,
+      "mechanism": "Mensagens normais de mouse ao HWND; sem chamada remota ou escrita de memória."
+    },
+    {
+      "utc": "2026-12-24T19:13:05.999902+00:00",
+      "kind": "message_delivered",
+      "message": "0x200"
+    },
+    {
+      "utc": "2026-12-24T19:13:06.059684+00:00",
+      "kind": "message_delivered",
+      "message": "0x201"
+    },
+    {
+      "utc": "2026-12-24T19:13:06.120765+00:00",
+      "kind": "message_delivered",
+      "message": "0x202"
+    },
+    {
+      "utc": "2026-12-24T19:13:06.637351+00:00",
+      "kind": "page_read",
+      "side": "comprando",
+      "offers": 3,
+      "minimum": 1,
+      "maximum": 950000
+    }
+  ]
+}

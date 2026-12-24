@@ -1,0 +1,40 @@
+2026-12-24 15:44:59 INFO  (LoggingInitialization) Using log config file: jar:file:/C:/Users/Marcos%20Eduardo/Desktop/Programas%20PW/Ferramentas/Ghidra/investigation/tools/ghidra_11.0.3_PUBLIC/Ghidra/Framework/Generic/lib/Generic.jar!/generic.log4j.xml  
+2026-12-24 15:44:59 INFO  (LoggingInitialization) Using log file: C:\Users\Marcos Eduardo\Desktop\Programas PW\Projetos\PerfectWorldConsiguinacao\evidencias\ghidra-loja-normal.log  
+2026-12-24 15:44:59 INFO  (Preferences) Loading user preferences: C:\Users\Marcos Eduardo\Desktop\Programas PW\Projetos\PerfectWorldConsiguinacao\investigacao\ghidra-cache\.ghidra\.ghidra_11.0.3_PUBLIC\preferences  
+2026-12-24 15:44:59 INFO  (ClassSearcher) Searching for classes...  
+2026-12-24 15:45:01 INFO  (ClassSearcher) Class search complete (1406 ms)  
+2026-12-24 15:45:01 INFO  (SSLContextInitializer) Initializing SSL Context  
+2026-12-24 15:45:01 INFO  (SecureRandomFactory) Initializing Random Number Generator...  
+2026-12-24 15:45:01 INFO  (SecureRandomFactory) Random Number Generator initialization complete: SHA1PRNG  
+2026-12-24 15:45:01 INFO  (ApplicationTrustManagerFactory) Trust manager disabled, cacerts have not been set  
+2026-12-24 15:45:01 INFO  (HeadlessAnalyzer) HEADLESS Script Paths:
+    C:\Users\Marcos Eduardo\Desktop\Programas PW\Ferramentas\Ghidra\investigation\tools\ghidra_11.0.3_PUBLIC\Ghidra\Features\GnuDemangler\ghidra_scripts
+    C:\Users\Marcos Eduardo\Desktop\Programas PW\Ferramentas\Ghidra\investigation\tools\ghidra_11.0.3_PUBLIC\Ghidra\Features\FileFormats\ghidra_scripts
+    C:\Users\Marcos Eduardo\Desktop\Programas PW\Ferramentas\Ghidra\investigation\tools\ghidra_11.0.3_PUBLIC\Ghidra\Processors\Atmel\ghidra_scripts
+    C:\Users\Marcos Eduardo\Desktop\Programas PW\Ferramentas\Ghidra\investigation\tools\ghidra_11.0.3_PUBLIC\Ghidra\Features\Decompiler\ghidra_scripts
+    C:\Users\Marcos Eduardo\Desktop\Programas PW\Ferramentas\Ghidra\investigation\tools\ghidra_11.0.3_PUBLIC\Ghidra\Features\BytePatterns\ghidra_scripts
+    C:\Users\Marcos Eduardo\Desktop\Programas PW\Ferramentas\Ghidra\investigation\tools\ghidra_11.0.3_PUBLIC\Ghidra\Debug\Debugger\ghidra_scripts
+    C:\Users\Marcos Eduardo\Desktop\Programas PW\Ferramentas\Ghidra\investigation\tools\ghidra_11.0.3_PUBLIC\Ghidra\Features\Python\ghidra_scripts
+    C:\Users\Marcos Eduardo\Desktop\Programas PW\Ferramentas\Ghidra\investigation\tools\ghidra_11.0.3_PUBLIC\Ghidra\Features\PDB\ghidra_scripts
+    C:\Users\Marcos Eduardo\Desktop\Programas PW\Ferramentas\Ghidra\investigation\tools\ghidra_11.0.3_PUBLIC\Ghidra\Features\MicrosoftCodeAnalyzer\ghidra_scripts
+    C:\Users\Marcos Eduardo\Desktop\Programas PW\Ferramentas\Ghidra\investigation\tools\ghidra_11.0.3_PUBLIC\Ghidra\Features\SystemEmulation\ghidra_scripts
+    C:\Users\Marcos Eduardo\Desktop\Programas PW\Ferramentas\Ghidra\investigation\tools\ghidra_11.0.3_PUBLIC\Ghidra\Features\BSim\ghidra_scripts
+    C:\Users\Marcos Eduardo\Desktop\Programas PW\Ferramentas\Ghidra\investigation\tools\ghidra_11.0.3_PUBLIC\Ghidra\Processors\PIC\ghidra_scripts
+    C:\Users\Marcos Eduardo\Desktop\Programas PW\Ferramentas\Ghidra\investigation\tools\ghidra_11.0.3_PUBLIC\Ghidra\Processors\JVM\ghidra_scripts
+    C:\Users\Marcos Eduardo\Desktop\Programas PW\Ferramentas\Ghidra\investigation\tools\ghidra_11.0.3_PUBLIC\Ghidra\Debug\Debugger-agent-dbgmodel-traceloader\ghidra_scripts
+    C:\Users\Marcos Eduardo\Desktop\Programas PW\Ferramentas\Ghidra\investigation\tools\ghidra_11.0.3_PUBLIC\Ghidra\Processors\8051\ghidra_scripts
+    C:\Users\Marcos Eduardo\.codex\skills\automacao-windows-ghidra\scripts
+    C:\Users\Marcos Eduardo\Desktop\Programas PW\Ferramentas\Ghidra\investigation\tools\ghidra_11.0.3_PUBLIC\Ghidra\Debug\Debugger-rmi-trace\ghidra_scripts
+    C:\Users\Marcos Eduardo\Desktop\Programas PW\Ferramentas\Ghidra\investigation\tools\ghidra_11.0.3_PUBLIC\Ghidra\Features\VersionTracking\ghidra_scripts
+    C:\Users\Marcos Eduardo\Desktop\Programas PW\Ferramentas\Ghidra\investigation\tools\ghidra_11.0.3_PUBLIC\Ghidra\Processors\DATA\ghidra_scripts
+    C:\Users\Marcos Eduardo\Desktop\Programas PW\Ferramentas\Ghidra\investigation\tools\ghidra_11.0.3_PUBLIC\Ghidra\Debug\Debugger-agent-frida\ghidra_scripts
+    C:\Users\Marcos Eduardo\Desktop\Programas PW\Ferramentas\Ghidra\investigation\tools\ghidra_11.0.3_PUBLIC\Ghidra\Features\Base\ghidra_scripts
+    C:\Users\Marcos Eduardo\Desktop\Programas PW\Ferramentas\Ghidra\investigation\tools\ghidra_11.0.3_PUBLIC\Ghidra\Features\FunctionID\ghidra_scripts  
+2026-12-24 15:45:01 INFO  (HeadlessAnalyzer) HEADLESS: execution starts  
+2026-12-24 15:45:01 INFO  (HeadlessAnalyzer) Opening existing project: C:\Users\Marcos Eduardo\Desktop\Programas PW\Projetos\Perfect World Conduite\investigacao\ghidra\ConduitStatic  
+2026-12-24 15:45:01 INFO  (HeadlessProject) Opening project: C:\Users\Marcos Eduardo\Desktop\Programas PW\Projetos\Perfect World Conduite\investigacao\ghidra\ConduitStatic  
+2026-12-24 15:45:04 INFO  (HeadlessAnalyzer) REPORT: Processing project file: /elementclient_64.exe  
+2026-12-24 15:45:07 INFO  (HeadlessAnalyzer) SCRIPT: C:\Users\Marcos Eduardo\.codex\skills\automacao-windows-ghidra\scripts\ExportAutomationEvidence.java  
+2026-12-24 15:45:07 INFO  (GhidraScript) ExportAutomationEvidence.java> EXPORTED 2 existing functions to C:\Users\Marcos Eduardo\Desktop\Programas PW\Projetos\PerfectWorldConsiguinacao\evidencias\ghidra-loja-normal  
+2026-12-24 15:45:07 DEBUG (DefaultProjectData) Closing ProjectData: C:\Users\Marcos Eduardo\Desktop\Programas PW\Projetos\Perfect World Conduite\investigacao\ghidra\ConduitStatic.rep  
+2026-12-24 15:45:07 DEBUG (DefaultProjectData) Disposing ProjectData: C:\Users\Marcos Eduardo\Desktop\Programas PW\Projetos\Perfect World Conduite\investigacao\ghidra\ConduitStatic.rep  

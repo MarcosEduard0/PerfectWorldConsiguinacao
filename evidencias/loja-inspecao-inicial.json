@@ -1,0 +1,314 @@
+{
+  "identity": {
+    "pid": 27032,
+    "creation_filetime": 134425540617338203,
+    "image_path": "C:\\Users\\Marcos Eduardo\\Documents\\The Classic PW 1.8.7\\x64\\elementclient_64_beta.exe",
+    "sha256": "64aa608360362ec6db58d03fb35c4ef78ced4d61b4c11c5a046d17ba55373558",
+    "architecture": "AMD64",
+    "base": "0x140000000",
+    "image_size": 31502336,
+    "game": "0x141c43390",
+    "run": "0x1a0dd610",
+    "host": "0x864b71c0",
+    "player_id": 10880,
+    "character_name": "Coitadinho",
+    "ui_state": "0x33832c0",
+    "ui": "0xd323ffb0"
+  },
+  "dialog": {
+    "address": "0xb4a55b70",
+    "name": "Win_ShopItemList",
+    "vtable_rva": "0x14a2e18",
+    "position": [
+      1092,
+      303
+    ],
+    "virtual_methods": [
+      "0x1405f8650",
+      "0x1405f8640",
+      "0x1411722c0",
+      "0x14115eb80",
+      "0x1411601c0",
+      "0x1405d9270",
+      "0x141172c40",
+      "0x140776d90",
+      "0x141162a10",
+      "0x1403a3730",
+      "0x1411604d0",
+      "0x141159140",
+      "0x141159ef0",
+      "0x14115b730",
+      "0x1411602b0",
+      "0x14115ab00",
+      "0x1411601b0",
+      "0x1402e3b20",
+      "0x141164010",
+      "0x14115bdf0",
+      "0x1405f8240",
+      "0x141162820",
+      "0x141159820",
+      "0x14115dcb0",
+      "0x1405f9030",
+      "0x1402e4240",
+      "0x1405f96b0",
+      "0x1405f9630",
+      "0x1405f9010",
+      "0x1402e3a10",
+      "0x1403a3620",
+      "0x1403a31b0",
+      "0x141159da0",
+      "0x1411653e0",
+      "0x141172a00",
+      "0x1407760f0",
+      "0x1402e3b30",
+      "0x1402e3b40",
+      "0x1402e3b50",
+      "0x1403a36a0"
+    ]
+  },
+  "controls": [
+    {
+      "name": "Edt_Search",
+      "address": "0x89455360",
+      "vtable_rva": "0x1658968",
+      "enabled": 1,
+      "geometry": [
+        22,
+        45,
+        260,
+        23
+      ],
+      "texts": [
+        {
+          "offset": "0xe8",
+          "pointer": "0x16adef42c",
+          "wide": false,
+          "text": "M"
+        },
+        {
+          "offset": "0xe8",
+          "pointer": "0x16adef42c",
+          "wide": true,
+          "text": "Morte"
+        }
+      ]
+    },
+    {
+      "name": "Btn_Search",
+      "address": "0xa313e2a0",
+      "vtable_rva": "0x1656320",
+      "enabled": 1,
+      "geometry": [
+        286,
+        45,
+        113,
+        24
+      ],
+      "texts": [
+        {
+          "offset": "0x38",
+          "pointer": "0xb7c230fc",
+          "wide": false,
+          "text": "SFX\\Interface\\ClickB.wav"
+        },
+        {
+          "offset": "0xe8",
+          "pointer": "0xac9cbd6c",
+          "wide": false,
+          "text": "P"
+        },
+        {
+          "offset": "0xe8",
+          "pointer": "0xac9cbd6c",
+          "wide": true,
+          "text": "Pesquisar Item"
+        }
+      ]
+    },
+    {
+      "name": "Btn_PageUp",
+      "address": "0xa313e060",
+      "vtable_rva": "0x1656320",
+      "enabled": 1,
+      "geometry": [
+        331,
+        467,
+        87,
+        24
+      ],
+      "texts": [
+        {
+          "offset": "0x38",
+          "pointer": "0xc33ba22c",
+          "wide": false,
+          "text": "SFX\\Interface\\ClickB.wav"
+        },
+        {
+          "offset": "0xe8",
+          "pointer": "0xac9cb90c",
+          "wide": false,
+          "text": "A"
+        },
+        {
+          "offset": "0xe8",
+          "pointer": "0xac9cb90c",
+          "wide": true,
+          "text": "Anterior"
+        }
+      ]
+    },
+    {
+      "name": "Btn_PageDown",
+      "address": "0xa313de20",
+      "vtable_rva": "0x1656320",
+      "enabled": 1,
+      "geometry": [
+        428,
+        467,
+        87,
+        24
+      ],
+      "texts": [
+        {
+          "offset": "0x38",
+          "pointer": "0xc33b4f6c",
+          "wide": false,
+          "text": "SFX\\Interface\\ClickB.wav"
+        },
+        {
+          "offset": "0xe8",
+          "pointer": "0xac9cb5ec",
+          "wide": false,
+          "text": "P"
+        },
+        {
+          "offset": "0xe8",
+          "pointer": "0xac9cb5ec",
+          "wide": true,
+          "text": "Próximo"
+        }
+      ]
+    },
+    {
+      "name": "Rdo_Sell",
+      "address": "0x2efa540",
+      "vtable_rva": "0x1654d38",
+      "enabled": 1,
+      "geometry": [
+        361,
+        81,
+        80,
+        30
+      ],
+      "texts": [
+        {
+          "offset": "0xe8",
+          "pointer": "0xac9d4a0c",
+          "wide": false,
+          "text": "V"
+        },
+        {
+          "offset": "0xe8",
+          "pointer": "0xac9d4a0c",
+          "wide": true,
+          "text": "Vendendo"
+        }
+      ]
+    },
+    {
+      "name": "Rdo_Buy",
+      "address": "0x2efa750",
+      "vtable_rva": "0x1654d38",
+      "enabled": 1,
+      "geometry": [
+        442,
+        81,
+        80,
+        30
+      ],
+      "texts": [
+        {
+          "offset": "0xe8",
+          "pointer": "0xac9d4c8c",
+          "wide": false,
+          "text": "C"
+        },
+        {
+          "offset": "0xe8",
+          "pointer": "0xac9d4c8c",
+          "wide": true,
+          "text": "Comprando"
+        }
+      ]
+    },
+    {
+      "name": "Lbl_Name1",
+      "address": "0x894b9c40",
+      "vtable_rva": "0x1655c78",
+      "enabled": 1,
+      "geometry": [
+        60,
+        106,
+        0,
+        0
+      ],
+      "texts": [
+        {
+          "offset": "0xe8",
+          "pointer": "0xa2ff50c3c",
+          "wide": false,
+          "text": "M"
+        },
+        {
+          "offset": "0xe8",
+          "pointer": "0xa2ff50c3c",
+          "wide": true,
+          "text": "Morte do Demônio Ancião Bruto"
+        }
+      ]
+    },
+    {
+      "name": "Lbl_Price1",
+      "error": "Lbl_Price1"
+    },
+    {
+      "name": "Lbl_Name2",
+      "address": "0x953e12e0",
+      "vtable_rva": "0x1655c78",
+      "enabled": 1,
+      "geometry": [
+        314,
+        106,
+        0,
+        0
+      ],
+      "texts": [
+        {
+          "offset": "0xe8",
+          "pointer": "0x98e6df29c",
+          "wide": false,
+          "text": "M"
+        },
+        {
+          "offset": "0xe8",
+          "pointer": "0x98e6df29c",
+          "wide": true,
+          "text": "Morte do Demônio Ancião Bruto"
+        }
+      ]
+    },
+    {
+      "name": "Lbl_Price2",
+      "error": "Lbl_Price2"
+    },
+    {
+      "name": "Img_Item1",
+      "error": "Img_Item1"
+    },
+    {
+      "name": "Img_Item2",
+      "error": "Img_Item2"
+    }
+  ],
+  "captured_utc": "2026-12-24T18:44:29.807587+00:00"
+}

@@ -1,0 +1,196 @@
+{
+  "identity": {
+    "pid": 27032,
+    "creation_filetime": 134425540617338203,
+    "image_path": "C:\\Users\\Marcos Eduardo\\Documents\\The Classic PW 1.8.7\\x64\\elementclient_64_beta.exe",
+    "sha256": "64aa608360362ec6db58d03fb35c4ef78ced4d61b4c11c5a046d17ba55373558",
+    "architecture": "AMD64",
+    "base": "0x140000000",
+    "image_size": 31502336,
+    "game": "0x141c43390",
+    "run": "0x1a0dd610",
+    "host": "0x864b71c0",
+    "player_id": 10880,
+    "character_name": "Coitadinho",
+    "ui_state": "0x33832c0",
+    "ui": "0xd323ffb0"
+  },
+  "dialog_address": "0xb4a55b70",
+  "side": "vendendo",
+  "radio_checked": {
+    "Rdo_Sell": 1,
+    "Rdo_Buy": 0
+  },
+  "search_text": "Cinzas do Reino da Ilusão",
+  "button_action": "Comprar",
+  "rows": [
+    {
+      "slot": 1,
+      "item_name": "Cinzas do Reino da Ilusão Bruta",
+      "listed_price_coins": 1000000,
+      "price_text": "1,000,000",
+      "quantity_text": "9",
+      "quantity_shown": 9
+    },
+    {
+      "slot": 2,
+      "item_name": "Cinzas do Reino da Ilusão Bruta",
+      "listed_price_coins": 1180000,
+      "price_text": "1,180,000",
+      "quantity_text": "8",
+      "quantity_shown": 8
+    },
+    {
+      "slot": 3,
+      "item_name": "Cinzas do Reino da Ilusão Bruta",
+      "listed_price_coins": 1190000,
+      "price_text": "1,190,000",
+      "quantity_text": "5",
+      "quantity_shown": 5
+    },
+    {
+      "slot": 4,
+      "item_name": "Cinzas do Reino da Ilusão Bruta",
+      "listed_price_coins": 1200000,
+      "price_text": "1,200,000",
+      "quantity_text": "",
+      "quantity_shown": null
+    },
+    {
+      "slot": 5,
+      "item_name": "Cinzas do Reino da Ilusão Bruta",
+      "listed_price_coins": 1340000,
+      "price_text": "1,340,000",
+      "quantity_text": "",
+      "quantity_shown": null
+    },
+    {
+      "slot": 6,
+      "item_name": "Cinzas do Reino da Ilusão Bruta",
+      "listed_price_coins": 1350000,
+      "price_text": "1,350,000",
+      "quantity_text": "9",
+      "quantity_shown": 9
+    },
+    {
+      "slot": 7,
+      "item_name": "Cinzas do Reino da Ilusão Bruta",
+      "listed_price_coins": 1380000,
+      "price_text": "1,380,000",
+      "quantity_text": "5",
+      "quantity_shown": 5
+    },
+    {
+      "slot": 8,
+      "item_name": "Cinzas do Reino da Ilusão Bruta",
+      "listed_price_coins": 1440000,
+      "price_text": "1,440,000",
+      "quantity_text": "10",
+      "quantity_shown": 10
+    },
+    {
+      "slot": 9,
+      "item_name": "Cinzas do Reino da Ilusão Bruta",
+      "listed_price_coins": 1450000,
+      "price_text": "1,450,000",
+      "quantity_text": "",
+      "quantity_shown": null
+    },
+    {
+      "slot": 10,
+      "item_name": "Cinzas do Reino da Ilusão Bruta",
+      "listed_price_coins": 1450000,
+      "price_text": "1,450,000",
+      "quantity_text": "",
+      "quantity_shown": null
+    },
+    {
+      "slot": 11,
+      "item_name": "Cinzas do Reino da Ilusão Bruta",
+      "listed_price_coins": 1490000,
+      "price_text": "1,490,000",
+      "quantity_text": "2",
+      "quantity_shown": 2
+    },
+    {
+      "slot": 12,
+      "item_name": "Cinzas do Reino da Ilusão Bruta",
+      "listed_price_coins": 1500000,
+      "price_text": "1,500,000",
+      "quantity_text": "16",
+      "quantity_shown": 16
+    },
+    {
+      "slot": 13,
+      "item_name": "Cinzas do Reino da Ilusão Bruta",
+      "listed_price_coins": 1820000,
+      "price_text": "1,820,000",
+      "quantity_text": "9",
+      "quantity_shown": 9
+    },
+    {
+      "slot": 14,
+      "item_name": "Cinzas do Reino da Ilusão Bruta",
+      "listed_price_coins": 1840000,
+      "price_text": "1,840,000",
+      "quantity_text": "",
+      "quantity_shown": null
+    },
+    {
+      "slot": 15,
+      "item_name": "Cinzas do Reino da Ilusão Bruta",
+      "listed_price_coins": 1840000,
+      "price_text": "1,840,000",
+      "quantity_text": "11",
+      "quantity_shown": 11
+    },
+    {
+      "slot": 16,
+      "item_name": "Cinzas do Reino da Ilusão Bruta",
+      "listed_price_coins": 1850000,
+      "price_text": "1,850,000",
+      "quantity_text": "105",
+      "quantity_shown": 105
+    },
+    {
+      "slot": 17,
+      "item_name": "Cinzas do Reino da Ilusão Bruta",
+      "listed_price_coins": 1910000,
+      "price_text": "1,910,000",
+      "quantity_text": "30",
+      "quantity_shown": 30
+    },
+    {
+      "slot": 18,
+      "item_name": "Cinzas do Reino da Ilusão Bruta",
+      "listed_price_coins": 1920000,
+      "price_text": "1,920,000",
+      "quantity_text": "4",
+      "quantity_shown": 4
+    },
+    {
+      "slot": 19,
+      "item_name": "Cinzas do Reino da Ilusão Bruta",
+      "listed_price_coins": 1940000,
+      "price_text": "1,940,000",
+      "quantity_text": "28",
+      "quantity_shown": 28
+    },
+    {
+      "slot": 20,
+      "item_name": "Cinzas do Reino da Ilusão Bruta",
+      "listed_price_coins": 1970000,
+      "price_text": "1,970,000",
+      "quantity_text": "3",
+      "quantity_shown": 3
+    }
+  ],
+  "captured_utc": "2026-12-24T19:13:17.260575+00:00",
+  "expected_item": "Cinzas do Reino da Ilusão Bruta",
+  "source": "ReadProcessMemory dos controles AUI; sem OCR.",
+  "coverage": "Somente a página visível já carregada; índice e total de páginas ainda não determinados.",
+  "quantity_note": "Texto vazio preservado como null; não inferir quantidade 1 sem validação adicional.",
+  "offers_read": 20,
+  "minimum_listed_price": 1000000,
+  "maximum_listed_price": 1970000
+}

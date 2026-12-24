@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+bin/
+obj/
+investigacao/ghidra/*.rep/
+investigacao/ghidra/*.gpr
+investigacao/ghidra/cache/
+investigacao/ghidra-cache/

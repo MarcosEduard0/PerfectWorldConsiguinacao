@@ -1,0 +1,76 @@
+{
+  "expected_item": "Cinzas do Reino da Ilusão",
+  "events": [
+    {
+      "utc": "2026-12-24T19:12:33.012818+00:00",
+      "kind": "initial",
+      "identity": {
+        "pid": 27032,
+        "creation_filetime": 134425540617338203,
+        "image_path": "C:\\Users\\Marcos Eduardo\\Documents\\The Classic PW 1.8.7\\x64\\elementclient_64_beta.exe",
+        "sha256": "64aa608360362ec6db58d03fb35c4ef78ced4d61b4c11c5a046d17ba55373558",
+        "architecture": "AMD64",
+        "base": "0x140000000",
+        "image_size": 31502336,
+        "game": "0x141c43390",
+        "run": "0x1a0dd610",
+        "host": "0x864b71c0",
+        "player_id": 10880,
+        "character_name": "Coitadinho",
+        "ui_state": "0x33832c0",
+        "ui": "0xd323ffb0"
+      },
+      "previous_query": "Morte",
+      "mechanism": "Mensagens normais de teclado/mouse; leitura ReadProcessMemory. Sem transações."
+    },
+    {
+      "utc": "2026-12-24T19:12:33.013821+00:00",
+      "kind": "click_prepared",
+      "control": "Edt_Search",
+      "position_client": [
+        1244,
+        359
+      ]
+    },
+    {
+      "utc": "2026-12-24T19:12:33.129508+00:00",
+      "kind": "click_delivered",
+      "control": "Edt_Search"
+    },
+    {
+      "utc": "2026-12-24T19:12:35.414631+00:00",
+      "kind": "query_verified",
+      "query": "Cinzas do Reino da Ilusão"
+    },
+    {
+      "utc": "2026-12-24T19:12:35.415134+00:00",
+      "kind": "click_prepared",
+      "control": "Btn_Search",
+      "position_client": [
+        1434,
+        360
+      ]
+    },
+    {
+      "utc": "2026-12-24T19:12:35.585365+00:00",
+      "kind": "click_delivered",
+      "control": "Btn_Search"
+    },
+    {
+      "utc": "2026-12-24T19:12:43.617369+00:00",
+      "kind": "observation_required",
+      "state": {
+        "query": "Cinzas do Reino da Ilusão",
+        "list_address": "0xe69d7990",
+        "list_flag_a8": 0,
+        "list_geometry": [
+          23,
+          67,
+          259,
+          120
+        ],
+        "first_name": "Cinzas do Reino da Ilusão Bruta"
+      }
+    }
+  ]
+}

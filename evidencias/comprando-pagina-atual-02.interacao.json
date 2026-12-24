@@ -1,0 +1,10 @@
+{
+  "started_utc": "2026-12-24T18:49:27.714398+00:00",
+  "events": [
+    {
+      "utc": "2026-12-24T18:49:27.924406+00:00",
+      "kind": "stopped",
+      "error": "Preço não reconhecido: ''"
+    }
+  ]
+}

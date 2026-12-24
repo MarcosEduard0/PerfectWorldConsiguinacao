@@ -1,0 +1,195 @@
+{
+  "identity": {
+    "pid": 27032,
+    "creation_filetime": 134425540617338203,
+    "image_path": "C:\\Users\\Marcos Eduardo\\Documents\\The Classic PW 1.8.7\\x64\\elementclient_64_beta.exe",
+    "sha256": "64aa608360362ec6db58d03fb35c4ef78ced4d61b4c11c5a046d17ba55373558",
+    "architecture": "AMD64",
+    "base": "0x140000000",
+    "image_size": 31502336,
+    "game": "0x141c43390",
+    "run": "0x1a0dd610",
+    "host": "0x864b71c0",
+    "player_id": 10880,
+    "character_name": "Coitadinho",
+    "ui_state": "0x33832c0",
+    "ui": "0xd323ffb0"
+  },
+  "dialog_address": "0xb4a55b70",
+  "side": "vendendo",
+  "radio_checked": {
+    "Rdo_Sell": 1,
+    "Rdo_Buy": 0
+  },
+  "search_text": "Morte",
+  "button_action": "Comprar",
+  "rows": [
+    {
+      "slot": 1,
+      "item_name": "Morte do Demônio Ancião Bruto",
+      "listed_price_coins": 25900000,
+      "price_text": "25,900,000",
+      "quantity_text": "4",
+      "quantity_shown": 4
+    },
+    {
+      "slot": 2,
+      "item_name": "Morte do Demônio Ancião Bruto",
+      "listed_price_coins": 26000000,
+      "price_text": "26,000,000",
+      "quantity_text": "2",
+      "quantity_shown": 2
+    },
+    {
+      "slot": 3,
+      "item_name": "Morte do Demônio Ancião Bruto",
+      "listed_price_coins": 26000000,
+      "price_text": "26,000,000",
+      "quantity_text": "",
+      "quantity_shown": null
+    },
+    {
+      "slot": 4,
+      "item_name": "Morte do Demônio Ancião Bruto",
+      "listed_price_coins": 26900000,
+      "price_text": "26,900,000",
+      "quantity_text": "5",
+      "quantity_shown": 5
+    },
+    {
+      "slot": 5,
+      "item_name": "Morte do Demônio Ancião Bruto",
+      "listed_price_coins": 27000000,
+      "price_text": "27,000,000",
+      "quantity_text": "2",
+      "quantity_shown": 2
+    },
+    {
+      "slot": 6,
+      "item_name": "Morte do Demônio Ancião Bruto",
+      "listed_price_coins": 27800000,
+      "price_text": "27,800,000",
+      "quantity_text": "",
+      "quantity_shown": null
+    },
+    {
+      "slot": 7,
+      "item_name": "Morte do Demônio Ancião Bruto",
+      "listed_price_coins": 28000000,
+      "price_text": "28,000,000",
+      "quantity_text": "",
+      "quantity_shown": null
+    },
+    {
+      "slot": 8,
+      "item_name": "Morte do Demônio Ancião Bruto",
+      "listed_price_coins": 28300000,
+      "price_text": "28,300,000",
+      "quantity_text": "",
+      "quantity_shown": null
+    },
+    {
+      "slot": 9,
+      "item_name": "Morte do Demônio Ancião Bruto",
+      "listed_price_coins": 28400000,
+      "price_text": "28,400,000",
+      "quantity_text": "",
+      "quantity_shown": null
+    },
+    {
+      "slot": 10,
+      "item_name": "Morte do Demônio Ancião Bruto",
+      "listed_price_coins": 28600000,
+      "price_text": "28,600,000",
+      "quantity_text": "5",
+      "quantity_shown": 5
+    },
+    {
+      "slot": 11,
+      "item_name": "Morte do Demônio Ancião Bruto",
+      "listed_price_coins": 28800000,
+      "price_text": "28,800,000",
+      "quantity_text": "",
+      "quantity_shown": null
+    },
+    {
+      "slot": 12,
+      "item_name": "Morte do Demônio Ancião Bruto",
+      "listed_price_coins": 28900000,
+      "price_text": "28,900,000",
+      "quantity_text": "",
+      "quantity_shown": null
+    },
+    {
+      "slot": 13,
+      "item_name": "Morte do Demônio Ancião Bruto",
+      "listed_price_coins": 29000000,
+      "price_text": "29,000,000",
+      "quantity_text": "3",
+      "quantity_shown": 3
+    },
+    {
+      "slot": 14,
+      "item_name": "Morte do Demônio Ancião Bruto",
+      "listed_price_coins": 29000000,
+      "price_text": "29,000,000",
+      "quantity_text": "15",
+      "quantity_shown": 15
+    },
+    {
+      "slot": 15,
+      "item_name": "Morte do Demônio Ancião Bruto",
+      "listed_price_coins": 29800000,
+      "price_text": "29,800,000",
+      "quantity_text": "",
+      "quantity_shown": null
+    },
+    {
+      "slot": 16,
+      "item_name": "Morte do Demônio Ancião Bruto",
+      "listed_price_coins": 29900000,
+      "price_text": "29,900,000",
+      "quantity_text": "",
+      "quantity_shown": null
+    },
+    {
+      "slot": 17,
+      "item_name": "Morte do Demônio Ancião Bruto",
+      "listed_price_coins": 30000000,
+      "price_text": "30,000,000",
+      "quantity_text": "5",
+      "quantity_shown": 5
+    },
+    {
+      "slot": 18,
+      "item_name": "Morte do Demônio Ancião Bruto",
+      "listed_price_coins": 33000000,
+      "price_text": "33,000,000",
+      "quantity_text": "4",
+      "quantity_shown": 4
+    },
+    {
+      "slot": 19,
+      "item_name": "Morte do Demônio Ancião Bruto",
+      "listed_price_coins": 33000000,
+      "price_text": "33,000,000",
+      "quantity_text": "",
+      "quantity_shown": null
+    },
+    {
+      "slot": 20,
+      "item_name": "Morte do Demônio Ancião Bruto",
+      "listed_price_coins": 34000000,
+      "price_text": "34,000,000",
+      "quantity_text": "",
+      "quantity_shown": null
+    }
+  ],
+  "captured_utc": "2026-12-24T18:51:07.974858+00:00",
+  "source": "ReadProcessMemory dos controles AUI; sem OCR.",
+  "coverage": "Somente a página visível já carregada; índice e total de páginas ainda não determinados.",
+  "quantity_note": "Texto vazio preservado como null; não inferir quantidade 1 sem validação adicional.",
+  "offers_read": 20,
+  "minimum_listed_price": 25900000,
+  "maximum_listed_price": 34000000
+}

@@ -1,0 +1,10 @@
+{
+  "started_utc": "2026-12-24T18:48:53.815105+00:00",
+  "events": [
+    {
+      "utc": "2026-12-24T18:48:54.031638+00:00",
+      "kind": "stopped",
+      "error": "Texto mudou durante leitura: Lbl_Money13"
+    }
+  ]
+}
