@@ -344,3 +344,88 @@ Adicionado dropdown no cabeçalho para vincular explicitamente qual processo `el
 - **Interface WPF offline:** **27/27 verificações passaram** (incluindo listagem nick/`PID` e vinculação inicial do cliente).
 - **Builds:** `Debug|x64` e `Release|x64` de `CotacaoForja`, 0 avisos/erros.
 - **Captura visual inspecionada:** `evidencias/interface-clara/dropdown-cliente.png`.
+
+
+## Suporte à tela inicial `Lista de Lojas` (`Win_ShopList`) (25/12/2026)
+
+Inspeção real no cliente beta PID `27032` (`elementclient_64_beta`, personagem `Coitadinho`) confirmou que a tela inicial **Lista de Lojas** é o diálogo **`Win_ShopList`** (`vtable_rva: 0x14A3690`), com os mesmos nomes de controle de busca de `Win_ShopItemList` (`Edt_Search`, `Btn_Search`, `Rdo_Sell`, `Rdo_Buy`, `Lbl_Search`).
+
+- `dotnet/CotacaoForja.GameClient/BetaBuildProfile.cs`: adicionados `ShopListDialogName = "Win_ShopList"` e `ShopListDialogVTableRva = 0x14A3690`.
+- `dotnet/CotacaoForja.GameClient/ConsignmentReader.cs`: adicionados `TryFindOpenShopListDialog` e `TryFindOpenConsignmentDialog` (verifica `Win_ShopItemList` primeiro e `Win_ShopList` em seguida).
+- `dotnet/CotacaoForja.GameClient/ConsignmentNavigator.cs`: `SwitchToSellTabAsync` e `SearchSellOffersAsync` passam a operar também em `Win_ShopList` (sem validar `Btn_1 == "Comprar"` nessa tela, onde `Btn_1` é `"Entrar"`). Após clicar `Btn_Search` em `Win_ShopList`, aguarda `Win_ShopItemList` ficar visível (`WaitForItemListDialogAsync`) e segue normalmente com a paginação e leitura de ofertas.
+- `dotnet/CotacaoForja.GameClient/PwMarketClient.cs`: `ListClientsAsync`, `CheckSearchWindowStatusAsync` e `QuerySellOffersAsync` reconhecem ambas as telas via `TryFindOpenConsignmentDialog`.
+
+### Validações
+
+- **Builds:** `Debug|x64` e `Release|x64` de `CotacaoForja` compilados com **0 avisos, 0 erros**.
+- **Teste real ao vivo no cliente PID `27032` a partir de `Win_ShopList`:**
+  - `STATUS open=True msg='Pesquisa de itens aberta' char='Coitadinho'`.
+  - Pesquisa de `Cinzas do Reino da Ilusão` executada a partir da tela inicial `Lista de Lojas`, abrindo `Win_ShopItemList` e retornando `side=vendendo pages=1 all=True offers=20 min=1500000 max=5000000` (sem transações).
+
+
+## Receita Sagrado preenchida (25/12/2026)
+
+Usuário informou a receita real da categoria **Sagrado** (comum para físico/leve/mágico por peça):
+
+- **Todas as 4 peças:** `800` Anel Entalhado do Crepúsculo, `10` Roda do Destino, `10` Esmeralda Fumegante da Princesa (conversão: `10` fragmentos = `1` Esmeralda, mesma lógica da Roda).
+- **Peitoral:** `400` Cinzas do Reino da Ilusão, `40` Morte do Demônio Ancião, `320` Asas do Soberano, `35` Coração Sincero de Chungyun.
+- **Calça:** `400` Lâmina Demoníaca, `40` Absurdo da Senhora das Ilusões, `320` Espírito Guerreiro de Chungyun, `35` Arco do Soberano.
+- **Bota:** `400` Glória de um Soberano, `40` Máscara de Tsu, `320` Beijo da Senhora Sagrada, `35` Cetro do Soberano.
+- **Luva:** `400` Malícia do Conselheiro, `40` Lamento de uma Dinastia, `320` Asas do Soberano, `35` Esplendor da Ilusão de Nemen.
+
+Atualizado `dotnet/CotacaoForja/Data/receitas.json` (`sagrado` com `isDataConfirmed: true`, `18` materiais, `craftingFeeCoins: 0`). Nomes negociáveis (`Bruto`/`Bruta`) extraídos de `sELedit/.../item_ext_desc.txt` (linhas 28327–28334, drops Dusk 4-2):
+- `Esplendor da Ilusão de Nemen Bruto` (34 chars — verificar possível truncamento em 31 chars na consignação).
+- `Coração Sincero de Chungyun Bruto` (33 chars — idem).
+- `Espírito Guerreiro de Chungyun Bruto` (36 chars — idem).
+- `Frag. de Esmeralda Fumegante Bruto` (34 chars — idem).
+- `Esmeralda Fumegante da Princesa` (31 chars).
+- `Beijo da Senhora Sagrada Bruta`, `Cetro do Soberano Bruto`, `Arco do Soberano Bruto`, `Asas do Soberano Bruta`.
+
+### Validações
+
+- **Core:** **23/23 testes passaram** (incluindo verificação completa das quantidades de `Sagrado` e razão `10` fragmentos para `esmeralda_princesa`).
+- **Builds:** `Debug|x64` e `Release|x64` de `CotacaoForja` recompilados com **0 avisos, 0 erros** (cópia de `Data/receitas.json` atualizada em ambas as saídas).
+- **Pendências:** confirmar os nomes exatos retornados em `Lbl_Name` na consignação para os 8 materiais novos (atenção ao limite de 31 caracteres observado no Anel), extrair os ícones PNG originais desses 8 itens se desejado e confirmar eventuais taxas de fabricação (`craftingFeeCoins`).
+
+
+## Ícones originais de Sagrado extraídos de `Codigos PW/sufaces` (25/12/2026)
+
+Reutilizando o atlas `Codigos PW/sufaces/iconlist_ivtrm.dds` / `.txt` e `elements.data` (mesmo padrão da etapa anterior de ícones de Milenar):
+
+- Salvo mapeamento adicional em `evidencias/icones/mapeamento-sagrado.json` (sem sobrescrever `mapeamento-materiais.json`).
+- Extraídos **11 novos PNGs 32×32** em `dotnet/CotacaoForja/Assets/Items/` com conferência RGBA pixel a pixel (`manifest.json` e `Themes/MaterialIcons.xaml` atualizados):
+  - `59990` Esplendor da Ilusão de Nemen (`esplendor_nemen`)
+  - `59991` Beijo da Senhora Sagrada (`beijo_senhora`)
+  - `59992` Cetro do Soberano (`cetro_soberano`)
+  - `59993` Arco do Soberano (`arco_soberano`)
+  - `59994` Asas do Soberano (`asas_soberano`)
+  - `59995` Coração Sincero de Chungyun (`coracao_chungyun`)
+  - `59996` Espírito Guerreiro de Chungyun (`espirito_chungyun`)
+  - `59997` Esmeralda Fumegante da Princesa (`esmeralda_princesa`)
+  - Mais os 3 negociáveis que deram match exato (`200886`, `200887`, `200888`).
+- `dotnet/CotacaoForja/Data/receitas.json`: todos os 8 materiais novos de **Sagrado** agora usam `ItemIcon<ID>`.
+- `coracao_chungyun`: atualizado `name`, `searchQuery` e `expectedOfferName` para `Coração Sincero Chungyun` (a pedido do usuário; `Release|x64` e `Debug|x64` recompilados).
+- `unmatched_names: []` para os nomes da receita. *(Observação: os outros 5 negociáveis de Dusk 4-2 com >31 caracteres não deram match exato no `elements.data`, reforçando a necessidade de validar seus nomes exatos ao vivo na consignação.)*
+- **Builds:** `Release|x64` e `Debug|x64` de `CotacaoForja` recompilados com **0 avisos, 0 erros**.
+
+
+## Conta e alternância de tema na barra lateral (25/12/2026)
+
+- Removido o dropdown de contas da barra de título superior.
+- Adicionados no topo da barra lateral esquerda (acima de **Equipamentos**), lado a lado: seletor compacto de conta online (`ClientComboBox`, nome + seta, atualização automática em `DropDownOpened`) e botão discreto de tema (ícone vetorial de lua no modo claro / sol no modo escuro).
+- **Tema claro** mantido como padrão; alternância em tempo real para **tema escuro nativo cinza-ardósia** (`dotnet/CotacaoForja/Themes/SlateDarkTheme.xaml`), sem gradientes, bordas sutis e barra de rolagem adaptada.
+- `Themes/LightTheme.xaml`, `Controls/NumericSpinner.xaml`, `MainWindow.xaml` e `MainWindow.xaml.cs` atualizados com `{DynamicResource ...}` e overlay dinâmico em `Resources.MergedDictionaries`.
+
+### Validações
+
+- **Harness WPF offline:** **30/30 verificações passaram** (incluindo tema claro padrão, troca para escuro e retorno para claro).
+- **Builds:** `Debug|x64` e `Release|x64` de `CotacaoForja`, 0 avisos/erros.
+- **Capturas inspecionadas:** `evidencias/interface-clara/sidebar-tema.png` (claro) e `sidebar-tema-v2.escuro.png` (escuro com `ScrollBar` adaptada).
+
+
+## Ícone do aplicativo (`consiguinacao.ico`) (25/12/2026)
+
+- Configurado `dotnet/consiguinacao.ico` em `CotacaoForja.csproj` (`<ApplicationIcon>` e `<Resource Include="..\consiguinacao.ico" Link="consiguinacao.ico" />`).
+- Aplicado em `MainWindow.xaml` como ícone da janela (`Icon="/CotacaoForja;component/consiguinacao.ico"`) e no cabeçalho superior esquerdo (substituindo o quadradinho `▦`).
+- Builds `Release|x64` e `Debug|x64` compilados com **0 avisos, 0 erros**; **30/30 verificações** de interface passaram.
+- Captura inspecionada: `evidencias/interface-clara/com-icone-app.png`.

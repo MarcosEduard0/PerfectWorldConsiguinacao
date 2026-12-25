@@ -4,8 +4,8 @@
              MinHeight="30"
              MinWidth="64">
     <Border x:Name="OuterBorder"
-            Background="{StaticResource BgInputBrush}"
-            BorderBrush="{StaticResource BorderInputBrush}"
+            Background="{DynamicResource BgInputBrush}"
+            BorderBrush="{DynamicResource BorderInputBrush}"
             BorderThickness="1"
             CornerRadius="6">
         <Grid>
@@ -18,8 +18,8 @@
                      Grid.Column="0"
                      Background="Transparent"
                      BorderThickness="0"
-                     Foreground="{StaticResource TextPrimaryBrush}"
-                     CaretBrush="{StaticResource TealBorderBrush}"
+                     Foreground="{DynamicResource TextPrimaryBrush}"
+                     CaretBrush="{DynamicResource TealBorderBrush}"
                      FontSize="13.5"
                      VerticalContentAlignment="Center"
                      HorizontalContentAlignment="Left"
@@ -51,13 +51,13 @@
                             <Border Background="Transparent">
                                 <Path x:Name="Arrow"
                                       Data="M0,4 L3.5,0 L7,4 Z"
-                                      Fill="{StaticResource TextSecondaryBrush}"
+                                      Fill="{DynamicResource TextSecondaryBrush}"
                                       HorizontalAlignment="Center"
                                       VerticalAlignment="Center" />
                             </Border>
                             <ControlTemplate.Triggers>
                                 <Trigger Property="IsMouseOver" Value="True">
-                                    <Setter TargetName="Arrow" Property="Fill" Value="#397F91" />
+                                    <Setter TargetName="Arrow" Property="Fill" Value="{DynamicResource TealBorderBrush}" />
                                 </Trigger>
                             </ControlTemplate.Triggers>
                         </ControlTemplate>
@@ -77,13 +77,13 @@
                             <Border Background="Transparent">
                                 <Path x:Name="Arrow"
                                       Data="M0,0 L7,0 L3.5,4 Z"
-                                      Fill="{StaticResource TextSecondaryBrush}"
+                                      Fill="{DynamicResource TextSecondaryBrush}"
                                       HorizontalAlignment="Center"
                                       VerticalAlignment="Center" />
                             </Border>
                             <ControlTemplate.Triggers>
                                 <Trigger Property="IsMouseOver" Value="True">
-                                    <Setter TargetName="Arrow" Property="Fill" Value="#397F91" />
+                                    <Setter TargetName="Arrow" Property="Fill" Value="{DynamicResource TealBorderBrush}" />
                                 </Trigger>
                             </ControlTemplate.Triggers>
                         </ControlTemplate>

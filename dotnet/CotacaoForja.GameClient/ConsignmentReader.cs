@@ -63,18 +63,41 @@ public sealed partial class ConsignmentReader
         throw new KeyNotFoundException($"Objeto AUI não encontrado: {name}");
     }
 
-    public ulong TryFindOpenShopDialog(ProcessMemoryReader reader, ClientIdentity identity)
+    public ulong TryFindOpenShopDialog(ProcessMemoryReader reader, ClientIdentity identity) =>
+        TryFindOpenDialog(reader, identity, BetaBuildProfile.ShopDialogName, BetaBuildProfile.ShopDialogVTableRva);
+
+    public ulong TryFindOpenShopListDialog(ProcessMemoryReader reader, ClientIdentity identity) =>
+        TryFindOpenDialog(reader, identity, BetaBuildProfile.ShopListDialogName, BetaBuildProfile.ShopListDialogVTableRva);
+
+    public (ulong DialogAddress, bool IsShopList) TryFindOpenConsignmentDialog(ProcessMemoryReader reader, ClientIdentity identity)
+    {
+        var itemList = TryFindOpenShopDialog(reader, identity);
+        if (itemList != 0)
+            return (itemList, false);
+
+        var shopList = TryFindOpenShopListDialog(reader, identity);
+        if (shopList != 0)
+            return (shopList, true);
+
+        return (0, false);
+    }
+
+    private ulong TryFindOpenDialog(
+        ProcessMemoryReader reader,
+        ClientIdentity identity,
+        string dialogName,
+        ulong expectedVTableRva)
     {
         try
         {
             var dialog = LookupTable(
                 reader,
                 identity.UiAddress + BetaBuildProfile.UiDialogTableOffset,
-                BetaBuildProfile.ShopDialogName,
+                dialogName,
                 BetaBuildProfile.DialogTableKeyOffset,
                 BetaBuildProfile.DialogTableValueOffset);
 
-            if (reader.ReadU64(dialog) != reader.BaseAddress + BetaBuildProfile.ShopDialogVTableRva)
+            if (reader.ReadU64(dialog) != reader.BaseAddress + expectedVTableRva)
                 return 0;
 
             return reader.ReadU8(dialog + BetaBuildProfile.DialogVisibleOffset) != 0 ? dialog : 0;

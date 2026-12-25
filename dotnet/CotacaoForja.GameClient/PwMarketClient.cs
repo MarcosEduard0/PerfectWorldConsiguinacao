@@ -47,7 +47,7 @@ public sealed class PwMarketClient : IMarketClient
                         try
                         {
                             var identity = reader.ReadIdentity();
-                            var dialog = _reader.TryFindOpenShopDialog(reader, identity);
+                            var (dialog, _) = _reader.TryFindOpenConsignmentDialog(reader, identity);
                             var nick = string.IsNullOrWhiteSpace(identity.CharacterName)
                                 ? null
                                 : identity.CharacterName.Trim();
@@ -172,9 +172,9 @@ public sealed class PwMarketClient : IMarketClient
                     throw new InvalidOperationException("O processo selecionado foi reiniciado. Selecione o cliente novamente no menu.");
 
                 var identity = reader.ReadIdentity();
-                var dialog = _reader.TryFindOpenShopDialog(reader, identity);
+                var (dialog, _) = _reader.TryFindOpenConsignmentDialog(reader, identity);
                 if (dialog == 0)
-                    throw new InvalidOperationException("A janela de pesquisa de itens (consignação) não está aberta no cliente selecionado.");
+                    throw new InvalidOperationException("A janela de consignação (Lista de Lojas ou pesquisa de itens) não está aberta no cliente selecionado.");
 
                 return await _navigator.SearchSellOffersAsync(
                     reader,
@@ -199,7 +199,7 @@ public sealed class PwMarketClient : IMarketClient
 
                         using var reader = new ProcessMemoryReader(proc.Id);
                         var identity = reader.ReadIdentity();
-                        var dialog = _reader.TryFindOpenShopDialog(reader, identity);
+                        var (dialog, _) = _reader.TryFindOpenConsignmentDialog(reader, identity);
                         if (dialog == 0)
                             continue;
 
@@ -234,7 +234,7 @@ public sealed class PwMarketClient : IMarketClient
                 return SearchWindowStatus.Closed("Pesquisa de itens fechada");
 
             var identity = reader.ReadIdentity();
-            var dialog = _reader.TryFindOpenShopDialog(reader, identity);
+            var (dialog, _) = _reader.TryFindOpenConsignmentDialog(reader, identity);
             if (dialog != 0)
             {
                 return new SearchWindowStatus(

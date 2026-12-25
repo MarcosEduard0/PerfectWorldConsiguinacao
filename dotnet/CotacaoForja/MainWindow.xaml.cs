@@ -1,3 +1,4 @@
+using System.ComponentModel;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
@@ -8,9 +9,51 @@ namespace CotacaoForja;
 
 public partial class MainWindow : Window
 {
+    private static readonly Uri DarkThemeUri = new("pack://application:,,,/CotacaoForja;component/Themes/SlateDarkTheme.xaml", UriKind.Absolute);
+    private ResourceDictionary? _activeDarkOverlay;
+    private MainViewModel? _subscribedVm;
+
     public MainWindow()
     {
         InitializeComponent();
+        DataContextChanged += OnDataContextChanged;
+    }
+
+    private void OnDataContextChanged(object sender, DependencyPropertyChangedEventArgs e)
+    {
+        if (_subscribedVm is not null)
+            _subscribedVm.PropertyChanged -= OnViewModelPropertyChanged;
+
+        _subscribedVm = e.NewValue as MainViewModel;
+        if (_subscribedVm is not null)
+        {
+            _subscribedVm.PropertyChanged += OnViewModelPropertyChanged;
+            ApplyTheme(_subscribedVm.IsDarkTheme);
+        }
+    }
+
+    private void OnViewModelPropertyChanged(object? sender, PropertyChangedEventArgs e)
+    {
+        if (e.PropertyName == nameof(MainViewModel.IsDarkTheme) && sender is MainViewModel vm)
+            ApplyTheme(vm.IsDarkTheme);
+    }
+
+    private void ApplyTheme(bool isDark)
+    {
+        var merged = Resources.MergedDictionaries;
+        if (isDark)
+        {
+            if (_activeDarkOverlay is null)
+            {
+                _activeDarkOverlay = new ResourceDictionary { Source = DarkThemeUri };
+                merged.Add(_activeDarkOverlay);
+            }
+        }
+        else if (_activeDarkOverlay is not null)
+        {
+            merged.Remove(_activeDarkOverlay);
+            _activeDarkOverlay = null;
+        }
     }
 
     private void OnMinimizeClick(object sender, RoutedEventArgs e) =>

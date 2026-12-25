@@ -149,6 +149,19 @@ internal static class Program
         using (var stream = new FileStream(Path.ChangeExtension(output, ".resumo.png"), FileMode.CreateNew))
         { var png = new PngBitmapEncoder(); png.Frames.Add(BitmapFrame.Create(small)); png.Save(stream); }
 
+        Check(!vm.IsDarkTheme, "tema claro é o padrão inicial");
+        vm.ToggleThemeCommand.Execute(null);
+        window.UpdateLayout(); Dispatcher.CurrentDispatcher.Invoke(() => { }, DispatcherPriority.ContextIdle); window.UpdateLayout();
+        Check(vm.IsDarkTheme, "botão de tema alterna para modo escuro");
+
+        var dark = new RenderTargetBitmap((int)window.ActualWidth, (int)window.ActualHeight, 96, 96, PixelFormats.Pbgra32);
+        dark.Render(window);
+        using (var stream = new FileStream(Path.ChangeExtension(output, ".escuro.png"), FileMode.CreateNew))
+        { var png = new PngBitmapEncoder(); png.Frames.Add(BitmapFrame.Create(dark)); png.Save(stream); }
+
+        vm.ToggleThemeCommand.Execute(null);
+        Check(!vm.IsDarkTheme, "botão de tema retorna para modo claro");
+
         window.Close(); app.Shutdown();
         return 0;
     }

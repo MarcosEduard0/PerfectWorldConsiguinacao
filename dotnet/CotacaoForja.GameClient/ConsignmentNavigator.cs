@@ -33,6 +33,7 @@ public sealed class ConsignmentNavigator
         IntPtr hwnd,
         ClientIdentity identity,
         ulong dialog,
+        bool isShopList,
         CancellationToken cancellationToken)
     {
         var sellCtrl = _reader.GetControl(reader, dialog, BetaBuildProfile.SellRadio);
@@ -52,15 +53,17 @@ public sealed class ConsignmentNavigator
             if (reader.ReadIdentity() != identity)
                 throw new InvalidOperationException("Identidade do personagem mudou ao alternar aba.");
 
-            var currentDialog = _reader.TryFindOpenShopDialog(reader, identity);
+            var currentDialog = isShopList
+                ? _reader.TryFindOpenShopListDialog(reader, identity)
+                : _reader.TryFindOpenShopDialog(reader, identity);
             if (currentDialog != dialog)
                 throw new InvalidOperationException("Janela de pesquisa foi fechada durante a operação.");
 
             var currentSell = reader.ReadU8(_reader.GetControl(reader, dialog, BetaBuildProfile.SellRadio) + BetaBuildProfile.RadioCheckedOffset);
             var currentBuy = reader.ReadU8(_reader.GetControl(reader, dialog, BetaBuildProfile.BuyRadio) + BetaBuildProfile.RadioCheckedOffset);
-            var btnLabel = _reader.ReadControlText(reader, dialog, BetaBuildProfile.ActionButton);
+            var buttonReady = isShopList || _reader.ReadControlText(reader, dialog, BetaBuildProfile.ActionButton) == "Comprar";
 
-            if (currentSell == 1 && currentBuy == 0 && btnLabel == "Comprar")
+            if (currentSell == 1 && currentBuy == 0 && buttonReady)
                 return;
         }
 
@@ -79,19 +82,19 @@ public sealed class ConsignmentNavigator
             throw new ArgumentException("Texto de pesquisa inválido.", nameof(searchQuery));
 
         var identity = reader.ReadIdentity();
-        var dialog = _reader.TryFindOpenShopDialog(reader, identity);
-        if (dialog == 0)
-            throw new InvalidOperationException("A janela de pesquisa de itens (consignação) não está aberta.");
+        var (searchDialog, isShopList) = _reader.TryFindOpenConsignmentDialog(reader, identity);
+        if (searchDialog == 0)
+            throw new InvalidOperationException("A janela de consignação (Lista de Lojas ou pesquisa de itens) não está aberta.");
 
-        await SwitchToSellTabAsync(reader, hwnd, identity, dialog, cancellationToken).ConfigureAwait(false);
+        await SwitchToSellTabAsync(reader, hwnd, identity, searchDialog, isShopList, cancellationToken).ConfigureAwait(false);
 
-        var currentQuery = _reader.ReadControlText(reader, dialog, BetaBuildProfile.SearchEdit);
+        var currentQuery = _reader.ReadControlText(reader, searchDialog, BetaBuildProfile.SearchEdit);
         if (!string.Equals(currentQuery, searchQuery, StringComparison.Ordinal))
         {
             if (currentQuery.Length > 128)
                 throw new InvalidOperationException("Texto de pesquisa anterior excede o limite de limpeza.");
 
-            ClickControl(reader, hwnd, identity, dialog, BetaBuildProfile.SearchEdit);
+            ClickControl(reader, hwnd, identity, searchDialog, BetaBuildProfile.SearchEdit);
 
             SendMessage(reader, hwnd, identity, NativeMethods.WmKeyDown, NativeMethods.VkEnd, 0);
             SendMessage(reader, hwnd, identity, NativeMethods.WmKeyUp, NativeMethods.VkEnd, 0);
@@ -99,19 +102,23 @@ public sealed class ConsignmentNavigator
             for (var i = 0; i < currentQuery.Length; i++)
                 SendMessage(reader, hwnd, identity, NativeMethods.WmChar, NativeMethods.VkBackspace, 0);
 
-            if (_reader.ReadControlText(reader, dialog, BetaBuildProfile.SearchEdit).Length != 0)
+            if (_reader.ReadControlText(reader, searchDialog, BetaBuildProfile.SearchEdit).Length != 0)
                 throw new InvalidOperationException("Campo de pesquisa não ficou vazio; operação interrompida.");
 
             foreach (var ch in searchQuery)
                 SendMessage(reader, hwnd, identity, NativeMethods.WmChar, ch, 0);
 
-            var actual = _reader.ReadControlText(reader, dialog, BetaBuildProfile.SearchEdit);
+            var actual = _reader.ReadControlText(reader, searchDialog, BetaBuildProfile.SearchEdit);
             if (!string.Equals(actual, searchQuery, StringComparison.Ordinal))
                 throw new InvalidOperationException($"Texto recebido diferente do solicitado: '{actual}'.");
 
         }
         // Cada cotação solicita atualização, mesmo se o texto pesquisado já for o mesmo.
-        ClickControl(reader, hwnd, identity, dialog, BetaBuildProfile.SearchButton);
+        ClickControl(reader, hwnd, identity, searchDialog, BetaBuildProfile.SearchButton);
+
+        var dialog = isShopList
+            ? await WaitForItemListDialogAsync().ConfigureAwait(false)
+            : searchDialog;
 
         var current = await WaitForPageAsync(null).ConfigureAwait(false);
 
@@ -135,6 +142,22 @@ public sealed class ConsignmentNavigator
             current = await WaitForPageAsync(index + 1).ConfigureAwait(false);
         }
         return MarketOfferCollector.Combine(material, pages);
+
+        async Task<ulong> WaitForItemListDialogAsync()
+        {
+            var deadline = Environment.TickCount64 + 8000;
+            while (Environment.TickCount64 < deadline)
+            {
+                await Task.Delay(150, cancellationToken).ConfigureAwait(false);
+                if (reader.ReadIdentity() != identity)
+                    throw new InvalidOperationException("Cliente mudou ao aguardar resultados da pesquisa.");
+
+                var itemList = _reader.TryFindOpenShopDialog(reader, identity);
+                if (itemList != 0)
+                    return itemList;
+            }
+            throw new TimeoutException($"A lista de ofertas de '{expectedItemName}' não abriu após pesquisar na Lista de Lojas.");
+        }
 
         async Task<ConsignmentPageData> WaitForPageAsync(int? expectedPage)
         {
@@ -180,7 +203,10 @@ public sealed class ConsignmentNavigator
         if (minimized)
             throw new InvalidOperationException("A janela do jogo está minimizada.");
 
-        if (_reader.TryFindOpenShopDialog(reader, identity) != dialog)
+        var (activeDialog, _) = _reader.TryFindOpenConsignmentDialog(reader, identity);
+        if (activeDialog != dialog &&
+            _reader.TryFindOpenShopListDialog(reader, identity) != dialog &&
+            _reader.TryFindOpenShopDialog(reader, identity) != dialog)
             throw new InvalidOperationException("A janela de pesquisa de itens mudou ou foi fechada.");
 
         var ctrl = _reader.GetControl(reader, dialog, controlName);

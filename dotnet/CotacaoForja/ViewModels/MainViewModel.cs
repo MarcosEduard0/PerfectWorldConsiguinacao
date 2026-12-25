@@ -235,9 +235,17 @@ public sealed class MainViewModel : ViewModelBase, IDisposable
     }
     public string InventoryProgressText => $"Progresso do set marcado: {InventoryProgress:N0}% dos materiais em estoque";
 
+    private bool _isDarkTheme;
+    public bool IsDarkTheme
+    {
+        get => _isDarkTheme;
+        set => SetProperty(ref _isDarkTheme, value);
+    }
+
     public RelayCommand ToggleEquipmentCommand { get; }
     public RelayCommand ActivateEquipmentCommand { get; }
     public RelayCommand ActivateSummaryCommand { get; }
+    public RelayCommand ToggleThemeCommand { get; }
     public RelayCommand SelectCategoryCommand { get; }
     public RelayCommand CalculateCommand { get; }
 
@@ -328,6 +336,8 @@ public sealed class MainViewModel : ViewModelBase, IDisposable
         });
 
         ActivateSummaryCommand = new RelayCommand(_ => SwitchActiveView(CategoryState.SummaryViewId));
+
+        ToggleThemeCommand = new RelayCommand(_ => IsDarkTheme = !IsDarkTheme);
 
         SelectCategoryCommand = new RelayCommand(param =>
         {

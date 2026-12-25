@@ -104,18 +104,66 @@
       "iconKey": "ItemIcon59986"
     },
     {
-      "id": "sagrado_pendente_1",
-      "name": "Material Sagrado 1 (pendente)",
-      "searchQuery": "",
-      "expectedOfferName": "",
-      "iconKey": "IconCrystal"
+      "id": "esmeralda_princesa",
+      "name": "Esmeralda Fumegante da Princesa",
+      "searchQuery": "Esmeralda Fumegante",
+      "expectedOfferName": "Esmeralda Fumegante da Princesa",
+      "iconKey": "ItemIcon59997",
+      "conversions": [
+        {
+          "expectedOfferName": "Frag. de Esmeralda Fumegante Bruto",
+          "unitsPerMaterial": 10
+        }
+      ]
     },
     {
-      "id": "sagrado_pendente_2",
-      "name": "Material Sagrado 2 (pendente)",
-      "searchQuery": "",
-      "expectedOfferName": "",
-      "iconKey": "IconOre"
+      "id": "asas_soberano",
+      "name": "Asas do Soberano",
+      "searchQuery": "Asas do Soberano",
+      "expectedOfferName": "Asas do Soberano Bruta",
+      "iconKey": "ItemIcon59994"
+    },
+    {
+      "id": "coracao_chungyun",
+      "name": "Coração Sincero Chungyun",
+      "searchQuery": "Coração Sincero Chungyun",
+      "expectedOfferName": "Coração Sincero Chungyun",
+      "iconKey": "ItemIcon59995"
+    },
+    {
+      "id": "espirito_chungyun",
+      "name": "Espírito Guerreiro de Chungyun",
+      "searchQuery": "Espírito Guerreiro de Chungyun",
+      "expectedOfferName": "Espírito Guerreiro de Chungyun Bruto",
+      "iconKey": "ItemIcon59996"
+    },
+    {
+      "id": "arco_soberano",
+      "name": "Arco do Soberano",
+      "searchQuery": "Arco do Soberano",
+      "expectedOfferName": "Arco do Soberano Bruto",
+      "iconKey": "ItemIcon59993"
+    },
+    {
+      "id": "beijo_senhora",
+      "name": "Beijo da Senhora Sagrada",
+      "searchQuery": "Beijo da Senhora Sagrada",
+      "expectedOfferName": "Beijo da Senhora Sagrada Bruta",
+      "iconKey": "ItemIcon59991"
+    },
+    {
+      "id": "cetro_soberano",
+      "name": "Cetro do Soberano",
+      "searchQuery": "Cetro do Soberano",
+      "expectedOfferName": "Cetro do Soberano Bruto",
+      "iconKey": "ItemIcon59992"
+    },
+    {
+      "id": "esplendor_nemen",
+      "name": "Esplendor da Ilusão de Nemen",
+      "searchQuery": "Esplendor da Ilusão de Nemen",
+      "expectedOfferName": "Esplendor da Ilusão de Nemen Bruto",
+      "iconKey": "ItemIcon59990"
     }
   ],
   "categories": [
@@ -232,32 +280,164 @@
       "id": "sagrado",
       "name": "Sagrado",
       "order": 2,
-      "isDataConfirmed": false,
-      "dataNote": "Receitas reais da categoria Sagrado ainda não foram informadas. Preencha Data/receitas.json e defina isDataConfirmed=true.",
+      "isDataConfirmed": true,
+      "dataNote": null,
       "materialIds": [
-        "sagrado_pendente_1",
-        "sagrado_pendente_2"
+        "anel_crepusculo",
+        "roda_destino",
+        "esmeralda_princesa",
+        "gloria_soberano",
+        "mascara_tsu",
+        "beijo_senhora",
+        "cetro_soberano",
+        "malicia_conselheiro",
+        "lamento_dinastia",
+        "asas_soberano",
+        "esplendor_nemen",
+        "lamina_demoniaca",
+        "absurdo_senhora",
+        "espirito_chungyun",
+        "arco_soberano",
+        "cinzas_ilusao",
+        "morte_demonio",
+        "coracao_chungyun"
       ],
       "equipmentRecipes": [
         {
           "equipmentId": "bota",
           "craftingFeeCoins": 0,
-          "materials": []
+          "materials": [
+            {
+              "materialId": "anel_crepusculo",
+              "quantity": 800
+            },
+            {
+              "materialId": "gloria_soberano",
+              "quantity": 400
+            },
+            {
+              "materialId": "mascara_tsu",
+              "quantity": 40
+            },
+            {
+              "materialId": "roda_destino",
+              "quantity": 10
+            },
+            {
+              "materialId": "beijo_senhora",
+              "quantity": 320
+            },
+            {
+              "materialId": "cetro_soberano",
+              "quantity": 35
+            },
+            {
+              "materialId": "esmeralda_princesa",
+              "quantity": 10
+            }
+          ]
         },
         {
           "equipmentId": "luva",
           "craftingFeeCoins": 0,
-          "materials": []
+          "materials": [
+            {
+              "materialId": "anel_crepusculo",
+              "quantity": 800
+            },
+            {
+              "materialId": "malicia_conselheiro",
+              "quantity": 400
+            },
+            {
+              "materialId": "lamento_dinastia",
+              "quantity": 40
+            },
+            {
+              "materialId": "roda_destino",
+              "quantity": 10
+            },
+            {
+              "materialId": "asas_soberano",
+              "quantity": 320
+            },
+            {
+              "materialId": "esplendor_nemen",
+              "quantity": 35
+            },
+            {
+              "materialId": "esmeralda_princesa",
+              "quantity": 10
+            }
+          ]
         },
         {
           "equipmentId": "calca",
           "craftingFeeCoins": 0,
-          "materials": []
+          "materials": [
+            {
+              "materialId": "anel_crepusculo",
+              "quantity": 800
+            },
+            {
+              "materialId": "lamina_demoniaca",
+              "quantity": 400
+            },
+            {
+              "materialId": "absurdo_senhora",
+              "quantity": 40
+            },
+            {
+              "materialId": "roda_destino",
+              "quantity": 10
+            },
+            {
+              "materialId": "espirito_chungyun",
+              "quantity": 320
+            },
+            {
+              "materialId": "arco_soberano",
+              "quantity": 35
+            },
+            {
+              "materialId": "esmeralda_princesa",
+              "quantity": 10
+            }
+          ]
         },
         {
           "equipmentId": "peitoral",
           "craftingFeeCoins": 0,
-          "materials": []
+          "materials": [
+            {
+              "materialId": "anel_crepusculo",
+              "quantity": 800
+            },
+            {
+              "materialId": "cinzas_ilusao",
+              "quantity": 400
+            },
+            {
+              "materialId": "morte_demonio",
+              "quantity": 40
+            },
+            {
+              "materialId": "roda_destino",
+              "quantity": 10
+            },
+            {
+              "materialId": "asas_soberano",
+              "quantity": 320
+            },
+            {
+              "materialId": "coracao_chungyun",
+              "quantity": 35
+            },
+            {
+              "materialId": "esmeralda_princesa",
+              "quantity": 10
+            }
+          ]
         }
       ]
     }

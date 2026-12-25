@@ -499,7 +499,25 @@ internal static class Program
         AssertEqual(200, catalog.GetRequiredQuantity("milenar", "luva", "malicia_conselheiro"), "luva malicia");
         AssertEqual(20, catalog.GetRequiredQuantity("milenar", "luva", "lamento_dinastia"), "luva lamento");
         AssertEqual(0, catalog.GetRequiredQuantity("milenar", "bota", "cinzas_ilusao"), "bota nao usa cinzas");
-        AssertTrue(!catalog.GetCategory("sagrado").IsDataConfirmed, "Sagrado segue pendente");
+
+        var sagrado = catalog.GetCategory("sagrado");
+        AssertTrue(sagrado.IsDataConfirmed, "Sagrado deve estar confirmado");
+        AssertEqual(18, sagrado.MaterialIds.Count, "Sagrado tem 18 materiais");
+        AssertEqual(800, catalog.GetRequiredQuantity("sagrado", "peitoral", "anel_crepusculo"), "sagrado peitoral anel");
+        AssertEqual(400, catalog.GetRequiredQuantity("sagrado", "peitoral", "cinzas_ilusao"), "sagrado peitoral cinzas");
+        AssertEqual(40, catalog.GetRequiredQuantity("sagrado", "peitoral", "morte_demonio"), "sagrado peitoral morte");
+        AssertEqual(10, catalog.GetRequiredQuantity("sagrado", "peitoral", "roda_destino"), "sagrado peitoral roda");
+        AssertEqual(320, catalog.GetRequiredQuantity("sagrado", "peitoral", "asas_soberano"), "sagrado peitoral asas");
+        AssertEqual(35, catalog.GetRequiredQuantity("sagrado", "peitoral", "coracao_chungyun"), "sagrado peitoral coracao");
+        AssertEqual(10, catalog.GetRequiredQuantity("sagrado", "peitoral", "esmeralda_princesa"), "sagrado peitoral esmeralda");
+        AssertEqual(320, catalog.GetRequiredQuantity("sagrado", "calca", "espirito_chungyun"), "sagrado calca espirito");
+        AssertEqual(35, catalog.GetRequiredQuantity("sagrado", "calca", "arco_soberano"), "sagrado calca arco");
+        AssertEqual(320, catalog.GetRequiredQuantity("sagrado", "bota", "beijo_senhora"), "sagrado bota beijo");
+        AssertEqual(35, catalog.GetRequiredQuantity("sagrado", "bota", "cetro_soberano"), "sagrado bota cetro");
+        AssertEqual(320, catalog.GetRequiredQuantity("sagrado", "luva", "asas_soberano"), "sagrado luva asas");
+        AssertEqual(35, catalog.GetRequiredQuantity("sagrado", "luva", "esplendor_nemen"), "sagrado luva esplendor");
+        var esmeralda = catalog.GetMaterial("esmeralda_princesa");
+        AssertEqual(10, esmeralda.Conversions!.Single().UnitsPerMaterial, "esmeralda 10 fragmentos");
     }
 
     private static void TestClientDisplayText()

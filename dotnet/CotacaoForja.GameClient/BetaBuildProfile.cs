@@ -23,12 +23,14 @@ public static class BetaBuildProfile
     public const ulong ShopPageIndexOffset = 0x3D4;
     public const ulong ShopPageCountOffset = 0x3E0;
 
-    // Tabela de diálogos (key+0x08, value+0x10) e Win_ShopItemList.
+    // Tabela de diálogos (key+0x08, value+0x10): resultados (Win_ShopItemList) e lista inicial (Win_ShopList).
     public const ulong UiDialogTableOffset = 0x3F0;
     public const int DialogTableKeyOffset = 0x08;
     public const int DialogTableValueOffset = 0x10;
     public const string ShopDialogName = "Win_ShopItemList";
     public const ulong ShopDialogVTableRva = 0x14A2E18;
+    public const string ShopListDialogName = "Win_ShopList";
+    public const ulong ShopListDialogVTableRva = 0x14A3690;
 
     // Campos do diálogo.
     public const ulong DialogVisibleOffset = 0xD8;

@@ -321,6 +321,182 @@
       },
       "png": "200335.png",
       "pixel_sha256": "548e44670ea8c27794f24937fa3656cfe4e2884496f6cbc59fe0fa65d5a45878"
+    },
+    {
+      "item_id": 59990,
+      "name": "Esplendor da Ilusão de Nemen",
+      "file_icon": "幻灵圣母的瑶光.dds",
+      "atlas_rectangle": {
+        "index": 8114,
+        "row": 63,
+        "column": 50,
+        "x": 1600,
+        "y": 2016,
+        "width": 32,
+        "height": 32
+      },
+      "png": "59990.png",
+      "pixel_sha256": "bbf33342cce4c15556dfd9c832177824919c9d8a98f93b9767f079e58263de7f"
+    },
+    {
+      "item_id": 59991,
+      "name": "Beijo da Senhora Sagrada",
+      "file_icon": "圣母之吻.dds",
+      "atlas_rectangle": {
+        "index": 6567,
+        "row": 51,
+        "column": 39,
+        "x": 1248,
+        "y": 1632,
+        "width": 32,
+        "height": 32
+      },
+      "png": "59991.png",
+      "pixel_sha256": "12dc49889526b43af6996e24b3b257bdf161cce9a6b4891103432478326cb618"
+    },
+    {
+      "item_id": 59992,
+      "name": "Cetro do Soberano",
+      "file_icon": "王者的权杖.dds",
+      "atlas_rectangle": {
+        "index": 10520,
+        "row": 82,
+        "column": 24,
+        "x": 768,
+        "y": 2624,
+        "width": 32,
+        "height": 32
+      },
+      "png": "59992.png",
+      "pixel_sha256": "fbf65c8bfc4a0aede481605bb4f26c57269ad98dc4023b6c80f773805ea8bea9"
+    },
+    {
+      "item_id": 59993,
+      "name": "Arco do Soberano",
+      "file_icon": "王者的神弓.dds",
+      "atlas_rectangle": {
+        "index": 10521,
+        "row": 82,
+        "column": 25,
+        "x": 800,
+        "y": 2624,
+        "width": 32,
+        "height": 32
+      },
+      "png": "59993.png",
+      "pixel_sha256": "0c3984efcb267f3afe45b0a71e00edd2bcc8865c2377e92d7a4f60df3e216e12"
+    },
+    {
+      "item_id": 59994,
+      "name": "Asas do Soberano",
+      "file_icon": "王者的光翼.dds",
+      "atlas_rectangle": {
+        "index": 10519,
+        "row": 82,
+        "column": 23,
+        "x": 736,
+        "y": 2624,
+        "width": 32,
+        "height": 32
+      },
+      "png": "59994.png",
+      "pixel_sha256": "786fcf7b106d5a110ee69001e8dd3bee6023085893c88e2da45afdafeb97ba87"
+    },
+    {
+      "item_id": 59995,
+      "name": "Coração Sincero de Chungyun",
+      "file_icon": "重云的赤诚之心.dds",
+      "atlas_rectangle": {
+        "index": 13242,
+        "row": 103,
+        "column": 58,
+        "x": 1856,
+        "y": 3296,
+        "width": 32,
+        "height": 32
+      },
+      "png": "59995.png",
+      "pixel_sha256": "cc9367e49fbc6378c670d16ea06fcead74ab3606c58c1b14d8f69b5b75be22f0"
+    },
+    {
+      "item_id": 59996,
+      "name": "Espírito Guerreiro de Chungyun",
+      "file_icon": "重云的斗魂.dds",
+      "atlas_rectangle": {
+        "index": 13241,
+        "row": 103,
+        "column": 57,
+        "x": 1824,
+        "y": 3296,
+        "width": 32,
+        "height": 32
+      },
+      "png": "59996.png",
+      "pixel_sha256": "ce26edcd8188bc34a9d000fd53ef6db582688953a994efe2970d2a224782efd1"
+    },
+    {
+      "item_id": 59997,
+      "name": "Esmeralda Fumegante da Princesa",
+      "file_icon": "明月姬的烟翡.dds",
+      "atlas_rectangle": {
+        "index": 9030,
+        "row": 70,
+        "column": 70,
+        "x": 2240,
+        "y": 2240,
+        "width": 32,
+        "height": 32
+      },
+      "png": "59997.png",
+      "pixel_sha256": "41803e83212405f4ad980274aeb6b9f8768581c664cf0ef2e67ecfc0d3974427"
+    },
+    {
+      "item_id": 200886,
+      "name": "Beijo da Senhora Sagrada Bruta",
+      "file_icon": "1圣母之吻.dds",
+      "atlas_rectangle": {
+        "index": 14714,
+        "row": 114,
+        "column": 122,
+        "x": 3904,
+        "y": 3648,
+        "width": 32,
+        "height": 32
+      },
+      "png": "200886.png",
+      "pixel_sha256": "53a26773265873aaa21259bdc6f4586543d297dec66781a0876bf9bfc6350780"
+    },
+    {
+      "item_id": 200887,
+      "name": "Cetro do Soberano Bruto",
+      "file_icon": "1王者的权杖.dds",
+      "atlas_rectangle": {
+        "index": 14715,
+        "row": 114,
+        "column": 123,
+        "x": 3936,
+        "y": 3648,
+        "width": 32,
+        "height": 32
+      },
+      "png": "200887.png",
+      "pixel_sha256": "90e11764d8038bea7ceaee20d165bfe34a2ad04715459d7d019679c08feb6177"
+    },
+    {
+      "item_id": 200888,
+      "name": "Arco do Soberano Bruto",
+      "file_icon": "1王者的神弓.dds",
+      "atlas_rectangle": {
+        "index": 14716,
+        "row": 114,
+        "column": 124,
+        "x": 3968,
+        "y": 3648,
+        "width": 32,
+        "height": 32
+      },
+      "png": "200888.png",
+      "pixel_sha256": "9f1bcd46923c50af9e448a6a36b231dff97922350ad82812e980faf6187eb1cc"
     }
   ]
 }

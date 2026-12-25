@@ -4,75 +4,115 @@
         xmlns:shell="clr-namespace:System.Windows.Shell;assembly=PresentationFramework"
         xmlns:controls="clr-namespace:CotacaoForja.Controls"
         Title="Cotação de Forja" Width="1340" Height="780" MinWidth="1240" MinHeight="740" Language="pt-BR"
+        Icon="/CotacaoForja;component/consiguinacao.ico"
         WindowStartupLocation="CenterScreen" WindowStyle="None"
-        Background="{StaticResource BgWindowBrush}" Foreground="{StaticResource TextPrimaryBrush}" FontFamily="Segoe UI" FontSize="13">
+        Background="{DynamicResource BgWindowBrush}" Foreground="{DynamicResource TextPrimaryBrush}" FontFamily="Segoe UI" FontSize="13">
     <Window.Resources><BooleanToVisibilityConverter x:Key="BoolToVisibility"/></Window.Resources>
     <shell:WindowChrome.WindowChrome>
         <shell:WindowChrome CaptionHeight="48" ResizeBorderThickness="6" CornerRadius="8" GlassFrameThickness="0" UseAeroCaptionButtons="False"/>
     </shell:WindowChrome.WindowChrome>
-    <Border BorderBrush="#DCE1E7" BorderThickness="1">
+    <Border BorderBrush="{DynamicResource BorderSubtleBrush}" BorderThickness="1">
         <Grid>
             <Grid.RowDefinitions><RowDefinition Height="50"/><RowDefinition Height="78"/><RowDefinition Height="*"/></Grid.RowDefinitions>
             <Grid Margin="18,0,5,0">
                 <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                    <Border Background="#397F91" CornerRadius="5" Width="28" Height="28" Margin="0,0,12,0">
-                        <TextBlock Text="▦" Foreground="White" FontSize="20" HorizontalAlignment="Center" VerticalAlignment="Center"/>
-                    </Border>
+                    <Image Source="/CotacaoForja;component/consiguinacao.ico"
+                           Width="28" Height="28" Margin="0,0,12,0"
+                           RenderOptions.BitmapScalingMode="HighQuality"/>
                     <StackPanel>
                         <TextBlock Text="Cotação de Forja" FontWeight="SemiBold" FontSize="14"/>
                         <StackPanel Orientation="Horizontal" Margin="0,3,0,0">
                             <Ellipse Width="7" Height="7" Margin="0,0,6,0">
-                                <Ellipse.Style><Style TargetType="Ellipse"><Setter Property="Fill" Value="{StaticResource StatusRedBrush}"/><Style.Triggers><DataTrigger Binding="{Binding IsSearchWindowOpen}" Value="True"><Setter Property="Fill" Value="{StaticResource StatusGreenBrush}"/></DataTrigger></Style.Triggers></Style></Ellipse.Style>
+                                <Ellipse.Style><Style TargetType="Ellipse"><Setter Property="Fill" Value="{DynamicResource StatusRedBrush}"/><Style.Triggers><DataTrigger Binding="{Binding IsSearchWindowOpen}" Value="True"><Setter Property="Fill" Value="{DynamicResource StatusGreenBrush}"/></DataTrigger></Style.Triggers></Style></Ellipse.Style>
                             </Ellipse>
-                            <TextBlock Text="{Binding StatusText}" Foreground="#68737F" FontSize="11"/>
+                            <TextBlock Text="{Binding StatusText}" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="11"/>
                         </StackPanel>
                     </StackPanel>
                 </StackPanel>
-                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center" shell:WindowChrome.IsHitTestVisibleInChrome="True">
-                    <ComboBox x:Name="ClientComboBox"
-                              ItemsSource="{Binding Clients}"
-                              SelectedItem="{Binding SelectedClient, Mode=TwoWay}"
-                              DisplayMemberPath="DisplayText"
-                              DropDownOpened="OnClientDropDownOpened"
-                              Width="180"
-                              Height="30"
-                              Margin="0,0,12,0"
-                              VerticalAlignment="Center"
-                              ToolTip="Selecionar processo do jogo vinculado">
-                        <ComboBox.Style>
-                            <Style TargetType="ComboBox" BasedOn="{StaticResource {x:Type ComboBox}}">
-                                <Style.Triggers>
-                                    <DataTrigger Binding="{Binding IsBusy}" Value="True">
-                                        <Setter Property="IsEnabled" Value="False"/>
-                                    </DataTrigger>
-                                </Style.Triggers>
-                            </Style>
-                        </ComboBox.Style>
-                    </ComboBox>
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Top" shell:WindowChrome.IsHitTestVisibleInChrome="True">
                     <Button Content="−" Style="{StaticResource CaptionButton}" Click="OnMinimizeClick" ToolTip="Minimizar"/>
                     <Button Content="□" Style="{StaticResource CaptionButton}" Click="OnMaximizeRestoreClick" ToolTip="Maximizar / Restaurar"/>
                     <Button Content="×" Style="{StaticResource CaptionButton}" Click="OnCloseClick" ToolTip="Fechar"/>
                 </StackPanel>
             </Grid>
             <TextBlock Grid.Row="1" Text="Visão Consolidada / Cotação de Compras" FontSize="30" FontWeight="SemiBold" Margin="30,0" VerticalAlignment="Center"/>
-            <Border Grid.Row="2" Margin="24,8,24,24" CornerRadius="10" BorderThickness="1" BorderBrush="#DCE1E7" Background="White">
+            <Border Grid.Row="2" Margin="24,8,24,24" CornerRadius="10" BorderThickness="1" BorderBrush="{DynamicResource BorderSubtleBrush}" Background="{DynamicResource BgSurfaceBrush}">
                 <Grid>
-                    <Grid.ColumnDefinitions><ColumnDefinition Width="250"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
-                    <Border BorderBrush="#DCE1E7" BorderThickness="0,0,1,0" Background="#F8FAFB" CornerRadius="10,0,0,10">
-                        <Grid Margin="22,26,22,24">
-                            <Grid.Style><Style TargetType="Grid"><Style.Triggers><DataTrigger Binding="{Binding IsBusy}" Value="True"><Setter Property="IsEnabled" Value="False"/></DataTrigger></Style.Triggers></Style></Grid.Style>
-                            <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
-                            <TextBlock Text="Equipamentos" FontSize="19" FontWeight="SemiBold" Margin="0,0,0,16"/>
-                            <ItemsControl Grid.Row="1" ItemsSource="{Binding Equipments}">
+                    <Grid.ColumnDefinitions><ColumnDefinition Width="260"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                    <Border BorderBrush="{DynamicResource BorderSubtleBrush}" BorderThickness="0,0,1,0" Background="{DynamicResource BgSidebarBrush}" CornerRadius="10,0,0,10">
+                        <Grid Margin="20,20,20,24">
+                            <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+                            <!-- Seletor compacto de conta online + botão discreto de tema -->
+                            <Grid Grid.Row="0" Margin="0,0,0,18">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <ComboBox x:Name="ClientComboBox"
+                                          Grid.Column="0"
+                                          ItemsSource="{Binding Clients}"
+                                          SelectedItem="{Binding SelectedClient, Mode=TwoWay}"
+                                          DisplayMemberPath="DisplayText"
+                                          DropDownOpened="OnClientDropDownOpened"
+                                          Height="32"
+                                          VerticalAlignment="Center"
+                                          ToolTip="Selecionar conta online vinculada">
+                                    <ComboBox.Style>
+                                        <Style TargetType="ComboBox" BasedOn="{StaticResource {x:Type ComboBox}}">
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding IsBusy}" Value="True">
+                                                    <Setter Property="IsEnabled" Value="False"/>
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </ComboBox.Style>
+                                </ComboBox>
+                                <Button Grid.Column="1"
+                                        Command="{Binding ToggleThemeCommand}"
+                                        Width="32"
+                                        Height="32"
+                                        Margin="8,0,0,0"
+                                        Padding="0"
+                                        Background="{DynamicResource BgInputBrush}"
+                                        BorderBrush="{DynamicResource BorderSubtleBrush}"
+                                        BorderThickness="1"
+                                        ToolTip="Alternar tema claro / escuro">
+                                    <Viewbox Width="15" Height="15">
+                                        <Path Stroke="{DynamicResource TextSecondaryBrush}"
+                                              StrokeThickness="1.7"
+                                              StrokeStartLineCap="Round"
+                                              StrokeEndLineCap="Round"
+                                              StrokeLineJoin="Round"
+                                              Fill="Transparent">
+                                            <Path.Style>
+                                                <Style TargetType="Path">
+                                                    <!-- Lua (modo claro ativo -> ir para escuro) -->
+                                                    <Setter Property="Data" Value="M19,14.5 A7.5,7.5 0 1,1 9.5,5 A5.8,5.8 0 0,0 19,14.5 Z"/>
+                                                    <Style.Triggers>
+                                                        <DataTrigger Binding="{Binding IsDarkTheme}" Value="True">
+                                                            <!-- Sol (modo escuro ativo -> ir para claro) -->
+                                                            <Setter Property="Data" Value="M12,7.5 A4.5,4.5 0 1,0 12,16.5 A4.5,4.5 0 1,0 12,7.5 Z M12,2.5 L12,4.5 M12,19.5 L12,21.5 M2.5,12 L4.5,12 M19.5,12 L21.5,12 M5.3,5.3 L6.7,6.7 M17.3,17.3 L18.7,18.7 M18.7,5.3 L17.3,6.7 M6.7,17.3 L5.3,18.7"/>
+                                                        </DataTrigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </Path.Style>
+                                        </Path>
+                                    </Viewbox>
+                                </Button>
+                            </Grid>
+
+                            <TextBlock Grid.Row="1" Text="Equipamentos" FontSize="19" FontWeight="SemiBold" Margin="0,0,0,16"/>
+                            <ItemsControl Grid.Row="2" ItemsSource="{Binding Equipments}">
+                                <ItemsControl.Style><Style TargetType="ItemsControl"><Style.Triggers><DataTrigger Binding="{Binding IsBusy}" Value="True"><Setter Property="IsEnabled" Value="False"/></DataTrigger></Style.Triggers></Style></ItemsControl.Style>
                                 <ItemsControl.ItemTemplate><DataTemplate>
                                     <Border Margin="0,0,0,9" CornerRadius="7" BorderThickness="1" Cursor="Hand"
                                             ToolTip="{Binding TooltipText}"
                                             MouseLeftButtonDown="OnEquipmentCardMouseLeftButtonDown">
                                         <Border.Style><Style TargetType="Border">
-                                            <Setter Property="Background" Value="White"/><Setter Property="BorderBrush" Value="#DCE1E7"/>
+                                            <Setter Property="Background" Value="{DynamicResource BgSurfaceBrush}"/><Setter Property="BorderBrush" Value="{DynamicResource BorderSubtleBrush}"/>
                                             <Style.Triggers>
-                                                <Trigger Property="IsMouseOver" Value="True"><Setter Property="Background" Value="#F4F7F9"/></Trigger>
-                                                <DataTrigger Binding="{Binding IsActive}" Value="True"><Setter Property="Background" Value="#EDF5F7"/><Setter Property="BorderBrush" Value="#397F91"/><Setter Property="BorderThickness" Value="1.5"/></DataTrigger>
+                                                <Trigger Property="IsMouseOver" Value="True"><Setter Property="Background" Value="{DynamicResource BgHoverBrush}"/></Trigger>
+                                                <DataTrigger Binding="{Binding IsActive}" Value="True"><Setter Property="Background" Value="{DynamicResource BgSelectedCardBrush}"/><Setter Property="BorderBrush" Value="{DynamicResource TealBorderBrush}"/><Setter Property="BorderThickness" Value="1.5"/></DataTrigger>
                                             </Style.Triggers>
                                         </Style></Border.Style>
                                         <Grid>
@@ -80,51 +120,62 @@
                                             <Border Width="3" HorizontalAlignment="Left" CornerRadius="6,0,0,6">
                                                 <Border.Style><Style TargetType="Border">
                                                     <Setter Property="Background" Value="Transparent"/>
-                                                    <Style.Triggers><DataTrigger Binding="{Binding IsActive}" Value="True"><Setter Property="Background" Value="#397F91"/></DataTrigger></Style.Triggers>
+                                                    <Style.Triggers><DataTrigger Binding="{Binding IsActive}" Value="True"><Setter Property="Background" Value="{DynamicResource TealBorderBrush}"/></DataTrigger></Style.Triggers>
                                                 </Style></Border.Style>
                                             </Border>
                                             <CheckBox Grid.Column="0" IsChecked="{Binding IsSelected, Mode=TwoWay}"
                                                       VerticalAlignment="Center" Margin="12,0,6,0"
                                                       ToolTip="Incluir ou excluir do cálculo total"/>
                                             <StackPanel Grid.Column="1" Orientation="Horizontal" Margin="2,13,10,13" VerticalAlignment="Center" Background="Transparent">
-                                                <Viewbox Width="24" Height="28" Margin="0,0,10,0"><Path Data="{Binding IconGeometry}" Fill="#687D86"/></Viewbox>
+                                                <Viewbox Width="24" Height="28" Margin="0,0,10,0"><Path Data="{Binding IconGeometry}" Fill="{DynamicResource EquipmentIconBrush}"/></Viewbox>
                                                 <StackPanel>
                                                     <TextBlock Text="{Binding Name}" FontWeight="SemiBold" FontSize="14"/>
-                                                    <TextBlock Text="{Binding EstimateText, StringFormat='Estimativa: {0}'}" Foreground="#68737F" FontSize="11" Margin="0,3,0,0"/>
+                                                    <TextBlock Text="{Binding EstimateText, StringFormat='Estimativa: {0}'}" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="11" Margin="0,3,0,0"/>
                                                 </StackPanel>
                                             </StackPanel>
                                         </Grid>
                                     </Border>
                                 </DataTemplate></ItemsControl.ItemTemplate>
                             </ItemsControl>
-                            <Border Grid.Row="2" VerticalAlignment="Top" Margin="0,4,0,0" CornerRadius="7" BorderThickness="1" Cursor="Hand"
+                            <Border Grid.Row="3" VerticalAlignment="Top" Margin="0,4,0,0" CornerRadius="7" BorderThickness="1" Cursor="Hand"
                                     MouseLeftButtonDown="OnSummaryCardMouseLeftButtonDown"
                                     ToolTip="Ver lista consolidada de compras de todos os equipamentos marcados">
                                 <Border.Style><Style TargetType="Border">
-                                    <Setter Property="Background" Value="White"/><Setter Property="BorderBrush" Value="#DCE1E7"/>
+                                    <Setter Property="Background" Value="{DynamicResource BgSurfaceBrush}"/><Setter Property="BorderBrush" Value="{DynamicResource BorderSubtleBrush}"/>
                                     <Style.Triggers>
-                                        <Trigger Property="IsMouseOver" Value="True"><Setter Property="Background" Value="#F4F7F9"/></Trigger>
-                                        <DataTrigger Binding="{Binding IsSummaryActive}" Value="True"><Setter Property="Background" Value="#EDF5F7"/><Setter Property="BorderBrush" Value="#397F91"/><Setter Property="BorderThickness" Value="1.5"/></DataTrigger>
+                                        <Trigger Property="IsMouseOver" Value="True"><Setter Property="Background" Value="{DynamicResource BgHoverBrush}"/></Trigger>
+                                        <DataTrigger Binding="{Binding IsSummaryActive}" Value="True"><Setter Property="Background" Value="{DynamicResource BgSelectedCardBrush}"/><Setter Property="BorderBrush" Value="{DynamicResource TealBorderBrush}"/><Setter Property="BorderThickness" Value="1.5"/></DataTrigger>
                                     </Style.Triggers>
                                 </Style></Border.Style>
                                 <Grid>
                                     <Border Width="3" HorizontalAlignment="Left" CornerRadius="6,0,0,6">
                                         <Border.Style><Style TargetType="Border">
                                             <Setter Property="Background" Value="Transparent"/>
-                                            <Style.Triggers><DataTrigger Binding="{Binding IsSummaryActive}" Value="True"><Setter Property="Background" Value="#397F91"/></DataTrigger></Style.Triggers>
+                                            <Style.Triggers><DataTrigger Binding="{Binding IsSummaryActive}" Value="True"><Setter Property="Background" Value="{DynamicResource TealBorderBrush}"/></DataTrigger></Style.Triggers>
                                         </Style></Border.Style>
                                     </Border>
                                     <StackPanel Orientation="Horizontal" Margin="14,11,12,11">
-                                        <TextBlock Text="▦" Foreground="#397F91" FontSize="14" Margin="0,0,9,0" VerticalAlignment="Center"/>
+                                        <TextBlock Text="▦" Foreground="{DynamicResource TealBorderBrush}" FontSize="14" Margin="0,0,9,0" VerticalAlignment="Center"/>
                                         <TextBlock Text="Resumo do Set" FontWeight="SemiBold" FontSize="13.5" VerticalAlignment="Center"/>
                                     </StackPanel>
                                 </Grid>
                             </Border>
-                            <ItemsControl Grid.Row="3" ItemsSource="{Binding Categories}" Margin="0,18,0,0">
+                            <ItemsControl Grid.Row="4" ItemsSource="{Binding Categories}" Margin="0,18,0,0">
+                                <ItemsControl.Style><Style TargetType="ItemsControl"><Style.Triggers><DataTrigger Binding="{Binding IsBusy}" Value="True"><Setter Property="IsEnabled" Value="False"/></DataTrigger></Style.Triggers></Style></ItemsControl.Style>
                                 <ItemsControl.ItemsPanel><ItemsPanelTemplate><UniformGrid Rows="1"/></ItemsPanelTemplate></ItemsControl.ItemsPanel>
                                 <ItemsControl.ItemTemplate><DataTemplate>
                                     <Button Content="{Binding Name}" Command="{Binding DataContext.SelectCategoryCommand, RelativeSource={RelativeSource AncestorType=Window}}" CommandParameter="{Binding}" Padding="8,9" Margin="1,0">
-                                        <Button.Style><Style TargetType="Button" BasedOn="{StaticResource {x:Type Button}}"><Setter Property="Background" Value="#EDF0F3"/><Setter Property="BorderBrush" Value="#EDF0F3"/><Style.Triggers><DataTrigger Binding="{Binding IsActive}" Value="True"><Setter Property="Background" Value="White"/><Setter Property="BorderBrush" Value="#BACED5"/><Setter Property="FontWeight" Value="SemiBold"/></DataTrigger></Style.Triggers></Style></Button.Style>
+                                        <Button.Style><Style TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+                                            <Setter Property="Background" Value="{DynamicResource BgTabInactiveBrush}"/>
+                                            <Setter Property="BorderBrush" Value="{DynamicResource BgTabInactiveBrush}"/>
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding IsActive}" Value="True">
+                                                    <Setter Property="Background" Value="{DynamicResource BgSurfaceBrush}"/>
+                                                    <Setter Property="BorderBrush" Value="{DynamicResource BorderTabActiveBrush}"/>
+                                                    <Setter Property="FontWeight" Value="SemiBold"/>
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style></Button.Style>
                                     </Button>
                                 </DataTemplate></ItemsControl.ItemTemplate>
                             </ItemsControl>
@@ -136,19 +187,19 @@
                             <TextBlock Text="{Binding ActiveViewTitle}" FontSize="20" FontWeight="SemiBold"/>
                             <DockPanel Margin="0,18,0,0">
                                 <CheckBox Content="Ocultar materiais não utilizados" DockPanel.Dock="Right" HorizontalAlignment="Right" IsChecked="{Binding HideUnused}" VerticalAlignment="Center"/>
-                                <Border Background="#F0F3F5" CornerRadius="5" Padding="12,9" HorizontalAlignment="Left" Margin="0,0,14,0">
+                                <Border Background="{DynamicResource BgSubtleBrush}" CornerRadius="5" Padding="12,9" HorizontalAlignment="Left" Margin="0,0,14,0">
                                     <TextBlock Text="{Binding SelectionSummary}" FontSize="12"/>
                                 </Border>
                             </DockPanel>
                         </StackPanel>
-                        <Border Grid.Row="1" Background="#FFF6E4" CornerRadius="5" Padding="12,9" Margin="24,0,24,12" Visibility="{Binding HasUnconfirmedData, Converter={StaticResource BoolToVisibility}}">
-                            <TextBlock Text="{Binding DataNoticeText}" Foreground="#8B6426" TextWrapping="Wrap"/>
+                        <Border Grid.Row="1" Background="{DynamicResource BgWarningBrush}" CornerRadius="5" Padding="12,9" Margin="24,0,24,12" Visibility="{Binding HasUnconfirmedData, Converter={StaticResource BoolToVisibility}}">
+                            <TextBlock Text="{Binding DataNoticeText}" Foreground="{DynamicResource TextWarningBrush}" TextWrapping="Wrap"/>
                         </Border>
-                        <Border Grid.Row="2" Margin="24,0,24,22" BorderBrush="#DCE1E7" BorderThickness="1" CornerRadius="6" ClipToBounds="True">
+                        <Border Grid.Row="2" Margin="24,0,24,22" BorderBrush="{DynamicResource BorderSubtleBrush}" BorderThickness="1" CornerRadius="6" ClipToBounds="True">
                             <DataGrid ItemsSource="{Binding VisibleMaterialRows}" AutoGenerateColumns="False" HeadersVisibility="Column"
                                       CanUserAddRows="False" CanUserDeleteRows="False" CanUserReorderColumns="False" CanUserSortColumns="False"
-                                      IsReadOnly="True" RowHeight="62" GridLinesVisibility="Horizontal" HorizontalGridLinesBrush="#E6EAEF"
-                                      BorderThickness="0" Background="White" RowHeaderWidth="0" SelectionMode="Single" FontSize="13"
+                                      IsReadOnly="True" RowHeight="62" GridLinesVisibility="Horizontal" HorizontalGridLinesBrush="{DynamicResource GridLineBrush}"
+                                      BorderThickness="0" Background="{DynamicResource BgSurfaceBrush}" RowHeaderWidth="0" SelectionMode="Single" FontSize="13"
                                       ScrollViewer.HorizontalScrollBarVisibility="Auto" ScrollViewer.VerticalScrollBarVisibility="Auto">
                                 <DataGrid.Style><Style TargetType="DataGrid"><Style.Triggers><DataTrigger Binding="{Binding IsBusy}" Value="True"><Setter Property="IsEnabled" Value="False"/></DataTrigger></Style.Triggers></Style></DataGrid.Style>
                                 <DataGrid.Columns>
@@ -164,22 +215,22 @@
                                         <controls:NumericSpinner Width="86" Height="32" Value="{Binding Owned, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" HorizontalAlignment="Left" ToolTip="Estoque compartilhado entre os equipamentos selecionados"/>
                                     </DataTemplate></DataGridTemplateColumn.CellTemplate></DataGridTemplateColumn>
                                     <DataGridTemplateColumn Header="Falta Comprar" Width="136"><DataGridTemplateColumn.CellTemplate><DataTemplate>
-                                        <TextBlock Text="{Binding MissingText}"><TextBlock.Style><Style TargetType="TextBlock"><Setter Property="Foreground" Value="#28323B"/><Style.Triggers><DataTrigger Binding="{Binding IsComplete}" Value="True"><Setter Property="Foreground" Value="#328058"/></DataTrigger></Style.Triggers></Style></TextBlock.Style></TextBlock>
+                                        <TextBlock Text="{Binding MissingText}"><TextBlock.Style><Style TargetType="TextBlock"><Setter Property="Foreground" Value="{DynamicResource TextBodyBrush}"/><Style.Triggers><DataTrigger Binding="{Binding IsComplete}" Value="True"><Setter Property="Foreground" Value="{DynamicResource TextCompleteBrush}"/></DataTrigger></Style.Triggers></Style></TextBlock.Style></TextBlock>
                                     </DataTemplate></DataGridTemplateColumn.CellTemplate></DataGridTemplateColumn>
                                     <DataGridTextColumn Header="Preço Unitário" Binding="{Binding UnitPriceText}" Width="127"><DataGridTextColumn.CellStyle><Style TargetType="DataGridCell" BasedOn="{StaticResource {x:Type DataGridCell}}"><Setter Property="ToolTip" Value="{Binding QuoteTooltip}"/></Style></DataGridTextColumn.CellStyle></DataGridTextColumn>
                                     <DataGridTextColumn Header="Subtotal" Binding="{Binding SubtotalText}" Width="118"><DataGridTextColumn.CellStyle><Style TargetType="DataGridCell" BasedOn="{StaticResource {x:Type DataGridCell}}"><Setter Property="ToolTip" Value="{Binding QuoteTooltip}"/></Style></DataGridTextColumn.CellStyle></DataGridTextColumn>
                                 </DataGrid.Columns>
                             </DataGrid>
                         </Border>
-                        <Border Grid.Row="3" BorderBrush="#E5E9EE" BorderThickness="0,1,0,0" Padding="24,22,24,24">
+                        <Border Grid.Row="3" BorderBrush="{DynamicResource BorderDividerBrush}" BorderThickness="0,1,0,0" Padding="24,22,24,24">
                             <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
                                 <StackPanel>
                                     <TextBlock FontSize="19" FontWeight="SemiBold" ToolTip="{Binding TotalTooltip}"><Run Text="Total Estimado: "/><Run Text="{Binding TotalText, Mode=OneWay}"/><Run Text=" Moedas"/></TextBlock>
-                                    <TextBlock Text="{Binding InventoryProgressText}" Foreground="#68737F" Margin="0,9,0,7"/>
-                                    <ProgressBar Value="{Binding InventoryProgress, Mode=OneWay}" Maximum="100" Height="4" Width="270" HorizontalAlignment="Left" Foreground="#397F91" Background="#EAF0F3" BorderThickness="0"/>
-                                    <TextBlock Text="{Binding ProgressMessage}" Foreground="#397F91" FontSize="11" Margin="0,6,0,0"/>
+                                    <TextBlock Text="{Binding InventoryProgressText}" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,9,0,7"/>
+                                    <ProgressBar Value="{Binding InventoryProgress, Mode=OneWay}" Maximum="100" Height="4" Width="270" HorizontalAlignment="Left" Foreground="{DynamicResource AccentBrush}" Background="{DynamicResource BgProgressTrackBrush}" BorderThickness="0"/>
+                                    <TextBlock Text="{Binding ProgressMessage}" Foreground="{DynamicResource TealBorderBrush}" FontSize="11" Margin="0,6,0,0"/>
                                 </StackPanel>
-                                <Button Grid.Column="1" Command="{Binding CalculateCommand}" Content="▦  Calcular cotação" Background="#397F91" Foreground="White" BorderBrush="#397F91" Height="42" Padding="20,0" VerticalAlignment="Center"/>
+                                <Button Grid.Column="1" Command="{Binding CalculateCommand}" Content="▦  Calcular cotação" Background="{DynamicResource AccentBrush}" Foreground="White" BorderBrush="{DynamicResource AccentBrush}" Height="42" Padding="20,0" VerticalAlignment="Center"/>
                             </Grid>
                         </Border>
                     </Grid>

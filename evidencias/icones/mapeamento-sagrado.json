@@ -1,0 +1,194 @@
+{
+  "elements_sha256": "641a07df6529a57cf31faf2cc9fa312ee8d4c6a53ad3a614f7c358d63f82f010",
+  "atlas": "C:\\Users\\Marcos Eduardo\\Desktop\\Programas PW\\Codigos PW\\sufaces\\iconlist_ivtrm.dds",
+  "matches": [
+    {
+      "item_id": 59990,
+      "name": "Esplendor da Ilusão de Nemen",
+      "list": "TASKNORMALMATTER_ESSENCE",
+      "file_icon": "幻灵圣母的瑶光.dds",
+      "atlas_matches": [
+        {
+          "index": 8114,
+          "row": 63,
+          "column": 50,
+          "x": 1600,
+          "y": 2016,
+          "width": 32,
+          "height": 32
+        }
+      ]
+    },
+    {
+      "item_id": 59991,
+      "name": "Beijo da Senhora Sagrada",
+      "list": "TASKNORMALMATTER_ESSENCE",
+      "file_icon": "圣母之吻.dds",
+      "atlas_matches": [
+        {
+          "index": 6567,
+          "row": 51,
+          "column": 39,
+          "x": 1248,
+          "y": 1632,
+          "width": 32,
+          "height": 32
+        }
+      ]
+    },
+    {
+      "item_id": 59992,
+      "name": "Cetro do Soberano",
+      "list": "TASKNORMALMATTER_ESSENCE",
+      "file_icon": "王者的权杖.dds",
+      "atlas_matches": [
+        {
+          "index": 10520,
+          "row": 82,
+          "column": 24,
+          "x": 768,
+          "y": 2624,
+          "width": 32,
+          "height": 32
+        }
+      ]
+    },
+    {
+      "item_id": 59993,
+      "name": "Arco do Soberano",
+      "list": "TASKNORMALMATTER_ESSENCE",
+      "file_icon": "王者的神弓.dds",
+      "atlas_matches": [
+        {
+          "index": 10521,
+          "row": 82,
+          "column": 25,
+          "x": 800,
+          "y": 2624,
+          "width": 32,
+          "height": 32
+        }
+      ]
+    },
+    {
+      "item_id": 59994,
+      "name": "Asas do Soberano",
+      "list": "TASKNORMALMATTER_ESSENCE",
+      "file_icon": "王者的光翼.dds",
+      "atlas_matches": [
+        {
+          "index": 10519,
+          "row": 82,
+          "column": 23,
+          "x": 736,
+          "y": 2624,
+          "width": 32,
+          "height": 32
+        }
+      ]
+    },
+    {
+      "item_id": 59995,
+      "name": "Coração Sincero de Chungyun",
+      "list": "TASKNORMALMATTER_ESSENCE",
+      "file_icon": "重云的赤诚之心.dds",
+      "atlas_matches": [
+        {
+          "index": 13242,
+          "row": 103,
+          "column": 58,
+          "x": 1856,
+          "y": 3296,
+          "width": 32,
+          "height": 32
+        }
+      ]
+    },
+    {
+      "item_id": 59996,
+      "name": "Espírito Guerreiro de Chungyun",
+      "list": "TASKNORMALMATTER_ESSENCE",
+      "file_icon": "重云的斗魂.dds",
+      "atlas_matches": [
+        {
+          "index": 13241,
+          "row": 103,
+          "column": 57,
+          "x": 1824,
+          "y": 3296,
+          "width": 32,
+          "height": 32
+        }
+      ]
+    },
+    {
+      "item_id": 59997,
+      "name": "Esmeralda Fumegante da Princesa",
+      "list": "TASKNORMALMATTER_ESSENCE",
+      "file_icon": "明月姬的烟翡.dds",
+      "atlas_matches": [
+        {
+          "index": 9030,
+          "row": 70,
+          "column": 70,
+          "x": 2240,
+          "y": 2240,
+          "width": 32,
+          "height": 32
+        }
+      ]
+    },
+    {
+      "item_id": 200886,
+      "name": "Beijo da Senhora Sagrada Bruta",
+      "list": "TASKNORMALMATTER_ESSENCE",
+      "file_icon": "1圣母之吻.dds",
+      "atlas_matches": [
+        {
+          "index": 14714,
+          "row": 114,
+          "column": 122,
+          "x": 3904,
+          "y": 3648,
+          "width": 32,
+          "height": 32
+        }
+      ]
+    },
+    {
+      "item_id": 200887,
+      "name": "Cetro do Soberano Bruto",
+      "list": "TASKNORMALMATTER_ESSENCE",
+      "file_icon": "1王者的权杖.dds",
+      "atlas_matches": [
+        {
+          "index": 14715,
+          "row": 114,
+          "column": 123,
+          "x": 3936,
+          "y": 3648,
+          "width": 32,
+          "height": 32
+        }
+      ]
+    },
+    {
+      "item_id": 200888,
+      "name": "Arco do Soberano Bruto",
+      "list": "TASKNORMALMATTER_ESSENCE",
+      "file_icon": "1王者的神弓.dds",
+      "atlas_matches": [
+        {
+          "index": 14716,
+          "row": 114,
+          "column": 124,
+          "x": 3968,
+          "y": 3648,
+          "width": 32,
+          "height": 32
+        }
+      ]
+    }
+  ],
+  "unmatched_names": []
+}
