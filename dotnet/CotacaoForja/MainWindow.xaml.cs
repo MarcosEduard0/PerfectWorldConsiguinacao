@@ -96,6 +96,15 @@ public partial class MainWindow : Window
         }
     }
 
+    private void OnUpdateOverlayMouseLeftButtonDown(object sender, MouseButtonEventArgs e)
+    {
+        if (DataContext is MainViewModel vm)
+        {
+            vm.CloseUpdateDialogCommand.Execute(null);
+            e.Handled = true;
+        }
+    }
+
     private static bool IsDescendantOfCheckBox(DependencyObject? source)
     {
         var current = source;

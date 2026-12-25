@@ -59,6 +59,9 @@ internal static class Program
         Run("Conversion ratio must be valid", TestInvalidConversion);
         Run("Consolidated inventory is consumed once across selected pieces", TestConsolidatedInventory);
         Run("Excess consolidated inventory never becomes a negative missing quantity", TestConsolidatedExcess);
+        Run("App version parser accepts tags and rejects prereleases", TestAppVersionParser);
+        Run("GitHub latest release parser detects a newer stable tag", TestGitHubReleaseParserNewer);
+        Run("GitHub latest release parser ignores current, draft and invalid payloads", TestGitHubReleaseParserIgnored);
 
         Console.WriteLine($"OK: {_passed} testes passaram.");
         return 0;
@@ -518,6 +521,63 @@ internal static class Program
         AssertEqual(35, catalog.GetRequiredQuantity("sagrado", "luva", "esplendor_nemen"), "sagrado luva esplendor");
         var esmeralda = catalog.GetMaterial("esmeralda_princesa");
         AssertEqual(10, esmeralda.Conversions!.Single().UnitsPerMaterial, "esmeralda 10 fragmentos");
+    }
+
+    private static void TestAppVersionParser()
+    {
+        AssertEqual(new Version(1, 2, 0, 0), AppVersion.Parse("v1.2.0"), "tag com prefixo v");
+        AssertEqual(new Version(1, 2, 0, 0), AppVersion.Parse("1.2.0+abc"), "metadados de commit são ignorados");
+        AssertEqual("v1.2.0", AppVersion.FormatDisplay(new Version(1, 2, 0, 0)), "exibição com prefixo v");
+        AssertTrue(AppVersion.Parse("v1.3.0-beta") is null, "pré-lançamento é rejeitado");
+        AssertTrue(AppVersion.IsNewer(new Version(1, 2, 1, 0), new Version(1, 2, 0, 0)), "versão remota maior");
+        AssertTrue(!AppVersion.IsNewer(new Version(1, 2, 0, 0), new Version(1, 2, 0, 0)), "mesma versão não é atualização");
+    }
+
+    private static void TestGitHubReleaseParserNewer()
+    {
+        const string json = """
+            {
+              "tag_name": "v1.2.0",
+              "draft": false,
+              "prerelease": false,
+              "html_url": "https://github.com/MarcosEduard0/PerfectWorldConsiguinacao/releases/tag/v1.2.0",
+              "body": "Correções de cotação"
+            }
+            """;
+        var result = GitHubReleaseParser.ParseLatestRelease(json, new Version(1, 0, 0, 0));
+        AssertTrue(result.UpdateAvailable && result.Release is not null, "release mais nova deve ser detectada");
+        AssertEqual("v1.2.0", result.Release!.DisplayVersion, "versão exibida da release");
+        AssertEqual("Correções de cotação", result.Release.Notes, "notas da release");
+        AssertTrue(GitHubReleaseParser.IsAllowedReleaseUrl(result.Release.ReleaseUrl), "URL da release deve ser do GitHub");
+    }
+
+    private static void TestGitHubReleaseParserIgnored()
+    {
+        const string currentJson = """
+            {
+              "tag_name": "v1.0.0",
+              "draft": false,
+              "prerelease": false,
+              "html_url": "https://github.com/MarcosEduard0/PerfectWorldConsiguinacao/releases/tag/v1.0.0",
+              "body": "Atual"
+            }
+            """;
+        AssertTrue(!GitHubReleaseParser.ParseLatestRelease(currentJson, new Version(1, 0, 0, 0)).UpdateAvailable,
+            "mesma tag não oferece atualização");
+
+        var draftJson = currentJson.Replace("\"draft\": false", "\"draft\": true")
+            .Replace("v1.0.0", "v1.1.0");
+        AssertTrue(!GitHubReleaseParser.ParseLatestRelease(draftJson, new Version(1, 0, 0, 0)).UpdateAvailable,
+            "rascunho é ignorado");
+
+        var untrustedJson = currentJson.Replace("v1.0.0", "v1.1.0")
+            .Replace("https://github.com/MarcosEduard0/PerfectWorldConsiguinacao/releases/tag/v1.1.0", "https://evil.example/release");
+        var untrusted = GitHubReleaseParser.ParseLatestRelease(untrustedJson, new Version(1, 0, 0, 0));
+        AssertTrue(untrusted.UpdateAvailable, "tag mais nova continua válida");
+        AssertEqual(GitHubReleaseParser.LatestReleasePageUrl, untrusted.Release!.ReleaseUrl,
+            "URL fora do GitHub cai no endereço padrão da release");
+        AssertTrue(!GitHubReleaseParser.IsAllowedReleaseUrl("http://github.com/MarcosEduard0/PerfectWorldConsiguinacao"),
+            "HTTP simples é rejeitado");
     }
 
     private static void TestClientDisplayText()

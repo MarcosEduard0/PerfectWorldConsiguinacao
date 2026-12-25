@@ -21,7 +21,8 @@ Scripts de investigação em `ferramentas/`; capturas e resultados delimitados e
 ## Aplicação .NET e receitas
 
 - Interface atual: tema claro `Themes/LightTheme.xaml`, painel lateral e tabela consolidada. `CategoryState.SharedOwned` guarda inventário por material/categoria; `SharedInventory.Allocate` distribui uma única vez entre peças. Editar seleção/estoque invalida cotação e não dispara consulta. Preço unitário é média ponderada do custo efetivamente cotado, incluindo conversões. Detalhes atuais no início do [HANDOFF.md](HANDOFF.md).
-- Validação: 22 testes Core e 16 verificações WPF offline em `ferramentas/VerificarInterface` (FakeMarket, sem jogo). Não confundir screenshots/valores de fixture com cotação real.
+- Validação: 26 testes Core e 35 verificações WPF offline em `ferramentas/VerificarInterface` (FakeMarket/FakeUpdates, sem jogo). Não confundir screenshots/valores de fixture com cotação real.
+- Versão atual: `<Version>` em `CotacaoForja.csproj`. A barra de título mostra `vX.X.X` e, se houver release estável mais nova em `MarcosEduard0/PerfectWorldConsiguinacao`, a pill de atualização. Falhas da API ficam silenciosas.
 
 - Solução `dotnet/CotacaoForja.sln`, WPF/.NET 9 x64, com Core, GameClient, UI e testes offline.
 - Receita fonte: `dotnet/CotacaoForja/Data/receitas.json`. O app carrega `Data/receitas.json` ao lado do executável uma única vez na inicialização; atualizar a fonte exige compilar/copiar o conteúdo e reabrir a aplicação.

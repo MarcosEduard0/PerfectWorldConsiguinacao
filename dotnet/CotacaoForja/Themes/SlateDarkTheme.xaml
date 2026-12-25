@@ -32,4 +32,8 @@
     <SolidColorBrush x:Key="StatusRedBrush" Color="#D48B45"/>
     <SolidColorBrush x:Key="ScrollThumbBrush" Color="#434954"/>
     <SolidColorBrush x:Key="ScrollThumbHoverBrush" Color="#565E6B"/>
+    <SolidColorBrush x:Key="UpdatePillBgBrush" Color="#243F42"/>
+    <SolidColorBrush x:Key="UpdatePillFgBrush" Color="#8FCDC4"/>
+    <SolidColorBrush x:Key="UpdatePillBorderBrush" Color="#3A5C5E"/>
+    <SolidColorBrush x:Key="OverlayScrimBrush" Color="#99080C10"/>
 </ResourceDictionary>

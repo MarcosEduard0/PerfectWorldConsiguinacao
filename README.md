@@ -18,6 +18,8 @@ dotnet build dotnet/CotacaoForja/CotacaoForja.csproj -c Debug -p:Platform=x64
 
 O app lê `Data/receitas.json` ao lado do executável ao iniciar. Ao alterar a receita fonte em `dotnet/CotacaoForja/Data/receitas.json`, compile e reabra o aplicativo. Debug, Debug x64 e Release x64 possuem cópias independentes. A imagem com quatro materiais zerados correspondia à cópia antiga de Debug x64; essa saída foi atualizada e conferida visualmente em 24/12/2026.
 
+A versão atual aparece na barra de título, ao lado do estado da pesquisa. Ao abrir, o programa consulta a última release em `https://github.com/MarcosEduard0/PerfectWorldConsiguinacao/releases/latest`. Se houver uma tag estável mais nova, surge a pill **Nova versão disponível**; o clique mostra as notas e abre a página da release. Sem rede, sem release publicada ou com limite da API, a interface permanece só com a versão atual.
+
 O aplicativo agora percorre as páginas da pesquisa, incluindo resultados mistos. Para Roda do Destino, compara a compra pronta com a conversão de **10 fragmentos por Roda**, podendo combinar fontes conforme preços e estoque. A linha da receita continua em Rodas; a composição usada aparece no tooltip da estimativa. No teste real, leu 2 páginas e 33 anúncios. Os materiais para 10 Rodas saíram por 298 milhões em fragmentos, contra 427 milhões nas prontas, nos preços daquele instante. Detalhes no [resultado da paginação](RESULTADO_PAGINACAO.md).
 
 A tabela usa os ícones originais dos materiais da receita, extraídos do atlas do jogo e incorporados ao executável. Os 20 PNGs (normais e variantes negociáveis) e seu manifesto ficam em `dotnet/CotacaoForja/Assets/Items/`; não é necessário abrir sELedit nem disponibilizar o atlas para executar o app.

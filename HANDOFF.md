@@ -1,8 +1,35 @@
 # Handoff — consignação
 
-Atualizado em 24/12/2026. Leia também AGENTS.md e o central.
+Atualizado em 25/12/2026. Leia também AGENTS.md e o central.
 
-## Estado atual — interface clara e compras consolidadas (24/12/2026)
+## Estado atual — versão e atualização via GitHub Releases (25/12/2026)
+
+Pedido atual: manter o layout (incluindo seletor de conta e botão de tema no topo da lateral) e acrescentar só um sistema discreto de versão/atualização.
+
+- Barra de título: ao lado de `Pesquisa de itens aberta` aparece a tag discreta da versão atual (`v1.0.0`, lida de `<Version>` em `CotacaoForja.csproj`).
+- Ao abrir, o app consulta `https://api.github.com/repos/MarcosEduard0/PerfectWorldConsiguinacao/releases/latest` e compara `tag_name` com a versão local. Se houver release estável mais nova, mostra a pill `↻ Nova versão vX.X.X disponível`.
+- Clique na pill abre modal com notas da release e o botão **Abrir página da release**. Não baixa nem substitui o executável nesta etapa.
+- Falhas de rede, 404, limite da API e JSON inválido são silenciosos: a pill permanece oculta e a interface não mostra erro.
+- Layout da lateral, seletor de conta, tema, tabela, receitas e consulta ao jogo não foram alterados.
+- Repositório público `https://github.com/MarcosEduard0/PerfectWorldConsiguinacao` publicado em 25/12/2026 (`origin/master` = `2435fcb`). O código de versão/atualização ainda está só no disco local, sem commit. Não há tags nem releases; `/releases/latest` continua 404. Até a primeira release, o app abre só com `v1.0.0`.
+- Referência reutilizada: parser/versão e tratamento de `tag_name` do Conduíte (`../Perfect World Conduite/dotnet/src/Updater.cs`), sem copiar o auto-update de executável único.
+
+### Validação desta etapa
+
+- **Core:** 26/26 testes passaram, incluindo parser de versão e de release GitHub.
+- **Interface WPF offline:** 35/35 verificações passaram (FakeMarket + FakeUpdates; sem jogo e sem GitHub real no harness).
+- **Builds:** Debug x64, Release x64 e Debug padrão, 0 avisos/erros. `ProductVersion` do Debug x64: `1.0.0`.
+- Capturas inspecionadas: `evidencias/interface-clara/versao-atualizacao.png` (só `v1.0.0`), `.atualizacao.png` (pill + modal com fixture) e `.escuro.png` (tema escuro com a tag). Nenhuma pesquisa real, compra, venda ou forja foi acionada.
+
+```powershell
+dotnet run --project dotnet/CotacaoForja.Tests/CotacaoForja.Tests.csproj -c Release -p:Platform=x64
+dotnet run --project ferramentas/VerificarInterface/VerificarInterface.csproj -p:Platform=x64 -- dotnet/CotacaoForja/Data/receitas.json evidencias/interface-clara/nova-versao.png
+dotnet build dotnet/CotacaoForja/CotacaoForja.csproj -c Debug -p:Platform=x64
+```
+
+Próximo passo concreto: commitar e enviar o sistema de versão (ainda local), depois criar a primeira GitHub Release com tag `v1.0.0` alinhada a `<Version>`. Sem release, a consulta continua em 404 silencioso. Para ver a pill, publicar depois uma tag maior, por exemplo `v1.0.1`. Cotação completa ao vivo segue pendente; não acionar compras/forja.
+
+## Estado anterior — interface clara e compras consolidadas (24/12/2026)
 
 Pedido atual do usuário: substituir a grade por equipamento pelo desenho de referência com estética Windows clara, lateral Equipamentos, seleção Milenar/Sagrado, tabela única de compras, estoque compartilhado, progresso e total. Implementação concluída. As seções abaixo sobre interface escura e inventário por célula são históricas e foram substituídas por esta etapa.
 

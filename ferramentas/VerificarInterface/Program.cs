@@ -11,6 +11,7 @@ using CotacaoForja.Core.Catalog;
 using CotacaoForja.Core.Models;
 using CotacaoForja.Core.Services;
 using CotacaoForja.Core.State;
+using CotacaoForja.Services;
 using CotacaoForja.ViewModels;
 
 internal static class Program
@@ -36,6 +37,13 @@ internal static class Program
                 DateTimeOffset.UtcNow, new[] { new MarketOffer(1, material.ExpectedOfferName, 100, "100", "99999", 99999) }, "Fixture offline"));
         }
     }
+    private sealed class FakeUpdates : IAppUpdateChecker
+    {
+        public Version CurrentVersion { get; } = new(1, 0, 0, 0);
+        public string CurrentVersionText => "v1.0.0";
+        public AppUpdateCheckResult Next { get; set; } = AppUpdateCheckResult.None(new Version(1, 0, 0, 0));
+        public Task<AppUpdateCheckResult> CheckAsync(CancellationToken cancellationToken) => Task.FromResult(Next);
+    }
     private static void Check(bool condition, string message)
     {
         if (!condition) throw new Exception(message);
@@ -57,7 +65,8 @@ internal static class Program
         app.InitializeComponent();
         var catalog = JsonRecipeCatalog.LoadFromFile(args[0]);
         var fake = new FakeMarket();
-        using var vm = new MainViewModel(catalog, fake);
+        var updates = new FakeUpdates();
+        using var vm = new MainViewModel(catalog, fake, updates);
         var window = new CotacaoForja.MainWindow { DataContext = vm, ShowInTaskbar = false, ShowActivated = false, Left = -10000, Top = -10000 };
         window.Show(); window.UpdateLayout();
         Dispatcher.CurrentDispatcher.Invoke(() => { }, DispatcherPriority.ContextIdle);
@@ -72,6 +81,8 @@ internal static class Program
         Check(vm.VisibleMaterialRows.Cast<object>().Count() == 4, "Bota mostra só 4 materiais usados");
         Check(vm.MaterialRows.Single(r => r.MaterialId == "anel_crepusculo").Needed == 400, "necessidade inicial correta");
         Check(vm.MaterialRows.All(r => r.UnitPriceText == "—"), "nenhum preço fictício na interface inicial");
+        Check(vm.AppVersionText == "v1.0.0", "tag de versão atual aparece na barra de título");
+        Check(!vm.IsUpdateAvailable && string.IsNullOrEmpty(vm.UpdateBadgeText), "pill de nova versão permanece oculta sem atualização");
 
         var bitmap = new RenderTargetBitmap((int)window.ActualWidth, (int)window.ActualHeight, 96, 96, PixelFormats.Pbgra32);
         bitmap.Render(window);
@@ -161,6 +172,25 @@ internal static class Program
 
         vm.ToggleThemeCommand.Execute(null);
         Check(!vm.IsDarkTheme, "botão de tema retorna para modo claro");
+
+        updates.Next = new AppUpdateCheckResult(true, updates.CurrentVersion, new GitHubReleaseInfo(
+            new Version(1, 2, 0, 0), "v1.2.0", "v1.2.0",
+            "https://github.com/MarcosEduard0/PerfectWorldConsiguinacao/releases/tag/v1.2.0",
+            "Notas de teste da release."));
+        vm.CheckForUpdatesAsync().GetAwaiter().GetResult();
+        window.UpdateLayout(); Dispatcher.CurrentDispatcher.Invoke(() => { }, DispatcherPriority.ContextIdle); window.UpdateLayout();
+        Check(vm.IsUpdateAvailable && vm.UpdateBadgeText == "Nova versão v1.2.0 disponível",
+            "pill discreta anuncia a nova versão disponível");
+        vm.OpenUpdateDialogCommand.Execute(null);
+        window.UpdateLayout();
+        Check(vm.IsUpdateDialogOpen && vm.UpdateNotesText.Contains("Notas de teste"),
+            "modal da atualização mostra as notas da versão");
+        var updateShot = new RenderTargetBitmap((int)window.ActualWidth, (int)window.ActualHeight, 96, 96, PixelFormats.Pbgra32);
+        updateShot.Render(window);
+        using (var stream = new FileStream(Path.ChangeExtension(output, ".atualizacao.png"), FileMode.CreateNew))
+        { var png = new PngBitmapEncoder(); png.Frames.Add(BitmapFrame.Create(updateShot)); png.Save(stream); }
+        vm.CloseUpdateDialogCommand.Execute(null);
+        Check(!vm.IsUpdateDialogOpen, "modal de atualização pode ser fechado");
 
         window.Close(); app.Shutdown();
         return 0;

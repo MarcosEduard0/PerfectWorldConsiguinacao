@@ -5,10 +5,12 @@ using System.Windows.Media;
 using System.Windows.Threading;
 using System.ComponentModel;
 using System.Windows.Data;
+using System.Diagnostics;
 using CotacaoForja.Core.Catalog;
 using CotacaoForja.Core.Models;
 using CotacaoForja.Core.Services;
 using CotacaoForja.Core.State;
+using CotacaoForja.Services;
 
 namespace CotacaoForja.ViewModels;
 
@@ -145,12 +147,16 @@ public sealed class MainViewModel : ViewModelBase, IDisposable
 
     private readonly IRecipeCatalog _catalog;
     private readonly IMarketClient _marketClient;
+    private readonly IAppUpdateChecker _updateChecker;
     private readonly QuoteCoordinator _coordinator;
     private readonly WorkspaceState _state = new();
     private readonly DispatcherTimer _statusTimer;
     private CancellationTokenSource? _activeQueryCts;
+    private CancellationTokenSource? _updateCheckCts;
+    private GitHubReleaseInfo? _availableRelease;
     private bool _checkingStatus;
     private bool _refreshingClients;
+    private bool _checkingUpdates;
     private bool _disposed;
 
     private ClientProcessOption? _selectedClient;
@@ -242,12 +248,54 @@ public sealed class MainViewModel : ViewModelBase, IDisposable
         set => SetProperty(ref _isDarkTheme, value);
     }
 
+    public string AppVersionText { get; }
+
+    private bool _isUpdateAvailable;
+    public bool IsUpdateAvailable
+    {
+        get => _isUpdateAvailable;
+        private set => SetProperty(ref _isUpdateAvailable, value);
+    }
+
+    private string _updateBadgeText = string.Empty;
+    public string UpdateBadgeText
+    {
+        get => _updateBadgeText;
+        private set => SetProperty(ref _updateBadgeText, value);
+    }
+
+    private bool _isUpdateDialogOpen;
+    public bool IsUpdateDialogOpen
+    {
+        get => _isUpdateDialogOpen;
+        private set => SetProperty(ref _isUpdateDialogOpen, value);
+    }
+
+    private string _updateDialogTitle = "Nova versão disponível";
+    public string UpdateDialogTitle
+    {
+        get => _updateDialogTitle;
+        private set => SetProperty(ref _updateDialogTitle, value);
+    }
+
+    private string _updateNotesText = string.Empty;
+    public string UpdateNotesText
+    {
+        get => _updateNotesText;
+        private set => SetProperty(ref _updateNotesText, value);
+    }
+
+    public string UpdateActionText { get; } = "Abrir página da release";
+
     public RelayCommand ToggleEquipmentCommand { get; }
     public RelayCommand ActivateEquipmentCommand { get; }
     public RelayCommand ActivateSummaryCommand { get; }
     public RelayCommand ToggleThemeCommand { get; }
     public RelayCommand SelectCategoryCommand { get; }
     public RelayCommand CalculateCommand { get; }
+    public RelayCommand OpenUpdateDialogCommand { get; }
+    public RelayCommand CloseUpdateDialogCommand { get; }
+    public RelayCommand OpenReleasePageCommand { get; }
 
     public bool IsSearchWindowOpen
     {
@@ -313,10 +361,12 @@ public sealed class MainViewModel : ViewModelBase, IDisposable
         private set => SetProperty(ref _dataNoticeText, value);
     }
 
-    public MainViewModel(IRecipeCatalog catalog, IMarketClient marketClient)
+    public MainViewModel(IRecipeCatalog catalog, IMarketClient marketClient, IAppUpdateChecker? updateChecker = null)
     {
         _catalog = catalog ?? throw new ArgumentNullException(nameof(catalog));
         _marketClient = marketClient ?? throw new ArgumentNullException(nameof(marketClient));
+        _updateChecker = updateChecker ?? new GitHubAppUpdateChecker();
+        AppVersionText = _updateChecker.CurrentVersionText;
         _coordinator = new QuoteCoordinator(_catalog, _marketClient, new QuoteCalculator());
         VisibleMaterialRows = CollectionViewSource.GetDefaultView(MaterialRows);
         VisibleMaterialRows.Filter = item => !HideUnused || item is ConsolidatedMaterialViewModel { Needed: > 0 };
@@ -349,6 +399,14 @@ public sealed class MainViewModel : ViewModelBase, IDisposable
             _ => _ = CalculateQuoteAsync(),
             _ => !IsBusy);
 
+        OpenUpdateDialogCommand = new RelayCommand(
+            _ => OpenUpdateDialog(),
+            _ => IsUpdateAvailable && _availableRelease is not null);
+
+        CloseUpdateDialogCommand = new RelayCommand(_ => IsUpdateDialogOpen = false);
+
+        OpenReleasePageCommand = new RelayCommand(_ => OpenReleasePage());
+
         foreach (var eq in _catalog.Equipments)
         {
             var icon = Application.Current?.TryFindResource(eq.IconKey) as Geometry;
@@ -369,6 +427,82 @@ public sealed class MainViewModel : ViewModelBase, IDisposable
         _statusTimer.Tick += async (_, _) => await RefreshSearchWindowStatusAsync();
         _statusTimer.Start();
         _ = RefreshClientsAsync();
+        _ = CheckForUpdatesAsync();
+    }
+
+    public async Task CheckForUpdatesAsync()
+    {
+        if (_checkingUpdates || _disposed)
+            return;
+
+        _checkingUpdates = true;
+        _updateCheckCts?.Cancel();
+        _updateCheckCts?.Dispose();
+        _updateCheckCts = new CancellationTokenSource(TimeSpan.FromSeconds(12));
+
+        try
+        {
+            var result = await _updateChecker.CheckAsync(_updateCheckCts.Token).ConfigureAwait(true);
+            if (_disposed)
+                return;
+
+            ApplyUpdateCheck(result);
+        }
+        catch
+        {
+            if (!_disposed)
+                ApplyUpdateCheck(AppUpdateCheckResult.None(_updateChecker.CurrentVersion));
+        }
+        finally
+        {
+            _checkingUpdates = false;
+        }
+    }
+
+    private void ApplyUpdateCheck(AppUpdateCheckResult result)
+    {
+        if (!result.UpdateAvailable || result.Release is null)
+        {
+            _availableRelease = null;
+            IsUpdateAvailable = false;
+            UpdateBadgeText = string.Empty;
+            IsUpdateDialogOpen = false;
+            OpenUpdateDialogCommand.RaiseCanExecuteChanged();
+            return;
+        }
+
+        _availableRelease = result.Release;
+        IsUpdateAvailable = true;
+        UpdateBadgeText = $"Nova versão {result.Release.DisplayVersion} disponível";
+        UpdateDialogTitle = $"Nova versão {result.Release.DisplayVersion}";
+        UpdateNotesText = string.IsNullOrWhiteSpace(result.Release.Notes)
+            ? "Esta versão não inclui notas de alteração."
+            : result.Release.Notes;
+        OpenUpdateDialogCommand.RaiseCanExecuteChanged();
+    }
+
+    private void OpenUpdateDialog()
+    {
+        if (_availableRelease is null)
+            return;
+
+        IsUpdateDialogOpen = true;
+    }
+
+    private void OpenReleasePage()
+    {
+        var url = _availableRelease?.ReleaseUrl;
+        if (!GitHubReleaseParser.IsAllowedReleaseUrl(url))
+            return;
+
+        try
+        {
+            Process.Start(new ProcessStartInfo(url!) { UseShellExecute = true });
+        }
+        catch
+        {
+            // Falha ao abrir o navegador permanece silenciosa.
+        }
     }
 
     public void SwitchCategory(string categoryId)
@@ -734,5 +868,7 @@ public sealed class MainViewModel : ViewModelBase, IDisposable
         _statusTimer.Stop();
         _activeQueryCts?.Cancel();
         _activeQueryCts?.Dispose();
+        _updateCheckCts?.Cancel();
+        _updateCheckCts?.Dispose();
     }
 }

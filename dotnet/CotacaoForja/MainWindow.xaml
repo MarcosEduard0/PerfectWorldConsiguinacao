@@ -25,7 +25,39 @@
                             <Ellipse Width="7" Height="7" Margin="0,0,6,0">
                                 <Ellipse.Style><Style TargetType="Ellipse"><Setter Property="Fill" Value="{DynamicResource StatusRedBrush}"/><Style.Triggers><DataTrigger Binding="{Binding IsSearchWindowOpen}" Value="True"><Setter Property="Fill" Value="{DynamicResource StatusGreenBrush}"/></DataTrigger></Style.Triggers></Style></Ellipse.Style>
                             </Ellipse>
-                            <TextBlock Text="{Binding StatusText}" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="11"/>
+                            <TextBlock Text="{Binding StatusText}" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="11" VerticalAlignment="Center"/>
+                            <TextBlock Text="{Binding AppVersionText}"
+                                       Foreground="{DynamicResource TextSecondaryBrush}"
+                                       FontSize="11"
+                                       Margin="10,0,0,0"
+                                       VerticalAlignment="Center"
+                                       Opacity="0.85"/>
+                            <Button Command="{Binding OpenUpdateDialogCommand}"
+                                    Margin="8,0,0,0"
+                                    Padding="8,2"
+                                    Height="20"
+                                    VerticalAlignment="Center"
+                                    Background="{DynamicResource UpdatePillBgBrush}"
+                                    BorderBrush="{DynamicResource UpdatePillBorderBrush}"
+                                    BorderThickness="1"
+                                    Cursor="Hand"
+                                    ToolTip="Ver notas da nova versão"
+                                    shell:WindowChrome.IsHitTestVisibleInChrome="True">
+                                <Button.Style>
+                                    <Style TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+                                        <Setter Property="Visibility" Value="Collapsed"/>
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding IsUpdateAvailable}" Value="True">
+                                                <Setter Property="Visibility" Value="Visible"/>
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </Button.Style>
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="↻" Foreground="{DynamicResource UpdatePillFgBrush}" FontSize="11" Margin="0,0,5,0" VerticalAlignment="Center"/>
+                                    <TextBlock Text="{Binding UpdateBadgeText}" Foreground="{DynamicResource UpdatePillFgBrush}" FontSize="11" VerticalAlignment="Center"/>
+                                </StackPanel>
+                            </Button>
                         </StackPanel>
                     </StackPanel>
                 </StackPanel>
@@ -236,6 +268,69 @@
                     </Grid>
                 </Grid>
             </Border>
+            <Grid Grid.RowSpan="3"
+                  Visibility="{Binding IsUpdateDialogOpen, Converter={StaticResource BoolToVisibility}}"
+                  Panel.ZIndex="20"
+                  shell:WindowChrome.IsHitTestVisibleInChrome="True">
+                <Border Background="{DynamicResource OverlayScrimBrush}" MouseLeftButtonDown="OnUpdateOverlayMouseLeftButtonDown"/>
+                <Border Width="480"
+                        MaxHeight="420"
+                        Padding="22,20,22,18"
+                        CornerRadius="10"
+                        BorderThickness="1"
+                        BorderBrush="{DynamicResource BorderSubtleBrush}"
+                        Background="{DynamicResource BgSurfaceBrush}"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+                        <DockPanel>
+                            <Button DockPanel.Dock="Right"
+                                    Content="×"
+                                    Width="28"
+                                    Height="28"
+                                    Padding="0"
+                                    Command="{Binding CloseUpdateDialogCommand}"
+                                    Background="Transparent"
+                                    BorderThickness="0"
+                                    ToolTip="Fechar"/>
+                            <TextBlock Text="{Binding UpdateDialogTitle}" FontSize="16" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                        </DockPanel>
+                        <TextBlock Grid.Row="1"
+                                   Text="Notas da versão"
+                                   Foreground="{DynamicResource TextSecondaryBrush}"
+                                   FontSize="12"
+                                   Margin="0,12,0,8"/>
+                        <Border Grid.Row="2"
+                                BorderBrush="{DynamicResource BorderSubtleBrush}"
+                                BorderThickness="1"
+                                CornerRadius="6"
+                                Background="{DynamicResource BgSubtleBrush}"
+                                Padding="12,10">
+                            <ScrollViewer VerticalScrollBarVisibility="Auto" MaxHeight="220">
+                                <TextBlock Text="{Binding UpdateNotesText}" TextWrapping="Wrap" FontSize="12.5" Foreground="{DynamicResource TextBodyBrush}"/>
+                            </ScrollViewer>
+                        </Border>
+                        <StackPanel Grid.Row="3" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,16,0,0">
+                            <Button Content="Fechar"
+                                    Command="{Binding CloseUpdateDialogCommand}"
+                                    Margin="0,0,8,0"
+                                    Padding="14,8"/>
+                            <Button Content="{Binding UpdateActionText}"
+                                    Command="{Binding OpenReleasePageCommand}"
+                                    Background="{DynamicResource AccentBrush}"
+                                    Foreground="White"
+                                    BorderBrush="{DynamicResource AccentBrush}"
+                                    Padding="16,8"/>
+                        </StackPanel>
+                    </Grid>
+                </Border>
+            </Grid>
         </Grid>
     </Border>
 </Window>

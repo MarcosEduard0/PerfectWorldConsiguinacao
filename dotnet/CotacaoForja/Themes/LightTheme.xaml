@@ -31,6 +31,10 @@
     <SolidColorBrush x:Key="StatusRedBrush" Color="#B87832"/>
     <SolidColorBrush x:Key="ScrollThumbBrush" Color="#C5CDD5"/>
     <SolidColorBrush x:Key="ScrollThumbHoverBrush" Color="#A3AFB9"/>
+    <SolidColorBrush x:Key="UpdatePillBgBrush" Color="#DCEEEA"/>
+    <SolidColorBrush x:Key="UpdatePillFgBrush" Color="#2A6F78"/>
+    <SolidColorBrush x:Key="UpdatePillBorderBrush" Color="#B7D4D0"/>
+    <SolidColorBrush x:Key="OverlayScrimBrush" Color="#660F1720"/>
 
     <Style TargetType="Button">
         <Setter Property="Background" Value="{DynamicResource BgSurfaceBrush}"/>

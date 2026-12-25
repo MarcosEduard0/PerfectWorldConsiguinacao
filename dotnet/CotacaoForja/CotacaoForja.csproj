@@ -10,6 +10,8 @@
     <LangVersion>latest</LangVersion>
     <AssemblyName>CotacaoForja</AssemblyName>
     <ApplicationIcon>..\consiguinacao.ico</ApplicationIcon>
+    <Version>1.0.0</Version>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
   </PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="..\CotacaoForja.Core\CotacaoForja.Core.csproj" />
