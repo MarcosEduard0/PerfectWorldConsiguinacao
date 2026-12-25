@@ -1,0 +1,164 @@
+{
+  "success": true,
+  "capturedUtc": "2026-12-24T20:47:09.3874516+00:00",
+  "pid": 27032,
+  "Id": "anel_crepusculo",
+  "ExpectedOfferName": "Anel Bruto Entalhado do Crep\u00FAsc",
+  "profileSha256": "64aa608360362ec6db58d03fb35c4ef78ced4d61b4c11c5a046d17ba55373558",
+  "Side": "vendendo",
+  "SearchText": "Anel Bruto Entalhado",
+  "Snapshot": {
+    "SearchText": "Anel Bruto Entalhado",
+    "ExpectedItemName": "Anel Bruto Entalhado do Crep\u00FAsc",
+    "Side": "vendendo",
+    "CapturedUtc": "2026-12-24T20:47:09.3863242+00:00",
+    "Offers": [
+      {
+        "Slot": 1,
+        "ItemName": "Anel Bruto Entalhado do Crep\u00FAsc",
+        "UnitPriceCoins": 71000,
+        "PriceText": "71,000",
+        "QuantityText": "45",
+        "QuantityShown": 45
+      },
+      {
+        "Slot": 2,
+        "ItemName": "Anel Bruto Entalhado do Crep\u00FAsc",
+        "UnitPriceCoins": 73000,
+        "PriceText": "73,000",
+        "QuantityText": "",
+        "QuantityShown": null
+      },
+      {
+        "Slot": 3,
+        "ItemName": "Anel Bruto Entalhado do Crep\u00FAsc",
+        "UnitPriceCoins": 75000,
+        "PriceText": "75,000",
+        "QuantityText": "5",
+        "QuantityShown": 5
+      },
+      {
+        "Slot": 4,
+        "ItemName": "Anel Bruto Entalhado do Crep\u00FAsc",
+        "UnitPriceCoins": 80000,
+        "PriceText": "80,000",
+        "QuantityText": "6",
+        "QuantityShown": 6
+      },
+      {
+        "Slot": 5,
+        "ItemName": "Anel Bruto Entalhado do Crep\u00FAsc",
+        "UnitPriceCoins": 80000,
+        "PriceText": "80,000",
+        "QuantityText": "90",
+        "QuantityShown": 90
+      },
+      {
+        "Slot": 6,
+        "ItemName": "Anel Bruto Entalhado do Crep\u00FAsc",
+        "UnitPriceCoins": 89000,
+        "PriceText": "89,000",
+        "QuantityText": "40",
+        "QuantityShown": 40
+      },
+      {
+        "Slot": 7,
+        "ItemName": "Anel Bruto Entalhado do Crep\u00FAsc",
+        "UnitPriceCoins": 89000,
+        "PriceText": "89,000",
+        "QuantityText": "99",
+        "QuantityShown": 99
+      },
+      {
+        "Slot": 8,
+        "ItemName": "Anel Bruto Entalhado do Crep\u00FAsc",
+        "UnitPriceCoins": 89600,
+        "PriceText": "89,600",
+        "QuantityText": "4",
+        "QuantityShown": 4
+      },
+      {
+        "Slot": 9,
+        "ItemName": "Anel Bruto Entalhado do Crep\u00FAsc",
+        "UnitPriceCoins": 89800,
+        "PriceText": "89,800",
+        "QuantityText": "10",
+        "QuantityShown": 10
+      },
+      {
+        "Slot": 10,
+        "ItemName": "Anel Bruto Entalhado do Crep\u00FAsc",
+        "UnitPriceCoins": 90000,
+        "PriceText": "90,000",
+        "QuantityText": "121",
+        "QuantityShown": 121
+      },
+      {
+        "Slot": 11,
+        "ItemName": "Anel Bruto Entalhado do Crep\u00FAsc",
+        "UnitPriceCoins": 90000,
+        "PriceText": "90,000",
+        "QuantityText": "54",
+        "QuantityShown": 54
+      },
+      {
+        "Slot": 12,
+        "ItemName": "Anel Bruto Entalhado do Crep\u00FAsc",
+        "UnitPriceCoins": 95400,
+        "PriceText": "95,400",
+        "QuantityText": "105",
+        "QuantityShown": 105
+      },
+      {
+        "Slot": 13,
+        "ItemName": "Anel Bruto Entalhado do Crep\u00FAsc",
+        "UnitPriceCoins": 95500,
+        "PriceText": "95,500",
+        "QuantityText": "8325",
+        "QuantityShown": 8325
+      },
+      {
+        "Slot": 14,
+        "ItemName": "Anel Bruto Entalhado do Crep\u00FAsc",
+        "UnitPriceCoins": 120000,
+        "PriceText": "120,000",
+        "QuantityText": "330",
+        "QuantityShown": 330
+      },
+      {
+        "Slot": 15,
+        "ItemName": "Anel Bruto Entalhado do Crep\u00FAsc",
+        "UnitPriceCoins": 1000000,
+        "PriceText": "1,000,000",
+        "QuantityText": "1394",
+        "QuantityShown": 1394
+      },
+      {
+        "Slot": 16,
+        "ItemName": "Anel Bruto Entalhado do Crep\u00FAsc",
+        "UnitPriceCoins": 1400000,
+        "PriceText": "1,400,000",
+        "QuantityText": "124",
+        "QuantityShown": 124
+      },
+      {
+        "Slot": 17,
+        "ItemName": "Anel Bruto Entalhado do Crep\u00FAsc",
+        "UnitPriceCoins": 2000000,
+        "PriceText": "2,000,000",
+        "QuantityText": "100",
+        "QuantityShown": 100
+      },
+      {
+        "Slot": 18,
+        "ItemName": "Anel Bruto Entalhado do Crep\u00FAsc",
+        "UnitPriceCoins": 5000000,
+        "PriceText": "5,000,000",
+        "QuantityText": "41",
+        "QuantityShown": 41
+      }
+    ],
+    "CoverageNote": "Somente a p\u00E1gina vis\u00EDvel j\u00E1 carregada; \u00EDndice e total de p\u00E1ginas ainda n\u00E3o determinados."
+  },
+  "mechanism": "OpenProcess(0x1010) \u002B ReadProcessMemory; nenhuma entrada enviada."
+}

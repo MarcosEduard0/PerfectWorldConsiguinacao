@@ -2,6 +2,140 @@
 
 Atualizado em 24/12/2026. Leia também AGENTS.md e o central.
 
+## Estado atual — interface clara e compras consolidadas (24/12/2026)
+
+Pedido atual do usuário: substituir a grade por equipamento pelo desenho de referência com estética Windows clara, lateral Equipamentos, seleção Milenar/Sagrado, tabela única de compras, estoque compartilhado, progresso e total. Implementação concluída. As seções abaixo sobre interface escura e inventário por célula são históricas e foram substituídas por esta etapa.
+
+- `MainWindow.xaml`: fundo #F3F5F7, cartões brancos #DCE1E7, acento #397F91, barra de título personalizada, painel lateral e tabela Material/Necessário/Já Possuo/Falta Comprar/Preço Unitário/Subtotal. Usa os PNGs originais já incorporados. Filtro de não utilizados ligado inicialmente, resumo da seleção, rodapé com total/progresso. Tamanho inicial 1340×780, mínimo 1240×740 para manter cabeçalhos e quatro linhas legíveis; tabela permite rolagem para o set completo. `Language=pt-BR` para números.
+- `Themes/LightTheme.xaml` substitui o tema ativo em `App.xaml`; `DarkTheme.xaml` é legado sem uso. `NumericSpinner` passa a respeitar a largura externa e usa SetCurrentValue para digitação/setas preservarem o binding.
+- `ViewModels/ConsolidatedMaterialViewModel.cs`: uma linha por material; necessidade soma somente peças selecionadas. Falta é Max(0, necessário − estoque); zero mostra `0 (Concluído)`. Estoque é informado manualmente em unidades do material da receita (Roda pronta, não fragmentos); não há leitura automática do inventário.
+- `CategoryState.SharedOwned` preserva inventário consolidado por categoria em memória. `Core/Services/SharedInventory.cs` distribui esse estoque UMA vez entre as peças selecionadas, na ordem do catálogo, gerando snapshot para o calculador existente. Atribuição por ordem afeta a estimativa individual; total e compras consolidadas permanecem compartilhados. Excesso nunca gera falta negativa. Antigas classes MaterialRowViewModel/MaterialCellViewModel e callback por célula foram removidos da UI; API por peça no Core permanece para cálculo/testes.
+- `MainViewModel.cs`: seleção e edição atualizam necessidade, filtro e progresso sem consultar o jogo. Invalidam a cotação/estimativas anteriores, evitando valores vencidos. Troca de categoria preserva seleção/estoque/cotação da respectiva categoria. Estado continua apenas em memória, sem persistência entre execuções. Durante consulta, seleção/estoque ficam desabilitados.
+- Preço unitário é **média ponderada do custo efetivo das unidades cotadas**, incluindo conversões. Subtotal soma alocações, asterisco indica material incompleto e total mantém aviso incompleto. Tooltip explica média e compras/conversões; não é mínimo anunciado nem campo de preço manual. Antes de consultar, preço fica `—`; subtotal zero somente se nada falta. Progresso é a proporção de unidades já possuídas, limitada ao necessário, não porcentagem do valor em moedas.
+- Paginação, filtro exato, perfil beta, conversão 10 fragmentos/Roda e pool de anúncios não foram alterados. SDK compartilhada continua adiada conforme decisão do usuário. Sagrado e taxas ainda pendentes; não preencher com exemplos da imagem.
+
+### Validação e retomada
+
+- **22/22 testes Core passaram**, incluindo 2 novos casos de estoque consolidado (não duplicar e limitar excesso/negativo).
+- **16 verificações WPF offline passaram** em `ferramentas/VerificarInterface`: bindings, digitação e seta no spinner real, soma de duas peças, estoque descontado uma vez, cálculo/preço médio/subtotal, pesquisas deduplicadas, invalidação, preservação entre categorias, filtro, seleção vazia e set completo. O harness usa FakeMarket explicitamente, nunca PwMarketClient; ofertas de 100 moedas são somente fixtures de teste e não ficam no app.
+- Capturas `evidencias/interface-clara/interface-entrega.png` e `.minima.png` registram teste anterior de largura mínima 1120 e expõem corte; essa largura foi aumentada para 1240. A captura final atualizada está em `interface-consolidada.png` e `.minima.png` após nova execução do harness. As capturas iniciais/anteriores foram preservadas como histórico, não confundir com entrega final.
+- Debug x64 (via build do harness), Release x64 e Debug padrão compilados na revisão final, 0 avisos/erros. Hash SHA-256 da receita fonte e das três cópias de saída igual: `10a292a5d0b69bee47598e849404654a506e7abf454fc20449c3673696776b8a`.
+- Aplicativo final Debug x64 aberto, PID 46948 nesta etapa (redescobrir ao retomar). Captura real por PrintWindow inspecionada: `evidencias/interface-clara/aplicativo-aberto.png`, com indicador Pesquisa de itens fechada e preços vazios coerentes. O indicador verde dos PNGs do harness vem da fixture, não comprova janela aberta no jogo. PIDs anteriores são históricos. Nenhuma pesquisa real, compra, venda ou forja foi acionada durante o redesign; consulta completa ao vivo continua pendente.
+
+Comandos reproduzíveis, na raiz do projeto (escolha nome de PNG ainda inexistente):
+
+```powershell
+dotnet run --project dotnet/CotacaoForja.Tests/CotacaoForja.Tests.csproj -c Release -p:Platform=x64
+dotnet run --project ferramentas/VerificarInterface/VerificarInterface.csproj -p:Platform=x64 -- dotnet/CotacaoForja/Data/receitas.json evidencias/interface-clara/nova-verificacao.png
+dotnet build dotnet/CotacaoForja/CotacaoForja.csproj -c Debug -p:Platform=x64
+dotnet build dotnet/CotacaoForja/CotacaoForja.csproj -c Release -p:Platform=x64
+dotnet build dotnet/CotacaoForja/CotacaoForja.csproj -c Debug
+```
+
+Próximo passo concreto: usuário avaliar a interface atual e, em teste delimitado de consulta, conferir a cotação completa com os itens/quantidades selecionados. Não acionar compras/forja. Não ampliar para conexão independente nem SDK nesta etapa.
+
+## Ícones originais aplicados no app — concluído em 24/12/2026
+
+Usuário autorizou recortar e usar os ícones. **Decisão de arquitetura:** manter a estrutura atual. A futura mudança de versão terá uma pasta SDK/DLLs com funções compartilhadas de memória, leitura, envio e cliente; não criar essa SDK agora.
+
+- `ferramentas/extrair_icones.py` extraiu 20 recortes de 32×32 do atlas, sem redimensionar ou alterar transparência. Conferida igualdade dos pixels RGBA depois da gravação de cada PNG. Originais de Codigos PW preservados.
+- PNGs incorporados como recursos WPF em `dotnet/CotacaoForja/Assets/Items/<ID>.png`; `manifest.json` registra nome, ID, file_icon, coordenadas e hash de pixels, além de hashes das fontes. O aplicativo não depende do DDS, Python, sELedit ou caminhos externos para mostrar os ícones.
+- `Themes/MaterialIcons.xaml` gerado com chaves `ItemIcon<ID>`, incluído em `App.xaml`. `CotacaoForja.csproj` incorpora os PNGs. `Data/receitas.json` atualiza só a escolha de iconKey dos 10 materiais; receitas, pesquisas, quantidades e conversões preservadas.
+- Escolha visual: usar o ícone do **material normal da receita**, correspondente ao nome mostrado na tabela (Anel 59999, Roda 59988, Glória 59981, Máscara 59982 etc.). As versões negociáveis Bruto/Bruta foram extraídas separadamente e têm suas próprias chaves; não misturar os IDs. Sagrado pendente mantém seus placeholders.
+- Compiladas Debug x64, Release x64 e Debug padrão, sem avisos/erros; 20 testes existentes passaram. Aplicativo Debug x64 aberto (PID 4784 nesta etapa; redescobrir). UI Automation confirmou 10 imagens e captura por PrintWindow foi inspecionada: `evidencias/icones/interface-render.png` mostra os ícones originais na tabela.
+- A primeira captura por CopyFromScreen (`interface-com-icones.png`) estava encoberta pelo jogo; não usá-la como prova da renderização do app. `interface-render.png` é a captura válida da janela, sem trazer o app à frente do jogo.
+- Nenhuma pesquisa/cotação ou transação foi disparada nesta etapa. Não foi criada SDK ou biblioteca compartilhada.
+
+O extrator se recusa a sobrescrever PNGs existentes; para uma futura troca de versão, preparar entradas/saídas próprias e validar o mapeamento. O script prioriza o nome do material da receita e usa o nome de oferta apenas como alternativa, sem aproximar nomes.
+
+## Investigação anterior de ícones originais — mapeamento
+
+Usuário adicionou `Codigos PW/sufaces` (grafia real no disco) e perguntou se precisava procurar os ícones manualmente ou se o sELedit poderia mapeá-los. Confirmado no fonte do sELedit: `file_icon`/`file_icon1` do elements é associado pelo nome normalizado à lista `iconlist_ivtrm.txt` (CP936/GBK), que indica a célula no atlas `iconlist_ivtrm.dds`. A pasta compartilhada é adequada como material de origem; não mover/renomear como efeito dessa investigação.
+
+- Arquivos efetivamente encontrados: `../../Codigos PW/sufaces/iconlist_ivtrm.dds`, `.txt` e variantes ivtrf. O atlas principal tem células 32×32, 128 colunas e 116 linhas listadas; DDS físico 4096×4096.
+- Ferramenta criada: `ferramentas/mapear_icones.py`. Somente leitura dos originais, sem recortar/editar imagens nem alterar o app. Reutiliza o codec comprimido validado do Astrolábio e o perfil/layout do sELedit, com validação da versão, tamanhos, IDs e nomes exatos. É auxiliar investigativo do workspace, não dependência de execução do app.
+- Resultado final: `evidencias/icones/mapeamento-materiais.json`, com **20 registros** (versões normais e negociáveis), ID, nome, file_icon e coordenadas. Todos os 10 nomes de mercado da receita e o fragmento foram encontrados, com correspondência única no atlas e limites dos retângulos conferidos. Elements SHA-256 `641a07df6529a57cf31faf2cc9fa312ee8d4c6a53ad3a614f7c358d63f82f010`.
+- Os itens estão em **TASKNORMALMATTER_ESSENCE (índice 74)**. A tentativa inicial só com MATERIAL_ESSENCE/TASKMATTER_ESSENCE não encontrou os itens; `evidencias/icones/mapeamento.json` é essa exploração parcial, não o resultado final.
+- Exemplos negociáveis: Morte Bruto ID 200332, x=3648/y=3648; Cinzas Bruta 200330, x=3680/y=3648; Anel Bruto 200326, x=3552/y=3648; fragmento da Roda 200335, x=3584/y=3648. Roda pronta ID 59988, x=1632/y=1312. Todos 32×32.
+- Versões normais e Bruto/Bruta podem ter IDs **e ícones diferentes**. Preservar a escolha explicitamente; não identificar pelo preço estático nem inferir equivalência visual pelos nomes chineses dos arquivos.
+- Referência: `../sELedit/sELedit/AssetManager.cs:405` e `:436` (índice e coordenadas), `../sELedit/docs/ELEMENTS_V604.md:63` (campos de ícone e vínculo).
+
+A extração e integração planejadas nessa investigação foram concluídas na etapa descrita acima. Este trecho documenta a descoberta inicial, que não havia alterado o aplicativo.
+
+## Última implementação — paginação e conversão da Roda, concluída (24/12/2026, 18:34)
+
+Usuário informou que a Roda aparece na segunda página e que **10 fragmentos viram 1 Roda do Destino**. Implementadas paginação da pesquisa normal e comparação do custo de Rodas prontas com fragmentos, sem comprar/forjar. A versão anterior lia só a página visível e rejeitava outros nomes, por isso parava ao ver fragmentos na página 1. Agora lê páginas mistas e filtra apenas nomes exatos cadastrados, incluindo a conversão explícita.
+
+Estado inicial: somente beta PID 27032 encontrado; app não estava em execução. `evidencias/paginacao/antes.json` registrou consulta `Roda` já na página de índice 1 (segunda). Perfil do executável revalidado, sem alterações no jogo.
+
+### Perfil de paginação confirmado
+
+- `shopManager = U64(host + 0x32C8)`; página atual `I32(shopManager+0x3D4)`, iniciando em 0; total de páginas `I32(shopManager+0x3E0)`.
+- Fundamentação: Ghidra no banco beta próprio, métodos de provedores selecionados por vtable e limites .pdata. `FUN_1405F9A30` lê/decrementa índice; método-folha `0x1405F99F0` lê/incrementa e encaminha para `FUN_140C038F0`; esta só grava índice se `FUN_140C023D0` aceitar a página. `FUN_140C023D0` compara índice com o contador e copia até 20 entradas por página.
+- Evidências estáticas: `evidencias/paginacao/ghidra-provedores/`, `metodos-folha.txt` (PseudoDisassembler, sem criar funções em folhas sem pdata), `ghidra-manager-confirmado/`. As falhas exploratórias por alvo-folha sem .pdata e stderr do Java foram preservadas nos logs; não confundir com as exportações concluídas.
+- Navegação pelos controles normais **Btn_PageUp** e **Btn_PageDown**, com nome/pai/geometria/identidade validados. Volta ao início se necessário, lê cada índice uma vez e aguarda a transição esperada antes do próximo clique. Mudança da contagem, timeout ou identidade interrompe sem publicar cotação parcial nem repetir clique incerto.
+- Toda cotação aciona Pesquisar uma vez, inclusive se o texto já for o mesmo; aguarda texto de pesquisa, estado de venda, aviso Lbl_Search vazio e duas leituras coerentes. A captura aceita nomes mistos para alcançar itens nas páginas seguintes; `MarketOfferCollector` só mantém nomes exatos configurados. Não usa startswith/prefixos como identificação.
+
+### Modelos e cálculo
+
+- `MaterialDefinition.Conversions` permite fontes explícitas: Roda tem `Frag. da Roda do Destino Bruto`, `UnitsPerMaterial=10`. A receita continua exigindo **10 Rodas** por peça e Já possuo continua em unidades de Roda, não de fragmento.
+- `MarketOffer` preserva preço e quantidade originais do anúncio, além de PageIndex e UnitsPerMaterial. `MarketSnapshot` informa PagesRead/AllPagesRead. Anúncios iguais em páginas distintas não são deduplicados como se fossem a mesma loja.
+- `QuoteCalculator` monta grupos inteiros usando os fragmentos mais baratos, inclusive entre diferentes anúncios, compara o custo marginal de cada grupo com a próxima Roda pronta e pode combinar ambas as fontes. Estoques são compartilhados entre peças; fragmentos não são reutilizados. Grupo incompleto não vira fração de Roda. Quantidade null permanece desconhecida e não é presumida como 1.
+- `MaterialAllocation.Purchases` detalha unidades de origem, unidades produzidas e custo. Tooltip da linha Roda explica a proporção; tooltip da estimativa mostra os itens usados quando há conversão. Nenhuma montagem/forja é executada.
+
+### Resultado real e testes
+
+- Dois testes delimitados concluídos: `evidencias/paginacao/cotacao-roda-dotnet.json` e `cotacao-roda-atualizada.json` (este último já com atualização da pesquisa mesmo quando o texto é igual). Ambos percorreram 2 páginas e leram **33 anúncios: 25 de fragmentos e 8 de Rodas**, com 20 entradas na primeira página e 13 na segunda. Página final: índice 1, Vendendo, consulta Roda do Destino.
+- A Roda pronta apareceu na segunda página, a partir de 42.700.000 moedas (15 unidades disponíveis nesse anúncio). Dez prontas custariam 427.000.000. Os 100 fragmentos mais baratos (20 a 2.900.000 + 80 a 3.000.000) custaram **298.000.000**, para produzir 10 Rodas. O cálculo escolheu fragmentos.
+- **Esse valor é apenas dos materiais para as 10 Rodas**, sem taxas adicionais não informadas. O diagnóstico isolou a Roda marcando os outros materiais como já disponíveis APENAS no estado de teste em memória. Não é cotação completa da Bota nem leitura do inventário real.
+- **20/20 testes offline passaram**: preservação das regras anteriores, conversão 100→10, grupos entre ofertas, grupo incompleto, comparação pronta/fragmentos, estoque compartilhado, inventário de Rodas já possuídas, coleta de páginas mistas e validação da razão.
+- Debug x64, Release x64 e Debug padrão compilados sem avisos/erros. App Debug x64 reaberto (PID 33236 nesta etapa; redescobrir). Não foi acionado Calcular cotação na UI após abrir. Nenhuma transação, escrita de memória ou chamada remota.
+
+Ferramenta de diagnóstico: `ferramentas/DiagnosticoLeitura` continua somente leitura com 4 argumentos. **Navegação real exige explicitamente `--percorrer --executar` juntos**. Para repetir um teste de paginação autorizado e com saída nova:
+
+```powershell
+dotnet run --project ferramentas/DiagnosticoLeitura/DiagnosticoLeitura.csproj -p:Platform=x64 -- 27032 dotnet/CotacaoForja/Data/receitas.json roda_destino evidencias/nova-consulta-roda.json --percorrer --executar
+```
+
+Pendências atuais: confirmar outras receitas/taxas/Sagrado; conferir os demais nomes negociáveis e a cotação completa de uma peça. Quantidades sem número ainda ficam null. A interface da consignação precisa estar aberta. As seções históricas abaixo que dizem paginação pendente estão superadas por esta implementação.
+
+## Última correção — pesquisa do Anel carregava e dava timeout (24/12/2026, 17:47)
+
+Usuário mostrou ofertas de Anel já carregadas junto do erro de tempo esgotado. Causa comprovada por leitura passiva do mesmo cliente beta: o cadastro esperava `Anel Bruto Entalhado do Crepúsculo` (34 caracteres), mas **Lbl_Name1..18 contém exatamente `Anel Bruto Entalhado do Crepúsc` (31)**. Não era demora do servidor. A validação exata rejeitava o texto e `ConsignmentNavigator.SearchSellOffersAsync` ocultava a divergência até gerar timeout genérico.
+
+Correção proporcional:
+
+- Em `dotnet/CotacaoForja/Data/receitas.json`, alterado somente `expectedOfferName` de `anel_crepusculo` para o nome exato observado, terminando em **Crepúsc**. Nome amigável, texto de busca, materiais e quantidades preservados.
+- Mantida comparação exata em `ConsignmentReader`. Não aceitar prefixos genéricos nem truncar automaticamente nomes de outros itens.
+- `ConsignmentNavigator` preserva a última exceção de leitura e a inclui na mensagem final e como InnerException; divergências futuras mostram observado/esperado em vez de apenas sugerir que a consulta não chegou. Não aumentou timeout nem acrescentou reenvios.
+
+Comprovação .NET, **sem reenviar pesquisa ou clicar no jogo**: ferramenta nova `ferramentas/DiagnosticoLeitura/DiagnosticoLeitura.csproj`, reutilizando o leitor de produção. A configuração antiga reproduziu a divergência; a corrigida leu 18 anúncios na página, de 71.000 a 5.000.000 moedas. Melhor venda observada: 71.000 para 45 unidades. Uma oferta sem texto de quantidade continuou null. Não assumir valores globais nem quantidade 1.
+
+Evidências: `evidencias/diagnostico-anel/nomes-recebidos.json`, `leitura-dotnet-antes.json` (falha reproduzida), `leitura-dotnet-depois.json` (18 ofertas) e `leitura-dotnet-distribuida.json` (validação usando a receita ao lado do executável).
+
+```powershell
+dotnet run --project ferramentas/DiagnosticoLeitura/DiagnosticoLeitura.csproj -p:Platform=x64 -- 27032 dotnet/CotacaoForja/Data/receitas.json anel_crepusculo evidencias/nova-leitura-anel.json
+```
+
+Essa ferramenta só lê a página atual; não instancia navegador nem envia entrada. Redescobrir PID e usar saída nova. O teste não completou a cotação de todos os materiais da Bota e não valida Roda do Destino ou os outros nomes ainda pendentes.
+
+Compilações Debug x64, Release x64 e Debug padrão atualizadas, todas sem avisos/erros. Hashes das três cópias de receitas conferidos contra a fonte. **11/11 testes offline passaram**. O aplicativo anterior (PID 30676) deixou de estar em execução durante o diagnóstico; nenhum clique de confirmação foi enviado a ele e não houve encerramento forçado. A tentativa de registrar suas quantidades foi marcada `CaptureSucceeded=false` em `quantidades-antes-reabrir.json`; não interpretar a lista vazia como inventário zero confirmado. O executável Debug x64 atualizado foi aberto para o usuário, sem acionar Calcular cotação.
+
+## Última manutenção — receita zerada no aplicativo, resolvida em 24/12/2026 às 17:42
+
+O usuário mostrou Milenar com quatro materiais antigos, todas as necessidades zeradas e aviso de receita pendente, apesar de a receita já ter sido preenchida. Diagnóstico confirmado: a saída **`dotnet/CotacaoForja/bin/x64/Debug/net9.0-windows/Data/receitas.json`** ainda era de 17:22, com `isDataConfirmed=false` e quatro materiais. A fonte de 17:36, a saída Debug sem x64 no caminho e a saída Release x64 já tinham 10 materiais e `isDataConfirmed=true`.
+
+Correção proporcional: compilado o projeto UI em **Debug|x64**, atualizando os assemblies/recursos e a cópia da receita usada nessa saída. Nenhuma regra de receita ou cálculo foi modificada. SHA-256 da fonte e da cópia atualizada: `D82A7AA0B31769522E4BB7BA2CE33C2C3F94B35242EC48862C6451A2E6854990`.
+
+```powershell
+dotnet build dotnet/CotacaoForja/CotacaoForja.csproj -c Debug -p:Platform=x64 --nologo -v:minimal
+dotnet run --project dotnet/CotacaoForja.Tests/CotacaoForja.Tests.csproj -c Release -p:Platform=x64 --no-restore
+```
+
+Validação: build com 0 avisos/erros; **11/11 testes offline passaram**. Aberto o executável atualizado `dotnet/CotacaoForja/bin/x64/Debug/net9.0-windows/CotacaoForja.exe` (PID 30676 nesta sessão; redescobrir se necessário). UI Automation e captura real confirmaram Anel, Roda, Glória, Máscara e quantidades 400/10/200/20; placeholder Material 3 ausente. Janela ficou aberta para o usuário, na categoria Milenar/Bota. Não foi acionado Calcular cotação nem pesquisa no jogo nesta manutenção; a checagem automática de janela é somente leitura.
+
+Evidências: `evidencias/receitas-atualizadas/verificacao-interface.json` e `interface-atualizada.png`. `App.xaml.cs` carrega a receita ao iniciar usando `AppContext.BaseDirectory/Data/receitas.json`; não há recarga automática com o app aberto. Em futuras atualizações, conferir a saída exata e reabrir a aplicação. `AGENTS.md` e `README.md` atualizados para refletir o protótipo .NET existente. As pendências Sagrado, taxa e cotação real .NET abaixo continuam válidas.
+
 Orientação de continuidade generalizada em 24/12/2026: o usuário perguntou se a obrigação de handoff estava no agente global. Antes havia regra local e menção específica no catálogo; agora a regra geral também está em `%USERPROFILE%/.codex/AGENTS.md` e em `../../AGENTS.md`, seção Handoff obrigatório para continuidade. Ler na retomada e atualizar durante etapas relevantes e antes de encerrar ou trocar contexto/IA; reutilizar documentos equivalentes existentes.
 
 ## Pedido atual
@@ -109,3 +243,68 @@ Próximos passos possíveis, ainda não executados:
 Confirmados: sintaxe dos cinco auxiliares Python; reconciliação de 3 pares JSON/CSV (venda, compra e leitura final); aba coerente com texto dos botões; 20 ofertas de venda e 6 de compra; exatamente 2 cliques reais de aba pelos logs. Documentação UTF-8 e nome acentuado do item conferidos. Não foram executadas transações nem testes de .NET. Os registros de falhas anteriores permanecem nas evidências; nenhum comando ficou pendente.
 
 Atenção ao PowerShell 5: strings Unicode em scripts Python passados pelo pipeline podem virar `?` pelo OutputEncoding padrão. Preferir arquivo .py UTF-8 ou configurar explicitamente a codificação do pipeline. O relatório final foi corrigido/conferido; JSONs/CSVs originais gerados pelos arquivos .py preservaram os acentos.
+
+
+## Protótipo .NET — Cotação de Forja (24/12/2026)
+
+Criada a solução `dotnet/CotacaoForja.sln` (.NET 9, `x64`, WPF, sem pacotes NuGet externos), mantendo o fluxo com a janela de consignação já aberta.
+
+### Arquitetura criada
+
+- `dotnet/CotacaoForja.Core/`: modelos (`CatalogModels.cs`, `MarketModels.cs`, `QuoteModels.cs`), catálogo JSON extensível (`IRecipeCatalog`, `JsonRecipeCatalog`), preservação de estado por categoria (`WorkspaceState` / `CategoryState`), serviço puro de cálculo (`QuoteCalculator`) e orquestrador assíncrono (`QuoteCoordinator`).
+- `dotnet/CotacaoForja.GameClient/`: porte em C#/.NET dos auxiliares Python validados para o hash beta `64aa608360362ec6db58d03fb35c4ef78ced4d61b4c11c5a046d17ba55373558` (`BetaBuildProfile`, `NativeMethods`, `ProcessMemoryReader`, `ConsignmentReader`, `ConsignmentNavigator`, `PwMarketClient`). OpenProcess `0x1010`, leitura delimitada, mensagens normais ao `HWND` apenas para `Edt_Search`, `Btn_Search` e `Rdo_Sell`; sem escrita de memória, chamadas remotas, pacotes fabricados ou botões de compra/venda.
+- `dotnet/CotacaoForja/`: aplicação WPF fiel à referência visual escura (`MainWindow.xaml`, `Themes/DarkTheme.xaml`, `Themes/Icons.xaml`, `Controls/NumericSpinner`, `ViewModels/MainViewModel.cs`). Um único componente reutilizável alimentado por `Data/receitas.json` (`Bota`, `Luva`, `Calça`, `Peitoral`; `Milenar` e `Sagrado`). Alternar categoria ou editar `Já possuo` preserva seleções, quantidades e cotações anteriores sem disparar novas pesquisas.
+- `dotnet/CotacaoForja.Tests/`: 11 testes unitários offline (sem acesso ao jogo).
+
+### Regras implementadas e validadas em testes
+
+- `faltante = Max(0, Necessário - Já possuo)` por equipamento/material (inventário informado por célula, sem dupla contagem).
+- Pool compartilhado de ofertas de venda por material ordenado pelo menor preço, impedindo reutilização das mesmas unidades entre múltiplos equipamentos.
+- Pesquisas deduplicadas por material quando mais de uma peça usa o mesmo item.
+- Taxa de fabricação (`craftingFeeCoins`) somada por peça quando configurada.
+- Ofertas insuficientes marcam o equipamento e o total como **incompletos**, nunca como custo zero.
+- Ofertas com `quantity_shown == null` (ícone sem texto) **não são assumidas como 1** automaticamente.
+- Bloqueio explícito quando a janela de pesquisa está fechada ou quando `isDataConfirmed` é `false`.
+
+### Validações executadas
+
+- Build `Release|x64` dos 4 projetos (`Core`, `GameClient`, `CotacaoForja`, `Tests`): **0 avisos, 0 erros**.
+- `CotacaoForja.Tests`: **11/11 testes passaram**.
+- Renderização off-screen de `MainWindow` validada em PNG e inspecionada visualmente; corrigido bug de binding `ProgressBar.Value` (`Mode=OneWay`) e ajustadas largura da coluna de materiais (`272`), centralização dos ícones de equipamentos e altura (`628`) para exibir as 4 linhas sem scrollbar.
+
+### Limitações e pendência principal
+
+- **Receitas reais não encontradas no repositório:** a busca no projeto e em `Projetos/` não encontrou as listas exatas de materiais, quantidades e taxas de fabricação de **Milenar** e **Sagrado** (apenas os nomes `Morte do Demônio Ancião Bruto` e `Cinzas do Reino da Ilusão Bruta` estavam registrados). Por isso, `dotnet/CotacaoForja/Data/receitas.json` foi criado com `isDataConfirmed: false` e aviso discreto na interface, evitando cálculos fictícios.
+- **Teste ao vivo do cliente .NET pendente:** `elementclient_64_beta` não estava em execução durante esta etapa. Assim que o jogo estiver aberto com a consignação visível e `Data/receitas.json` preenchido, validar a integração real ponta a ponta.
+- Mantidas as limitações herdadas dos auxiliares Python: paginação ainda não mapeada, quantidade `null` sem confirmação no objeto do item e dependência do hash beta validado.
+- No ambiente sandboxed, compilar projetos individuais com `-m:1`, `DOTNET_CLI_TELEMETRY_OPTOUT=1`, `APPDATA`/`LOCALAPPDATA` isolados e `RestoreConfigFile` vazio local; fora do sandbox, `dotnet build dotnet/CotacaoForja.sln -c Release -p:Platform=x64` funciona normalmente.
+
+### Próximo passo concreto
+
+1. Confirmar os materiais exatos, quantidades (por peça: Bota, Luva, Calça, Peitoral) e eventuais taxas de fabricação de **Milenar** e **Sagrado** (incluindo o texto de busca e o nome exato esperado na consignação).
+2. Atualizar `dotnet/CotacaoForja/Data/receitas.json` com `isDataConfirmed: true` e validar a leitura/cotação real no cliente beta aberto.
+
+
+### Receita Milenar preenchida (24/12/2026)
+
+Usuário informou a receita real da categoria **Milenar** (física, leve e mágica compartilham os mesmos materiais/quantidades por peça):
+
+- **Todas as 4 peças (Bota, Luva, Calça, Peitoral):** `400` Anel Entalhado do Crepúsculo, `10` Roda do Destino.
+- **Bota:** `200` Glória de um Soberano, `20` Máscara de Tsu.
+- **Luva:** `200` Malícia do Conselheiro, `20` Lamento de uma Dinastia.
+- **Calça:** `200` Lâmina Demoníaca, `20` Absurdo da Senhora das Ilusões.
+- **Peitoral:** `200` Cinzas do Reino da Ilusão, `20` Morte do Demônio Ancião.
+
+Nomes negociáveis (`Bruto`/`Bruta`) configurados em `dotnet/CotacaoForja/Data/receitas.json` (`Milenar` com `isDataConfirmed: true`, `craftingFeeCoins: 0`):
+- **Confirmados em teste real da consignação:** `Cinzas do Reino da Ilusão Bruta`, `Morte do Demônio Ancião Bruto`.
+- **Confirmados em `sELedit/.../item_ext_desc.txt` (linhas 28241–28249, drops negociáveis 4-1; ainda aguardam validação ao vivo na consignação):** `Anel Bruto Entalhado do Crepúsculo`, `Glória de um Soberano Bruta`, `Lâmina Demoníaca Bruta`, `Malícia do Conselheiro Bruta`, `Lamento de uma Dinastia Bruta`, `Máscara de Tsu Bruta`, `Absurdo Sra. das Ilusões Bruta`.
+- **Atenção para teste ao vivo:** `Roda do Destino` ficou com `expectedOfferName: "Roda do Destino"` (no `item_ext_desc.txt` linha 28250 apareceu `Frag. da Roda do Destino Bruto`, que é o fragmento). Confirmar no jogo se a `Roda do Destino` inteira é negociável e qual o nome exato listado.
+
+Ajustes visuais adicionados:
+- `DarkTheme.xaml`: estilo escuro minimalista para `ScrollBar` (a tabela `Milenar` tem 10 linhas).
+- `MainWindow.xaml`: células `Necessário` com valor `0` ficam visualmente discretas (`#4B556B`) para destacar os itens realmente exigidos por cada peça.
+
+Pendências:
+- Confirmar eventual taxa em moedas (`craftingFeeCoins`) por peça em **Milenar**.
+- Fornecer a receita real de **Sagrado** (permanece `isDataConfirmed: false`).
+- Validar a cotação ao vivo com `elementclient_64_beta` aberto (conferindo os nomes exatos retornados na consignação para os 8 materiais ainda não testados ao vivo).

@@ -1,0 +1,95 @@
+<UserControl x:Class="CotacaoForja.Controls.NumericSpinner"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             MinHeight="30"
+             MinWidth="64">
+    <Border x:Name="OuterBorder"
+            Background="{StaticResource BgInputBrush}"
+            BorderBrush="{StaticResource BorderInputBrush}"
+            BorderThickness="1"
+            CornerRadius="6">
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="18" />
+            </Grid.ColumnDefinitions>
+
+            <TextBox x:Name="InputBox"
+                     Grid.Column="0"
+                     Background="Transparent"
+                     BorderThickness="0"
+                     Foreground="{StaticResource TextPrimaryBrush}"
+                     CaretBrush="{StaticResource TealBorderBrush}"
+                     FontSize="13.5"
+                     VerticalContentAlignment="Center"
+                     HorizontalContentAlignment="Left"
+                     Padding="8,0,2,0"
+                     MaxLength="6"
+                     PreviewTextInput="OnPreviewTextInput"
+                     DataObject.Pasting="OnPasting"
+                     TextChanged="OnTextChanged"
+                     PreviewKeyDown="OnPreviewKeyDown"
+                     GotKeyboardFocus="OnGotKeyboardFocus"
+                     LostKeyboardFocus="OnLostKeyboardFocus" />
+
+            <Grid Grid.Column="1" Margin="0,2,3,2">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+
+                <RepeatButton Grid.Row="0"
+                              Click="OnIncrementClick"
+                              Background="Transparent"
+                              BorderThickness="0"
+                              Cursor="Hand"
+                              Focusable="False"
+                              Delay="350"
+                              Interval="60">
+                    <RepeatButton.Template>
+                        <ControlTemplate TargetType="RepeatButton">
+                            <Border Background="Transparent">
+                                <Path x:Name="Arrow"
+                                      Data="M0,4 L3.5,0 L7,4 Z"
+                                      Fill="{StaticResource TextSecondaryBrush}"
+                                      HorizontalAlignment="Center"
+                                      VerticalAlignment="Center" />
+                            </Border>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter TargetName="Arrow" Property="Fill" Value="#397F91" />
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </RepeatButton.Template>
+                </RepeatButton>
+
+                <RepeatButton Grid.Row="1"
+                              Click="OnDecrementClick"
+                              Background="Transparent"
+                              BorderThickness="0"
+                              Cursor="Hand"
+                              Focusable="False"
+                              Delay="350"
+                              Interval="60">
+                    <RepeatButton.Template>
+                        <ControlTemplate TargetType="RepeatButton">
+                            <Border Background="Transparent">
+                                <Path x:Name="Arrow"
+                                      Data="M0,0 L7,0 L3.5,4 Z"
+                                      Fill="{StaticResource TextSecondaryBrush}"
+                                      HorizontalAlignment="Center"
+                                      VerticalAlignment="Center" />
+                            </Border>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter TargetName="Arrow" Property="Fill" Value="#397F91" />
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </RepeatButton.Template>
+                </RepeatButton>
+            </Grid>
+        </Grid>
+    </Border>
+</UserControl>

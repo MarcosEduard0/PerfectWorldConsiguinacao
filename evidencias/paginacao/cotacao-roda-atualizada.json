@@ -1,0 +1,431 @@
+{
+  "success": true,
+  "capturedUtc": "2026-12-24T21:34:01.5927545+00:00",
+  "pid": 27032,
+  "Id": "roda_destino",
+  "ExpectedOfferName": "Roda do Destino",
+  "profileSha256": "64aa608360362ec6db58d03fb35c4ef78ced4d61b4c11c5a046d17ba55373558",
+  "Snapshot": {
+    "SearchText": "Roda do Destino",
+    "ExpectedItemName": "Roda do Destino",
+    "Side": "vendendo",
+    "CapturedUtc": "2026-12-24T21:34:01.5797104+00:00",
+    "Offers": [
+      {
+        "Slot": 1,
+        "ItemName": "Frag. da Roda do Destino Bruto",
+        "UnitPriceCoins": 2900000,
+        "PriceText": "2,900,000",
+        "QuantityText": "20",
+        "QuantityShown": 20,
+        "UnitsPerMaterial": 10,
+        "PageIndex": 0
+      },
+      {
+        "Slot": 2,
+        "ItemName": "Frag. da Roda do Destino Bruto",
+        "UnitPriceCoins": 3000000,
+        "PriceText": "3,000,000",
+        "QuantityText": "338",
+        "QuantityShown": 338,
+        "UnitsPerMaterial": 10,
+        "PageIndex": 0
+      },
+      {
+        "Slot": 3,
+        "ItemName": "Frag. da Roda do Destino Bruto",
+        "UnitPriceCoins": 3010000,
+        "PriceText": "3,010,000",
+        "QuantityText": "19",
+        "QuantityShown": 19,
+        "UnitsPerMaterial": 10,
+        "PageIndex": 0
+      },
+      {
+        "Slot": 4,
+        "ItemName": "Frag. da Roda do Destino Bruto",
+        "UnitPriceCoins": 3010000,
+        "PriceText": "3,010,000",
+        "QuantityText": "46",
+        "QuantityShown": 46,
+        "UnitsPerMaterial": 10,
+        "PageIndex": 0
+      },
+      {
+        "Slot": 5,
+        "ItemName": "Frag. da Roda do Destino Bruto",
+        "UnitPriceCoins": 3020000,
+        "PriceText": "3,020,000",
+        "QuantityText": "219",
+        "QuantityShown": 219,
+        "UnitsPerMaterial": 10,
+        "PageIndex": 0
+      },
+      {
+        "Slot": 6,
+        "ItemName": "Frag. da Roda do Destino Bruto",
+        "UnitPriceCoins": 3030000,
+        "PriceText": "3,030,000",
+        "QuantityText": "6",
+        "QuantityShown": 6,
+        "UnitsPerMaterial": 10,
+        "PageIndex": 0
+      },
+      {
+        "Slot": 7,
+        "ItemName": "Frag. da Roda do Destino Bruto",
+        "UnitPriceCoins": 3030000,
+        "PriceText": "3,030,000",
+        "QuantityText": "10",
+        "QuantityShown": 10,
+        "UnitsPerMaterial": 10,
+        "PageIndex": 0
+      },
+      {
+        "Slot": 8,
+        "ItemName": "Frag. da Roda do Destino Bruto",
+        "UnitPriceCoins": 3030000,
+        "PriceText": "3,030,000",
+        "QuantityText": "205",
+        "QuantityShown": 205,
+        "UnitsPerMaterial": 10,
+        "PageIndex": 0
+      },
+      {
+        "Slot": 9,
+        "ItemName": "Frag. da Roda do Destino Bruto",
+        "UnitPriceCoins": 3040000,
+        "PriceText": "3,040,000",
+        "QuantityText": "",
+        "QuantityShown": null,
+        "UnitsPerMaterial": 10,
+        "PageIndex": 0
+      },
+      {
+        "Slot": 10,
+        "ItemName": "Frag. da Roda do Destino Bruto",
+        "UnitPriceCoins": 3100000,
+        "PriceText": "3,100,000",
+        "QuantityText": "3",
+        "QuantityShown": 3,
+        "UnitsPerMaterial": 10,
+        "PageIndex": 0
+      },
+      {
+        "Slot": 11,
+        "ItemName": "Frag. da Roda do Destino Bruto",
+        "UnitPriceCoins": 3110000,
+        "PriceText": "3,110,000",
+        "QuantityText": "8",
+        "QuantityShown": 8,
+        "UnitsPerMaterial": 10,
+        "PageIndex": 0
+      },
+      {
+        "Slot": 12,
+        "ItemName": "Frag. da Roda do Destino Bruto",
+        "UnitPriceCoins": 3120000,
+        "PriceText": "3,120,000",
+        "QuantityText": "2",
+        "QuantityShown": 2,
+        "UnitsPerMaterial": 10,
+        "PageIndex": 0
+      },
+      {
+        "Slot": 13,
+        "ItemName": "Frag. da Roda do Destino Bruto",
+        "UnitPriceCoins": 3140000,
+        "PriceText": "3,140,000",
+        "QuantityText": "",
+        "QuantityShown": null,
+        "UnitsPerMaterial": 10,
+        "PageIndex": 0
+      },
+      {
+        "Slot": 14,
+        "ItemName": "Frag. da Roda do Destino Bruto",
+        "UnitPriceCoins": 3140000,
+        "PriceText": "3,140,000",
+        "QuantityText": "100",
+        "QuantityShown": 100,
+        "UnitsPerMaterial": 10,
+        "PageIndex": 0
+      },
+      {
+        "Slot": 15,
+        "ItemName": "Frag. da Roda do Destino Bruto",
+        "UnitPriceCoins": 3400000,
+        "PriceText": "3,400,000",
+        "QuantityText": "2",
+        "QuantityShown": 2,
+        "UnitsPerMaterial": 10,
+        "PageIndex": 0
+      },
+      {
+        "Slot": 16,
+        "ItemName": "Frag. da Roda do Destino Bruto",
+        "UnitPriceCoins": 3410000,
+        "PriceText": "3,410,000",
+        "QuantityText": "25",
+        "QuantityShown": 25,
+        "UnitsPerMaterial": 10,
+        "PageIndex": 0
+      },
+      {
+        "Slot": 17,
+        "ItemName": "Frag. da Roda do Destino Bruto",
+        "UnitPriceCoins": 3430000,
+        "PriceText": "3,430,000",
+        "QuantityText": "3",
+        "QuantityShown": 3,
+        "UnitsPerMaterial": 10,
+        "PageIndex": 0
+      },
+      {
+        "Slot": 18,
+        "ItemName": "Frag. da Roda do Destino Bruto",
+        "UnitPriceCoins": 3500000,
+        "PriceText": "3,500,000",
+        "QuantityText": "10",
+        "QuantityShown": 10,
+        "UnitsPerMaterial": 10,
+        "PageIndex": 0
+      },
+      {
+        "Slot": 19,
+        "ItemName": "Frag. da Roda do Destino Bruto",
+        "UnitPriceCoins": 3750000,
+        "PriceText": "3,750,000",
+        "QuantityText": "4",
+        "QuantityShown": 4,
+        "UnitsPerMaterial": 10,
+        "PageIndex": 0
+      },
+      {
+        "Slot": 20,
+        "ItemName": "Frag. da Roda do Destino Bruto",
+        "UnitPriceCoins": 4190000,
+        "PriceText": "4,190,000",
+        "QuantityText": "2",
+        "QuantityShown": 2,
+        "UnitsPerMaterial": 10,
+        "PageIndex": 0
+      },
+      {
+        "Slot": 1,
+        "ItemName": "Frag. da Roda do Destino Bruto",
+        "UnitPriceCoins": 4250000,
+        "PriceText": "4,250,000",
+        "QuantityText": "248",
+        "QuantityShown": 248,
+        "UnitsPerMaterial": 10,
+        "PageIndex": 1
+      },
+      {
+        "Slot": 2,
+        "ItemName": "Frag. da Roda do Destino Bruto",
+        "UnitPriceCoins": 4400000,
+        "PriceText": "4,400,000",
+        "QuantityText": "16",
+        "QuantityShown": 16,
+        "UnitsPerMaterial": 10,
+        "PageIndex": 1
+      },
+      {
+        "Slot": 3,
+        "ItemName": "Frag. da Roda do Destino Bruto",
+        "UnitPriceCoins": 5000000,
+        "PriceText": "5,000,000",
+        "QuantityText": "2",
+        "QuantityShown": 2,
+        "UnitsPerMaterial": 10,
+        "PageIndex": 1
+      },
+      {
+        "Slot": 4,
+        "ItemName": "Frag. da Roda do Destino Bruto",
+        "UnitPriceCoins": 5000000,
+        "PriceText": "5,000,000",
+        "QuantityText": "6",
+        "QuantityShown": 6,
+        "UnitsPerMaterial": 10,
+        "PageIndex": 1
+      },
+      {
+        "Slot": 5,
+        "ItemName": "Frag. da Roda do Destino Bruto",
+        "UnitPriceCoins": 5450000,
+        "PriceText": "5,450,000",
+        "QuantityText": "6",
+        "QuantityShown": 6,
+        "UnitsPerMaterial": 10,
+        "PageIndex": 1
+      },
+      {
+        "Slot": 6,
+        "ItemName": "Roda do Destino",
+        "UnitPriceCoins": 42700000,
+        "PriceText": "42,700,000",
+        "QuantityText": "15",
+        "QuantityShown": 15,
+        "UnitsPerMaterial": 1,
+        "PageIndex": 1
+      },
+      {
+        "Slot": 7,
+        "ItemName": "Roda do Destino",
+        "UnitPriceCoins": 42800000,
+        "PriceText": "42,800,000",
+        "QuantityText": "7",
+        "QuantityShown": 7,
+        "UnitsPerMaterial": 1,
+        "PageIndex": 1
+      },
+      {
+        "Slot": 8,
+        "ItemName": "Roda do Destino",
+        "UnitPriceCoins": 42900000,
+        "PriceText": "42,900,000",
+        "QuantityText": "7",
+        "QuantityShown": 7,
+        "UnitsPerMaterial": 1,
+        "PageIndex": 1
+      },
+      {
+        "Slot": 9,
+        "ItemName": "Roda do Destino",
+        "UnitPriceCoins": 43000000,
+        "PriceText": "43,000,000",
+        "QuantityText": "7",
+        "QuantityShown": 7,
+        "UnitsPerMaterial": 1,
+        "PageIndex": 1
+      },
+      {
+        "Slot": 10,
+        "ItemName": "Roda do Destino",
+        "UnitPriceCoins": 44000000,
+        "PriceText": "44,000,000",
+        "QuantityText": "",
+        "QuantityShown": null,
+        "UnitsPerMaterial": 1,
+        "PageIndex": 1
+      },
+      {
+        "Slot": 11,
+        "ItemName": "Roda do Destino",
+        "UnitPriceCoins": 45000000,
+        "PriceText": "45,000,000",
+        "QuantityText": "10",
+        "QuantityShown": 10,
+        "UnitsPerMaterial": 1,
+        "PageIndex": 1
+      },
+      {
+        "Slot": 12,
+        "ItemName": "Roda do Destino",
+        "UnitPriceCoins": 48900000,
+        "PriceText": "48,900,000",
+        "QuantityText": "12",
+        "QuantityShown": 12,
+        "UnitsPerMaterial": 1,
+        "PageIndex": 1
+      },
+      {
+        "Slot": 13,
+        "ItemName": "Roda do Destino",
+        "UnitPriceCoins": 49000000,
+        "PriceText": "49,000,000",
+        "QuantityText": "7",
+        "QuantityShown": 7,
+        "UnitsPerMaterial": 1,
+        "PageIndex": 1
+      }
+    ],
+    "CoverageNote": "Pesquisa percorrida at\u00E9 a \u00FAltima p\u00E1gina: 2 p\u00E1gina(s). Somente nomes exatos cadastrados.",
+    "PagesRead": 2,
+    "AllPagesRead": true
+  },
+  "Quote": {
+    "CategoryId": "milenar",
+    "CalculatedUtc": "2026-12-24T21:34:01.5926779+00:00",
+    "TotalCostCoins": 298000000,
+    "Status": 1,
+    "EquipmentQuotes": {
+      "bota": {
+        "EquipmentId": "bota",
+        "EquipmentName": "Bota",
+        "MaterialCostCoins": 298000000,
+        "CraftingFeeCoins": 0,
+        "TotalCostCoins": 298000000,
+        "Status": 1,
+        "Allocations": [
+          {
+            "MaterialId": "anel_crepusculo",
+            "MaterialName": "Anel Entalhado do Crep\u00FAsculo",
+            "Needed": 400,
+            "Owned": 400,
+            "Missing": 0,
+            "PurchasedUnits": 0,
+            "UnfulfilledUnits": 0,
+            "CostCoins": 0,
+            "HasUnconfirmedOfferQuantities": false,
+            "Purchases": null
+          },
+          {
+            "MaterialId": "roda_destino",
+            "MaterialName": "Roda do Destino",
+            "Needed": 10,
+            "Owned": 0,
+            "Missing": 10,
+            "PurchasedUnits": 10,
+            "UnfulfilledUnits": 0,
+            "CostCoins": 298000000,
+            "HasUnconfirmedOfferQuantities": true,
+            "Purchases": [
+              {
+                "ItemName": "Frag. da Roda do Destino Bruto",
+                "UnitsPerMaterial": 10,
+                "SourceUnitsPurchased": 100,
+                "MaterialUnitsProduced": 10,
+                "CostCoins": 298000000
+              }
+            ]
+          },
+          {
+            "MaterialId": "gloria_soberano",
+            "MaterialName": "Gl\u00F3ria de um Soberano",
+            "Needed": 200,
+            "Owned": 200,
+            "Missing": 0,
+            "PurchasedUnits": 0,
+            "UnfulfilledUnits": 0,
+            "CostCoins": 0,
+            "HasUnconfirmedOfferQuantities": false,
+            "Purchases": null
+          },
+          {
+            "MaterialId": "mascara_tsu",
+            "MaterialName": "M\u00E1scara de Tsu",
+            "Needed": 20,
+            "Owned": 20,
+            "Missing": 0,
+            "PurchasedUnits": 0,
+            "UnfulfilledUnits": 0,
+            "CostCoins": 0,
+            "HasUnconfirmedOfferQuantities": false,
+            "Purchases": null
+          }
+        ],
+        "Warnings": []
+      }
+    },
+    "Warnings": []
+  },
+  "FinalPaging": {
+    "ManagerAddress": 2400831808,
+    "PageIndex": 1,
+    "PageCount": 2
+  },
+  "mechanism": "Pesquisa e pagina\u00E7\u00E3o por controles normais; sem transa\u00E7\u00F5es."
+}

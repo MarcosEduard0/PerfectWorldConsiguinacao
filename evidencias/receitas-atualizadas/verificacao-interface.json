@@ -1,0 +1,20 @@
+﻿{
+    "CapturedUtc":  "2026-12-24T20:42:38.1371613Z",
+    "Pid":  30676,
+    "Executable":  "C:\\Users\\Marcos Eduardo\\Desktop\\Programas PW\\Projetos\\PerfectWorldConsiguinacao\\dotnet\\CotacaoForja\\bin\\x64\\Debug\\net9.0-windows\\CotacaoForja.exe",
+    "Checks":  {
+                   "Anel":  true,
+                   "Roda":  true,
+                   "Gloria":  true,
+                   "Mascara":  true,
+                   "Quantity400":  true,
+                   "Quantity200":  true,
+                   "Quantity20":  true,
+                   "Quantity10":  true,
+                   "OldPlaceholder":  false
+               },
+    "Build":  "Debug|x64",
+    "TestsPassed":  11,
+    "MarketQueryTriggered":  false,
+    "Screenshot":  "C:\\Users\\Marcos Eduardo\\Desktop\\Programas PW\\Projetos\\PerfectWorldConsiguinacao\\evidencias\\receitas-atualizadas\\interface-atualizada.png"
+}

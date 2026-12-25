@@ -1,0 +1,514 @@
+﻿using System.Collections.ObjectModel;
+using System.Globalization;
+using System.Windows;
+using System.Windows.Media;
+using System.Windows.Threading;
+using System.ComponentModel;
+using System.Windows.Data;
+using CotacaoForja.Core.Catalog;
+using CotacaoForja.Core.Models;
+using CotacaoForja.Core.Services;
+using CotacaoForja.Core.State;
+
+namespace CotacaoForja.ViewModels;
+
+public sealed class EquipmentCardViewModel : ViewModelBase
+{
+    private bool _isSelected;
+    private string _estimateText = "—";
+    private bool _isIncomplete;
+    private string? _tooltipText;
+    private readonly Action<string, bool> _onSelectionChanged;
+
+    public string Id { get; }
+    public string Name { get; }
+    public Geometry? IconGeometry { get; }
+
+    public bool IsSelected
+    {
+        get => _isSelected;
+        set
+        {
+            if (SetProperty(ref _isSelected, value))
+                _onSelectionChanged(Id, value);
+        }
+    }
+
+    public string EstimateText
+    {
+        get => _estimateText;
+        private set => SetProperty(ref _estimateText, value);
+    }
+
+    public bool IsIncomplete
+    {
+        get => _isIncomplete;
+        private set => SetProperty(ref _isIncomplete, value);
+    }
+
+    public string? TooltipText
+    {
+        get => _tooltipText;
+        private set => SetProperty(ref _tooltipText, value);
+    }
+
+    public EquipmentCardViewModel(
+        EquipmentDefinition definition,
+        Geometry? iconGeometry,
+        Action<string, bool> onSelectionChanged)
+    {
+        Id = definition.Id;
+        Name = definition.Name;
+        IconGeometry = iconGeometry;
+        _onSelectionChanged = onSelectionChanged;
+    }
+
+    public void SetSelectionSilent(bool selected)
+    {
+        SetProperty(ref _isSelected, selected, nameof(IsSelected));
+    }
+
+    public void ApplyQuote(EquipmentQuote? quote, CultureInfo culture)
+    {
+        if (quote is null)
+        {
+            EstimateText = "—";
+            IsIncomplete = false;
+            TooltipText = null;
+            return;
+        }
+
+        if (quote.Status == QuoteStatus.NoMissingMaterials)
+        {
+            EstimateText = "0";
+            IsIncomplete = false;
+            TooltipText = "Todos os materiais já estão disponíveis.";
+            return;
+        }
+
+        var formatted = quote.TotalCostCoins.ToString("N0", culture);
+        if (quote.Status == QuoteStatus.Incomplete)
+        {
+            EstimateText = $"{formatted} *";
+            IsIncomplete = true;
+            TooltipText = "Cotação incompleta:\n" + string.Join("\n", quote.Warnings);
+        }
+        else
+        {
+            EstimateText = formatted;
+            IsIncomplete = false;
+            TooltipText = quote.CraftingFeeCoins > 0
+                ? $"Materiais: {quote.MaterialCostCoins.ToString("N0", culture)} | Taxa: {quote.CraftingFeeCoins.ToString("N0", culture)}"
+                : $"Materiais: {quote.MaterialCostCoins.ToString("N0", culture)}";
+        }
+        var conversions = quote.Allocations
+            .Where(a => a.Purchases?.Any(p => p.UnitsPerMaterial > 1) == true)
+            .SelectMany(a => a.Purchases!.Select(p =>
+                $"{a.MaterialName}: {p.SourceUnitsPurchased} × {p.ItemName} → {p.MaterialUnitsProduced} unid.; {p.CostCoins.ToString("N0", culture)} moedas"));
+        var conversionText = string.Join("\n", conversions);
+        if (conversionText.Length > 0) TooltipText += "\n" + conversionText;
+    }
+}
+
+public sealed class CategoryTabViewModel : ViewModelBase
+{
+    private bool _isActive;
+
+    public string Id { get; }
+    public string Name { get; }
+
+    public bool IsActive
+    {
+        get => _isActive;
+        set => SetProperty(ref _isActive, value);
+    }
+
+    public CategoryTabViewModel(CategoryDefinition definition)
+    {
+        Id = definition.Id;
+        Name = definition.Name;
+    }
+}
+
+public sealed class MainViewModel : ViewModelBase, IDisposable
+{
+    private static readonly CultureInfo PtBr = CultureInfo.GetCultureInfo("pt-BR");
+
+    private readonly IRecipeCatalog _catalog;
+    private readonly IMarketClient _marketClient;
+    private readonly QuoteCoordinator _coordinator;
+    private readonly WorkspaceState _state = new();
+    private readonly DispatcherTimer _statusTimer;
+    private CancellationTokenSource? _activeQueryCts;
+    private bool _checkingStatus;
+    private bool _disposed;
+
+    private bool _isSearchWindowOpen;
+    private string _statusText = "Pesquisa de itens fechada";
+    private string _totalText = "—";
+    private bool _isTotalIncomplete;
+    private string? _totalTooltip;
+    private bool _isBusy;
+    private double _progressValue;
+    private string _progressMessage = string.Empty;
+    private bool _hasUnconfirmedData;
+    private string _dataNoticeText = string.Empty;
+
+    public ObservableCollection<EquipmentCardViewModel> Equipments { get; } = new();
+    public ObservableCollection<CategoryTabViewModel> Categories { get; } = new();
+    public ObservableCollection<ConsolidatedMaterialViewModel> MaterialRows { get; } = new();
+    public ICollectionView VisibleMaterialRows { get; }
+    private bool _hideUnused = true;
+    public bool HideUnused
+    {
+        get => _hideUnused;
+        set { if (SetProperty(ref _hideUnused, value)) VisibleMaterialRows.Refresh(); }
+    }
+    public string SelectionSummary
+    {
+        get
+        {
+            var selected = Equipments.Where(e => e.IsSelected).Select(e => e.Name).ToArray();
+            return selected.Length == 0 ? "Nenhum equipamento selecionado" :
+                $"{selected.Length} {(selected.Length == 1 ? "item selecionado" : "itens selecionados")} ({string.Join(", ", selected)})";
+        }
+    }
+    public double InventoryProgress => MaterialRows.Sum(r => (long)r.Needed) is var needed && needed > 0
+        ? 100.0 * MaterialRows.Sum(r => (long)Math.Min(r.Owned, r.Needed)) / needed : 0;
+    public string InventoryProgressText => $"Progresso: {InventoryProgress:N0}% dos materiais em estoque";
+
+    public RelayCommand ToggleEquipmentCommand { get; }
+    public RelayCommand SelectCategoryCommand { get; }
+    public RelayCommand CalculateCommand { get; }
+
+    public bool IsSearchWindowOpen
+    {
+        get => _isSearchWindowOpen;
+        private set => SetProperty(ref _isSearchWindowOpen, value);
+    }
+
+    public string StatusText
+    {
+        get => _statusText;
+        private set => SetProperty(ref _statusText, value);
+    }
+
+    public string TotalText
+    {
+        get => _totalText;
+        private set => SetProperty(ref _totalText, value);
+    }
+
+    public bool IsTotalIncomplete
+    {
+        get => _isTotalIncomplete;
+        private set => SetProperty(ref _isTotalIncomplete, value);
+    }
+
+    public string? TotalTooltip
+    {
+        get => _totalTooltip;
+        private set => SetProperty(ref _totalTooltip, value);
+    }
+
+    public bool IsBusy
+    {
+        get => _isBusy;
+        private set
+        {
+            if (SetProperty(ref _isBusy, value))
+                CalculateCommand.RaiseCanExecuteChanged();
+        }
+    }
+
+    public double ProgressValue
+    {
+        get => _progressValue;
+        private set => SetProperty(ref _progressValue, value);
+    }
+
+    public string ProgressMessage
+    {
+        get => _progressMessage;
+        private set => SetProperty(ref _progressMessage, value);
+    }
+
+    public bool HasUnconfirmedData
+    {
+        get => _hasUnconfirmedData;
+        private set => SetProperty(ref _hasUnconfirmedData, value);
+    }
+
+    public string DataNoticeText
+    {
+        get => _dataNoticeText;
+        private set => SetProperty(ref _dataNoticeText, value);
+    }
+
+    public MainViewModel(IRecipeCatalog catalog, IMarketClient marketClient)
+    {
+        _catalog = catalog ?? throw new ArgumentNullException(nameof(catalog));
+        _marketClient = marketClient ?? throw new ArgumentNullException(nameof(marketClient));
+        _coordinator = new QuoteCoordinator(_catalog, _marketClient, new QuoteCalculator());
+        VisibleMaterialRows = CollectionViewSource.GetDefaultView(MaterialRows);
+        VisibleMaterialRows.Filter = item => !HideUnused || item is ConsolidatedMaterialViewModel { Needed: > 0 };
+
+        ToggleEquipmentCommand = new RelayCommand(param =>
+        {
+            if (param is EquipmentCardViewModel card)
+                card.IsSelected = !card.IsSelected;
+        });
+
+        SelectCategoryCommand = new RelayCommand(param =>
+        {
+            if (param is CategoryTabViewModel tab)
+                SwitchCategory(tab.Id);
+        });
+
+        CalculateCommand = new RelayCommand(
+            _ => _ = CalculateQuoteAsync(),
+            _ => !IsBusy);
+
+        foreach (var eq in _catalog.Equipments)
+        {
+            var icon = Application.Current?.TryFindResource(eq.IconKey) as Geometry;
+            Equipments.Add(new EquipmentCardViewModel(eq, icon, OnEquipmentSelectionChanged));
+        }
+
+        foreach (var cat in _catalog.Categories)
+            Categories.Add(new CategoryTabViewModel(cat));
+
+        var firstCategory = _catalog.Categories[0];
+        // Pré-seleciona o primeiro equipamento (Bota) na primeira categoria, fiel à imagem de referência.
+        _state.GetCategoryState(firstCategory.Id).SelectedEquipmentIds.Add(_catalog.Equipments[0].Id);
+        SwitchCategory(firstCategory.Id);
+
+        _statusTimer = new DispatcherTimer { Interval = TimeSpan.FromSeconds(2.5) };
+        _statusTimer.Tick += async (_, _) => await RefreshSearchWindowStatusAsync();
+        _statusTimer.Start();
+        _ = RefreshSearchWindowStatusAsync();
+    }
+
+    public void SwitchCategory(string categoryId)
+    {
+        var category = _catalog.GetCategory(categoryId);
+        _state.ActiveCategoryId = category.Id;
+
+        foreach (var tab in Categories)
+            tab.IsActive = string.Equals(tab.Id, category.Id, StringComparison.OrdinalIgnoreCase);
+
+        var catState = _state.GetCategoryState(category.Id);
+
+        foreach (var card in Equipments)
+            card.SetSelectionSilent(catState.SelectedEquipmentIds.Contains(card.Id));
+
+        MaterialRows.Clear();
+        foreach (var materialId in category.MaterialIds)
+        {
+            var material = _catalog.GetMaterial(materialId);
+            var icon = Application.Current?.TryFindResource(material.IconKey) as ImageSource;
+            var row = new ConsolidatedMaterialViewModel(material, icon,
+                catState.SharedOwned.GetValueOrDefault(materialId), OnSharedOwnedChanged);
+            row.SetNeeded(_catalog.Equipments.Where(e => catState.SelectedEquipmentIds.Contains(e.Id))
+                .Sum(e => _catalog.GetRequiredQuantity(category.Id, e.Id, materialId)));
+            MaterialRows.Add(row);
+        }
+
+        HasUnconfirmedData = !category.IsDataConfirmed;
+        DataNoticeText = category.DataNote ?? string.Empty;
+
+        ApplyCategoryQuote(catState.LastQuote);
+        RefreshConsolidatedSummary();
+    }
+
+    private void OnEquipmentSelectionChanged(string equipmentId, bool isSelected)
+    {
+        if (string.IsNullOrEmpty(_state.ActiveCategoryId))
+            return;
+
+        var catState = _state.GetCategoryState(_state.ActiveCategoryId);
+        if (isSelected)
+            catState.SelectedEquipmentIds.Add(equipmentId);
+        else
+            catState.SelectedEquipmentIds.Remove(equipmentId);
+        var category = _catalog.GetCategory(_state.ActiveCategoryId);
+        foreach (var row in MaterialRows)
+            row.SetNeeded(_catalog.Equipments.Where(e => catState.SelectedEquipmentIds.Contains(e.Id))
+                .Sum(e => _catalog.GetRequiredQuantity(category.Id, e.Id, row.MaterialId)));
+        catState.LastQuote = null;
+        ApplyCategoryQuote(null);
+        RefreshConsolidatedSummary();
+    }
+
+    private void OnSharedOwnedChanged(string materialId, int owned)
+    {
+        var state = _state.GetCategoryState(_state.ActiveCategoryId);
+        state.SharedOwned[materialId] = owned;
+        state.LastQuote = null;
+        ApplyCategoryQuote(null);
+        OnPropertyChanged(nameof(InventoryProgress)); OnPropertyChanged(nameof(InventoryProgressText));
+    }
+
+    private void RefreshConsolidatedSummary()
+    {
+        VisibleMaterialRows.Refresh();
+        OnPropertyChanged(nameof(SelectionSummary)); OnPropertyChanged(nameof(InventoryProgress));
+        OnPropertyChanged(nameof(InventoryProgressText));
+    }
+
+    private void ApplyCategoryQuote(CategoryQuoteResult? quote)
+    {
+        foreach (var row in MaterialRows)
+            row.ApplyQuote(quote?.EquipmentQuotes.Values.SelectMany(e => e.Allocations));
+        if (quote is null)
+        {
+            TotalText = MaterialRows.Any(r => r.Needed > 0) && MaterialRows.All(r => r.Missing == 0) ? "0" : "—";
+            IsTotalIncomplete = false;
+            TotalTooltip = null;
+            foreach (var card in Equipments)
+                card.ApplyQuote(null, PtBr);
+            return;
+        }
+
+        foreach (var card in Equipments)
+        {
+            quote.EquipmentQuotes.TryGetValue(card.Id, out var eqQuote);
+            card.ApplyQuote(eqQuote, PtBr);
+        }
+
+        var formatted = quote.TotalCostCoins.ToString("N0", PtBr);
+        if (quote.Status == QuoteStatus.Incomplete)
+        {
+            TotalText = $"{formatted} (incompleta)";
+            IsTotalIncomplete = true;
+            TotalTooltip = string.Join("\n", quote.Warnings);
+        }
+        else if (quote.Status == QuoteStatus.NoMissingMaterials)
+        {
+            TotalText = "0";
+            IsTotalIncomplete = false;
+            TotalTooltip = "Nenhum material faltante.";
+        }
+        else
+        {
+            TotalText = formatted;
+            IsTotalIncomplete = false;
+            TotalTooltip = $"Atualizada às {quote.CalculatedUtc.ToLocalTime():HH:mm:ss}";
+        }
+    }
+
+    public async Task RefreshSearchWindowStatusAsync()
+    {
+        if (_checkingStatus || _disposed || IsBusy)
+            return;
+
+        _checkingStatus = true;
+        try
+        {
+            var status = await _marketClient.CheckSearchWindowStatusAsync(CancellationToken.None);
+            if (_disposed)
+                return;
+
+            IsSearchWindowOpen = status.IsSearchWindowOpen;
+            StatusText = status.IsSearchWindowOpen
+                ? "Pesquisa de itens aberta"
+                : "Pesquisa de itens fechada";
+        }
+        catch
+        {
+            if (!_disposed)
+            {
+                IsSearchWindowOpen = false;
+                StatusText = "Pesquisa de itens fechada";
+            }
+        }
+        finally
+        {
+            _checkingStatus = false;
+        }
+    }
+
+    private async Task CalculateQuoteAsync()
+    {
+        if (IsBusy)
+            return;
+
+        var category = _catalog.GetCategory(_state.ActiveCategoryId);
+        var catState = _state.GetCategoryState(category.Id);
+
+        if (catState.SelectedEquipmentIds.Count == 0)
+        {
+            ShowError("Selecione ao menos um equipamento para calcular a cotação.");
+            return;
+        }
+
+        IsBusy = true;
+        ProgressValue = 0;
+        ProgressMessage = "Iniciando...";
+        _activeQueryCts = new CancellationTokenSource();
+
+        try
+        {
+            var progress = new Progress<QuoteProgress>(p =>
+            {
+                ProgressValue = p.Fraction * 100.0;
+                ProgressMessage = p.Message;
+            });
+
+            var selectedSnapshot = new HashSet<string>(catState.SelectedEquipmentIds, StringComparer.OrdinalIgnoreCase);
+            var inventorySnapshot = SharedInventory.Allocate(_catalog, category, selectedSnapshot, catState.SharedOwned);
+            var result = await _coordinator.ExecuteAsync(
+                category,
+                selectedSnapshot,
+                inventorySnapshot,
+                progress,
+                _activeQueryCts.Token);
+
+            catState.LastQuote = result;
+
+            // Atualiza a interface apenas se o usuário ainda estiver visualizando a mesma categoria.
+            if (string.Equals(_state.ActiveCategoryId, category.Id, StringComparison.OrdinalIgnoreCase))
+                ApplyCategoryQuote(result);
+
+            if (result.Status == QuoteStatus.Incomplete && result.Warnings.Count > 0)
+            {
+                ShowWarning("A cotação ficou incompleta porque não há ofertas confirmadas suficientes nas páginas pesquisadas:\n\n" +
+                            string.Join("\n", result.Warnings));
+            }
+        }
+        catch (OperationCanceledException)
+        {
+            // Cancelado ao fechar a janela.
+        }
+        catch (Exception ex)
+        {
+            ShowError(ex.Message);
+        }
+        finally
+        {
+            _activeQueryCts?.Dispose();
+            _activeQueryCts = null;
+            IsBusy = false;
+            ProgressValue = 0;
+            ProgressMessage = string.Empty;
+            _ = RefreshSearchWindowStatusAsync();
+        }
+    }
+
+    private static void ShowError(string message) =>
+        MessageBox.Show(message, "Cotação de Forja", MessageBoxButton.OK, MessageBoxImage.Error);
+
+    private static void ShowWarning(string message) =>
+        MessageBox.Show(message, "Cotação de Forja", MessageBoxButton.OK, MessageBoxImage.Warning);
+
+    public void Dispose()
+    {
+        if (_disposed)
+            return;
+
+        _disposed = true;
+        _statusTimer.Stop();
+        _activeQueryCts?.Cancel();
+        _activeQueryCts?.Dispose();
+    }
+}

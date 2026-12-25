@@ -1,6 +1,26 @@
 # PerfectWorldConsiguinacao
 
-Experimento para ler as ofertas reais da consignação e preparar um futuro calculador .NET do custo de forja. O preço de mercado vem dos anúncios dos jogadores.
+Protótipo .NET para ler as ofertas reais da consignação e calcular o custo de forja. O preço de mercado vem dos anúncios dos jogadores.
+
+A interface clara apresenta uma lista consolidada de compras: selecione as peças na lateral e informe o estoque uma única vez por material em **Já Possuo**. Necessário soma as peças selecionadas; Falta Comprar desconta esse estoque sem duplicação. O filtro permite ocultar materiais não utilizados. O rodapé mostra total e progresso do estoque. [Prévia da interface](evidencias/interface-clara/interface-consolidada.png).
+
+**Calcular cotação** pesquisa pelo cliente aberto. Preço Unitário mostra a média ponderada das unidades cotadas, considerando anúncios e conversões; o tooltip detalha a composição. Alterar peças/estoque limpa os valores antigos e não pesquisa automaticamente. Seleção/estoque ficam guardados por categoria durante a execução. Sagrado continua pendente. Os preços da imagem de referência não foram usados como dados.
+
+## Abrir o aplicativo .NET
+
+Executável Debug x64: [CotacaoForja.exe](dotnet/CotacaoForja/bin/x64/Debug/net9.0-windows/CotacaoForja.exe). Requer .NET Desktop Runtime 9 x64. A receita Milenar está preenchida; Sagrado ainda aguarda confirmação.
+
+Na raiz do projeto, para atualizar a compilação usada acima:
+
+```powershell
+dotnet build dotnet/CotacaoForja/CotacaoForja.csproj -c Debug -p:Platform=x64
+```
+
+O app lê `Data/receitas.json` ao lado do executável ao iniciar. Ao alterar a receita fonte em `dotnet/CotacaoForja/Data/receitas.json`, compile e reabra o aplicativo. Debug, Debug x64 e Release x64 possuem cópias independentes. A imagem com quatro materiais zerados correspondia à cópia antiga de Debug x64; essa saída foi atualizada e conferida visualmente em 24/12/2026.
+
+O aplicativo agora percorre as páginas da pesquisa, incluindo resultados mistos. Para Roda do Destino, compara a compra pronta com a conversão de **10 fragmentos por Roda**, podendo combinar fontes conforme preços e estoque. A linha da receita continua em Rodas; a composição usada aparece no tooltip da estimativa. No teste real, leu 2 páginas e 33 anúncios. Os materiais para 10 Rodas saíram por 298 milhões em fragmentos, contra 427 milhões nas prontas, nos preços daquele instante. Detalhes no [resultado da paginação](RESULTADO_PAGINACAO.md).
+
+A tabela usa os ícones originais dos materiais da receita, extraídos do atlas do jogo e incorporados ao executável. Os 20 PNGs (normais e variantes negociáveis) e seu manifesto ficam em `dotnet/CotacaoForja/Assets/Items/`; não é necessário abrir sELedit nem disponibilizar o atlas para executar o app.
 
 Fluxo definido pelo usuário: manter o jogo aberto e abrir o programa quando quiser consultar as cotações dos itens configurados. A consulta será feita pelo cliente do jogo. O acesso atual já valida pesquisar um novo item e ler os dois lados, com a janela de consignação aberta.
 
@@ -13,7 +33,7 @@ Fluxo definido pelo usuário: manter o jogo aberto e abrir o programa quando qui
 - [Venda — CSV](evidencias/vendendo-retorno.csv) e [JSON](evidencias/vendendo-retorno.json).
 - [Compra — CSV](evidencias/comprando-pagina-atual-03.csv) e [JSON](evidencias/comprando-pagina-atual-03.json).
 
-O teste usa auxiliares Python de diagnóstico, não um aplicativo .NET pronto. As leituras não dependem do Ghidra em execução. Não há conexão independente ao servidor: o jogo recebe as informações e os auxiliares leem a página carregada.
+Os testes originais abaixo usaram auxiliares Python de diagnóstico. O protótipo .NET existente está em `dotnet/`; leitura e cálculo da Roda com paginação foram testados ao vivo, mas a cotação completa de uma peça ainda está pendente. As leituras não dependem do Ghidra em execução. O jogo recebe as informações e o leitor acessa as páginas da pesquisa.
 
 ## Reproduzir somente a leitura
 
@@ -39,6 +59,6 @@ O comando lê a página duas vezes, exige coerência, valida hash/identidade/di�
 
 `pesquisar_item.py` preenche o campo normal e clica Pesquisar Item uma única vez, somente com `--executar`. `--item` é o texto pesquisado; `--expected-item` é o nome exato esperado, se diferente. Não negocia itens. Esse fluxo foi testado passando de Morte para Cinzas; a janela da consignação já estava aberta.
 
-Ainda falta validar paginação, ID numérico do item, quantidade real quando o ícone omite o número 1, abertura da consignação a partir de outros estados e uma futura implementação .NET. Não tratar o menor valor de uma página como mínimo global nem a quantidade em branco como zero.
+Paginação validada no .NET para a pesquisa da Roda. Os auxiliares Python antigos continuam lendo somente a página visível. Ainda falta validar ID numérico do item, quantidade real quando o ícone omite o número 1, abertura da consignação a partir de outros estados e cotação completa de uma peça. Preços variam durante a consulta; quantidade em branco continua desconhecida.
 
 Para orientações de manutenção, leia [AGENTS.md](AGENTS.md) e o [catálogo central](../../AGENTS.md).

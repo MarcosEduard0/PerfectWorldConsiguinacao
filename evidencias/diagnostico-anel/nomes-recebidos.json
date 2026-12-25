@@ -1,0 +1,144 @@
+{
+  "identity": {
+    "pid": 27032,
+    "creation_filetime": 134425540617338203,
+    "image_path": "C:\\Users\\Marcos Eduardo\\Documents\\The Classic PW 1.8.7\\x64\\elementclient_64_beta.exe",
+    "sha256": "64aa608360362ec6db58d03fb35c4ef78ced4d61b4c11c5a046d17ba55373558",
+    "architecture": "AMD64",
+    "base": "0x140000000",
+    "image_size": 31502336,
+    "game": "0x141c43390",
+    "run": "0x1a0dd610",
+    "host": "0x864b71c0",
+    "player_id": 10880,
+    "character_name": "Coitadinho",
+    "ui_state": "0x33832c0",
+    "ui": "0xd323ffb0"
+  },
+  "expected": "Anel Bruto Entalhado do Crepúsculo",
+  "expected_length": 34,
+  "search_text": "Anel Bruto Entalhado",
+  "first_received_length": 31,
+  "rows": [
+    {
+      "slot": 1,
+      "name": "Anel Bruto Entalhado do Crepúsc",
+      "price": "71,000",
+      "quantity": "45"
+    },
+    {
+      "slot": 2,
+      "name": "Anel Bruto Entalhado do Crepúsc",
+      "price": "73,000",
+      "quantity": ""
+    },
+    {
+      "slot": 3,
+      "name": "Anel Bruto Entalhado do Crepúsc",
+      "price": "75,000",
+      "quantity": "5"
+    },
+    {
+      "slot": 4,
+      "name": "Anel Bruto Entalhado do Crepúsc",
+      "price": "80,000",
+      "quantity": "6"
+    },
+    {
+      "slot": 5,
+      "name": "Anel Bruto Entalhado do Crepúsc",
+      "price": "80,000",
+      "quantity": "90"
+    },
+    {
+      "slot": 6,
+      "name": "Anel Bruto Entalhado do Crepúsc",
+      "price": "89,000",
+      "quantity": "40"
+    },
+    {
+      "slot": 7,
+      "name": "Anel Bruto Entalhado do Crepúsc",
+      "price": "89,000",
+      "quantity": "99"
+    },
+    {
+      "slot": 8,
+      "name": "Anel Bruto Entalhado do Crepúsc",
+      "price": "89,600",
+      "quantity": "4"
+    },
+    {
+      "slot": 9,
+      "name": "Anel Bruto Entalhado do Crepúsc",
+      "price": "89,800",
+      "quantity": "10"
+    },
+    {
+      "slot": 10,
+      "name": "Anel Bruto Entalhado do Crepúsc",
+      "price": "90,000",
+      "quantity": "121"
+    },
+    {
+      "slot": 11,
+      "name": "Anel Bruto Entalhado do Crepúsc",
+      "price": "90,000",
+      "quantity": "54"
+    },
+    {
+      "slot": 12,
+      "name": "Anel Bruto Entalhado do Crepúsc",
+      "price": "95,400",
+      "quantity": "105"
+    },
+    {
+      "slot": 13,
+      "name": "Anel Bruto Entalhado do Crepúsc",
+      "price": "95,500",
+      "quantity": "8325"
+    },
+    {
+      "slot": 14,
+      "name": "Anel Bruto Entalhado do Crepúsc",
+      "price": "120,000",
+      "quantity": "330"
+    },
+    {
+      "slot": 15,
+      "name": "Anel Bruto Entalhado do Crepúsc",
+      "price": "1,000,000",
+      "quantity": "1394"
+    },
+    {
+      "slot": 16,
+      "name": "Anel Bruto Entalhado do Crepúsc",
+      "price": "1,400,000",
+      "quantity": "124"
+    },
+    {
+      "slot": 17,
+      "name": "Anel Bruto Entalhado do Crepúsc",
+      "price": "2,000,000",
+      "quantity": "100"
+    },
+    {
+      "slot": 18,
+      "name": "Anel Bruto Entalhado do Crepúsc",
+      "price": "5,000,000",
+      "quantity": "41"
+    },
+    {
+      "slot": 19,
+      "name": "",
+      "price": "",
+      "quantity": ""
+    },
+    {
+      "slot": 20,
+      "name": "",
+      "price": "",
+      "quantity": ""
+    }
+  ]
+}

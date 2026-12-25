@@ -1,0 +1,23 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <BitmapImage x:Key="ItemIcon59980" UriSource="/CotacaoForja;component/Assets/Items/59980.png" CacheOption="OnLoad" />
+    <BitmapImage x:Key="ItemIcon59981" UriSource="/CotacaoForja;component/Assets/Items/59981.png" CacheOption="OnLoad" />
+    <BitmapImage x:Key="ItemIcon59982" UriSource="/CotacaoForja;component/Assets/Items/59982.png" CacheOption="OnLoad" />
+    <BitmapImage x:Key="ItemIcon59983" UriSource="/CotacaoForja;component/Assets/Items/59983.png" CacheOption="OnLoad" />
+    <BitmapImage x:Key="ItemIcon59984" UriSource="/CotacaoForja;component/Assets/Items/59984.png" CacheOption="OnLoad" />
+    <BitmapImage x:Key="ItemIcon59985" UriSource="/CotacaoForja;component/Assets/Items/59985.png" CacheOption="OnLoad" />
+    <BitmapImage x:Key="ItemIcon59986" UriSource="/CotacaoForja;component/Assets/Items/59986.png" CacheOption="OnLoad" />
+    <BitmapImage x:Key="ItemIcon59987" UriSource="/CotacaoForja;component/Assets/Items/59987.png" CacheOption="OnLoad" />
+    <BitmapImage x:Key="ItemIcon59988" UriSource="/CotacaoForja;component/Assets/Items/59988.png" CacheOption="OnLoad" />
+    <BitmapImage x:Key="ItemIcon59999" UriSource="/CotacaoForja;component/Assets/Items/59999.png" CacheOption="OnLoad" />
+    <BitmapImage x:Key="ItemIcon200326" UriSource="/CotacaoForja;component/Assets/Items/200326.png" CacheOption="OnLoad" />
+    <BitmapImage x:Key="ItemIcon200327" UriSource="/CotacaoForja;component/Assets/Items/200327.png" CacheOption="OnLoad" />
+    <BitmapImage x:Key="ItemIcon200328" UriSource="/CotacaoForja;component/Assets/Items/200328.png" CacheOption="OnLoad" />
+    <BitmapImage x:Key="ItemIcon200329" UriSource="/CotacaoForja;component/Assets/Items/200329.png" CacheOption="OnLoad" />
+    <BitmapImage x:Key="ItemIcon200330" UriSource="/CotacaoForja;component/Assets/Items/200330.png" CacheOption="OnLoad" />
+    <BitmapImage x:Key="ItemIcon200331" UriSource="/CotacaoForja;component/Assets/Items/200331.png" CacheOption="OnLoad" />
+    <BitmapImage x:Key="ItemIcon200332" UriSource="/CotacaoForja;component/Assets/Items/200332.png" CacheOption="OnLoad" />
+    <BitmapImage x:Key="ItemIcon200333" UriSource="/CotacaoForja;component/Assets/Items/200333.png" CacheOption="OnLoad" />
+    <BitmapImage x:Key="ItemIcon200334" UriSource="/CotacaoForja;component/Assets/Items/200334.png" CacheOption="OnLoad" />
+    <BitmapImage x:Key="ItemIcon200335" UriSource="/CotacaoForja;component/Assets/Items/200335.png" CacheOption="OnLoad" />
+</ResourceDictionary>

@@ -1,0 +1,326 @@
+{
+  "atlas_sha256": "394ea76d967a2d5af74baf77b0cdf4338eb2640cc2e088eff7361604cc7538fb",
+  "elements_sha256": "641a07df6529a57cf31faf2cc9fa312ee8d4c6a53ad3a614f7c358d63f82f010",
+  "items": [
+    {
+      "item_id": 59980,
+      "name": "Lamento de uma Dinastia",
+      "file_icon": "王朝的悲呜.dds",
+      "atlas_rectangle": {
+        "index": 10512,
+        "row": 82,
+        "column": 16,
+        "x": 512,
+        "y": 2624,
+        "width": 32,
+        "height": 32
+      },
+      "png": "59980.png",
+      "pixel_sha256": "845fd63e6d23cfed4b6930e03fbcdd6d1f0c71334b84c744b038986a305ac3fa"
+    },
+    {
+      "item_id": 59981,
+      "name": "Glória de um Soberano",
+      "file_icon": "王者的荣耀.dds",
+      "atlas_rectangle": {
+        "index": 10522,
+        "row": 82,
+        "column": 26,
+        "x": 832,
+        "y": 2624,
+        "width": 32,
+        "height": 32
+      },
+      "png": "59981.png",
+      "pixel_sha256": "e99d241cf893f577244229c8b429f2dd69240751c469763224d841e07f7f9053"
+    },
+    {
+      "item_id": 59982,
+      "name": "Máscara de Tsu",
+      "file_icon": "子纯的假面.dds",
+      "atlas_rectangle": {
+        "index": 7369,
+        "row": 57,
+        "column": 73,
+        "x": 2336,
+        "y": 1824,
+        "width": 32,
+        "height": 32
+      },
+      "png": "59982.png",
+      "pixel_sha256": "6ee403fbb3bab562243060da410c676de3c0eee53dc05c60c25a260b99a93cf5"
+    },
+    {
+      "item_id": 59983,
+      "name": "Malícia do Conselheiro",
+      "file_icon": "大臣的祸心.dds",
+      "atlas_rectangle": {
+        "index": 6862,
+        "row": 53,
+        "column": 78,
+        "x": 2496,
+        "y": 1696,
+        "width": 32,
+        "height": 32
+      },
+      "png": "59983.png",
+      "pixel_sha256": "dd625f19de7e3dcae8af192091f097815f313b146b8a61a92ba65e493b62eb5e"
+    },
+    {
+      "item_id": 59984,
+      "name": "Absurdo da Senhora das Ilusões",
+      "file_icon": "幻境之主的虚妄.dds",
+      "atlas_rectangle": {
+        "index": 8101,
+        "row": 63,
+        "column": 37,
+        "x": 1184,
+        "y": 2016,
+        "width": 32,
+        "height": 32
+      },
+      "png": "59984.png",
+      "pixel_sha256": "aa5c84d6eb62e0be206966841d097e585d763150001556e1e59930523b2d559d"
+    },
+    {
+      "item_id": 59985,
+      "name": "Cinzas do Reino da Ilusão",
+      "file_icon": "幻境之烬.dds",
+      "atlas_rectangle": {
+        "index": 8102,
+        "row": 63,
+        "column": 38,
+        "x": 1216,
+        "y": 2016,
+        "width": 32,
+        "height": 32
+      },
+      "png": "59985.png",
+      "pixel_sha256": "714826a6c3cbf22c90e54d4e72793268db92480798824791c84711e9b2fb903c"
+    },
+    {
+      "item_id": 59986,
+      "name": "Morte do Demônio Ancião",
+      "file_icon": "上古恶魔的死亡宣告.dds",
+      "atlas_rectangle": {
+        "index": 3784,
+        "row": 29,
+        "column": 72,
+        "x": 2304,
+        "y": 928,
+        "width": 32,
+        "height": 32
+      },
+      "png": "59986.png",
+      "pixel_sha256": "7eae240a0739375dba54a51c7e2aa8c3c9f99b3bf658ad91fa851b88abd156b3"
+    },
+    {
+      "item_id": 59987,
+      "name": "Lâmina Demoníaca",
+      "file_icon": "恶魔之刃.dds",
+      "atlas_rectangle": {
+        "index": 8360,
+        "row": 65,
+        "column": 40,
+        "x": 1280,
+        "y": 2080,
+        "width": 32,
+        "height": 32
+      },
+      "png": "59987.png",
+      "pixel_sha256": "40d50d272ad74d8907b169f17540ee80f3a7914d84302a00224e975c71522701"
+    },
+    {
+      "item_id": 59988,
+      "name": "Roda do Destino",
+      "file_icon": "命运之轮.dds",
+      "atlas_rectangle": {
+        "index": 5299,
+        "row": 41,
+        "column": 51,
+        "x": 1632,
+        "y": 1312,
+        "width": 32,
+        "height": 32
+      },
+      "png": "59988.png",
+      "pixel_sha256": "6353864bca37f25725a3513626fda97721a88c03bf87d4a1985e18d709c7c356"
+    },
+    {
+      "item_id": 59999,
+      "name": "Anel Entalhado do Crepúsculo",
+      "file_icon": "黄昏铭戒.dds",
+      "atlas_rectangle": {
+        "index": 14454,
+        "row": 112,
+        "column": 118,
+        "x": 3776,
+        "y": 3584,
+        "width": 32,
+        "height": 32
+      },
+      "png": "59999.png",
+      "pixel_sha256": "30d0e22dc175991364239aca46cc2b5491767e053afab78ae3f7e6251dc5632a"
+    },
+    {
+      "item_id": 200326,
+      "name": "Anel Bruto Entalhado do Crepúsc",
+      "file_icon": "1龙鹫皮.dds",
+      "atlas_rectangle": {
+        "index": 14703,
+        "row": 114,
+        "column": 111,
+        "x": 3552,
+        "y": 3648,
+        "width": 32,
+        "height": 32
+      },
+      "png": "200326.png",
+      "pixel_sha256": "c6cbbdbd07bd4f1057a3a125b83c10d7650a358b350e15066c6ea533a7a4faba"
+    },
+    {
+      "item_id": 200327,
+      "name": "Glória de um Soberano Bruta",
+      "file_icon": "1龟蛇鞋.dds",
+      "atlas_rectangle": {
+        "index": 14711,
+        "row": 114,
+        "column": 119,
+        "x": 3808,
+        "y": 3648,
+        "width": 32,
+        "height": 32
+      },
+      "png": "200327.png",
+      "pixel_sha256": "a2c97f2edb1016ba40763227797386d77c52f43b6cec7974ce9cbc9c3b92e154"
+    },
+    {
+      "item_id": 200328,
+      "name": "Lâmina Demoníaca Bruta",
+      "file_icon": "1龟灵护腕.dds",
+      "atlas_rectangle": {
+        "index": 14705,
+        "row": 114,
+        "column": 113,
+        "x": 3616,
+        "y": 3648,
+        "width": 32,
+        "height": 32
+      },
+      "png": "200328.png",
+      "pixel_sha256": "9e06908f1b853982e2dbbd344e7e2b8e299b67330e8e54e0859c76ee3e2aa4e6"
+    },
+    {
+      "item_id": 200329,
+      "name": "Malícia do Conselheiro Bruta",
+      "file_icon": "1龟蛇战铠.dds",
+      "atlas_rectangle": {
+        "index": 14709,
+        "row": 114,
+        "column": 117,
+        "x": 3744,
+        "y": 3648,
+        "width": 32,
+        "height": 32
+      },
+      "png": "200329.png",
+      "pixel_sha256": "0bd24aec3d93c05af26a98bd78ca1dfee24e08f9304f6a145c602c9533555099"
+    },
+    {
+      "item_id": 200330,
+      "name": "Cinzas do Reino da Ilusão Bruta",
+      "file_icon": "1龟灵裤.dds",
+      "atlas_rectangle": {
+        "index": 14707,
+        "row": 114,
+        "column": 115,
+        "x": 3680,
+        "y": 3648,
+        "width": 32,
+        "height": 32
+      },
+      "png": "200330.png",
+      "pixel_sha256": "c271b2046de4e5f258a46f7ed7714949a96f37e8d146d5201c11144cec524ae9"
+    },
+    {
+      "item_id": 200331,
+      "name": "Lamento de uma Dinastia Bruta",
+      "file_icon": "1龙鹫之翼.dds",
+      "atlas_rectangle": {
+        "index": 14702,
+        "row": 114,
+        "column": 110,
+        "x": 3520,
+        "y": 3648,
+        "width": 32,
+        "height": 32
+      },
+      "png": "200331.png",
+      "pixel_sha256": "1f7c602be8bc669ed45c13be7aa923e326abce01aa797c7c43eaeac6eff2a1de"
+    },
+    {
+      "item_id": 200332,
+      "name": "Morte do Demônio Ancião Bruto",
+      "file_icon": "1龟灵袍.dds",
+      "atlas_rectangle": {
+        "index": 14706,
+        "row": 114,
+        "column": 114,
+        "x": 3648,
+        "y": 3648,
+        "width": 32,
+        "height": 32
+      },
+      "png": "200332.png",
+      "pixel_sha256": "d9517d1a81620e8dba564db9fb2b1c99c74b13390ac2b905739f7d3442b41717"
+    },
+    {
+      "item_id": 200333,
+      "name": "Máscara de Tsu Bruta",
+      "file_icon": "1龟蛇腕甲.dds",
+      "atlas_rectangle": {
+        "index": 14710,
+        "row": 114,
+        "column": 118,
+        "x": 3776,
+        "y": 3648,
+        "width": 32,
+        "height": 32
+      },
+      "png": "200333.png",
+      "pixel_sha256": "81bcac94a0c3babc49080ce75c5d15c3d61450402c268befa77011e4bc7e5841"
+    },
+    {
+      "item_id": 200334,
+      "name": "Absurdo Sra. das Ilusões Bruta",
+      "file_icon": "1龟蛇下铠.dds",
+      "atlas_rectangle": {
+        "index": 14708,
+        "row": 114,
+        "column": 116,
+        "x": 3712,
+        "y": 3648,
+        "width": 32,
+        "height": 32
+      },
+      "png": "200334.png",
+      "pixel_sha256": "18e840111b9bc8418274826ecce9a2bc83fde4e1df5cff22cc117ea4534e7fa4"
+    },
+    {
+      "item_id": 200335,
+      "name": "Frag. da Roda do Destino Bruto",
+      "file_icon": "1龟灵履.dds",
+      "atlas_rectangle": {
+        "index": 14704,
+        "row": 114,
+        "column": 112,
+        "x": 3584,
+        "y": 3648,
+        "width": 32,
+        "height": 32
+      },
+      "png": "200335.png",
+      "pixel_sha256": "548e44670ea8c27794f24937fa3656cfe4e2884496f6cbc59fe0fa65d5a45878"
+    }
+  ]
+}

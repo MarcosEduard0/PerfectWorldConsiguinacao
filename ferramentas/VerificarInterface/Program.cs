@@ -1,0 +1,101 @@
+using System.IO;
+using System.Windows;
+using System.Windows.Media;
+using System.Windows.Media.Imaging;
+using System.Windows.Threading;
+using System.Windows.Controls;
+using System.Windows.Controls.Primitives;
+using System.Windows.Data;
+using CotacaoForja.Controls;
+using CotacaoForja.Core.Catalog;
+using CotacaoForja.Core.Models;
+using CotacaoForja.Core.Services;
+using CotacaoForja.ViewModels;
+
+internal static class Program
+{
+    private sealed class FakeMarket : IMarketClient
+    {
+        public List<string> Queries = new();
+        public Task<SearchWindowStatus> CheckSearchWindowStatusAsync(CancellationToken ct) =>
+            Task.FromResult(new SearchWindowStatus(true, true, true, 0, "Fixture", "Teste offline"));
+        public Task<MarketSnapshot> QuerySellOffersAsync(MaterialDefinition material, CancellationToken ct)
+        {
+            Queries.Add(material.Id);
+            return Task.FromResult(new MarketSnapshot(material.SearchQuery, material.ExpectedOfferName, "vendendo",
+                DateTimeOffset.UtcNow, new[] { new MarketOffer(1, material.ExpectedOfferName, 100, "100", "99999", 99999) }, "Fixture offline"));
+        }
+    }
+    private static void Check(bool condition, string message)
+    {
+        if (!condition) throw new Exception(message);
+        Console.WriteLine("PASS " + message);
+    }
+    private static IEnumerable<T> Descendants<T>(DependencyObject parent) where T : DependencyObject
+    {
+        for (int i = 0; i < VisualTreeHelper.GetChildrenCount(parent); i++)
+        {
+            var child = VisualTreeHelper.GetChild(parent, i);
+            if (child is T match) yield return match;
+            foreach (var item in Descendants<T>(child)) yield return item;
+        }
+    }
+    [STAThread]
+    public static int Main(string[] args)
+    {
+        var app = new CotacaoForja.App { ShutdownMode = ShutdownMode.OnExplicitShutdown };
+        app.InitializeComponent(); // Não inicia App.OnStartup nem o cliente real.
+        var catalog = JsonRecipeCatalog.LoadFromFile(args[0]);
+        var fake = new FakeMarket();
+        using var vm = new MainViewModel(catalog, fake);
+        var window = new CotacaoForja.MainWindow { DataContext = vm, ShowInTaskbar = false, ShowActivated = false, Left = -10000, Top = -10000 };
+        window.Show(); window.UpdateLayout();
+        Dispatcher.CurrentDispatcher.Invoke(() => { }, DispatcherPriority.ContextIdle);
+        window.UpdateLayout();
+        Check(vm.VisibleMaterialRows.Cast<object>().Count() == 4, "Bota mostra só 4 materiais usados");
+        Check(vm.MaterialRows.Single(r => r.MaterialId == "anel_crepusculo").Needed == 400, "necessidade inicial correta");
+        Check(vm.MaterialRows.All(r => r.UnitPriceText == "—"), "nenhum preço fictício na interface inicial");
+        var bitmap = new RenderTargetBitmap((int)window.ActualWidth, (int)window.ActualHeight, 96, 96, PixelFormats.Pbgra32);
+        bitmap.Render(window);
+        var output = Path.GetFullPath(args[1]); Directory.CreateDirectory(Path.GetDirectoryName(output)!);
+        if (File.Exists(output)) throw new IOException("Captura já existe");
+        using (var stream = File.Create(output)) { var png = new PngBitmapEncoder(); png.Frames.Add(BitmapFrame.Create(bitmap)); png.Save(stream); }
+        var anel = vm.MaterialRows.Single(r => r.MaterialId == "anel_crepusculo");
+        var spinner = Descendants<NumericSpinner>(window).Single(s => ReferenceEquals(s.DataContext, anel));
+        ((TextBox)spinner.FindName("InputBox")).Text = "119";
+        Descendants<RepeatButton>(spinner).First().RaiseEvent(new RoutedEventArgs(ButtonBase.ClickEvent));
+        Check(anel.Owned == 120 && BindingOperations.IsDataBound(spinner, NumericSpinner.ValueProperty),
+            "digitação e seta atualizam estoque e preservam binding");
+        Check(spinner.ActualWidth >= 85, "campo numérico respeita largura para seis dígitos");
+        var mascara = vm.MaterialRows.Single(r => r.MaterialId == "mascara_tsu"); mascara.Owned = 20;
+        Check(anel.Missing == 280 && mascara.MissingText == "0 (Concluído)", "estoque edita falta e conclusão imediatamente");
+        vm.Equipments.Single(e => e.Id == "luva").IsSelected = true;
+        Check(anel.Needed == 800 && anel.Owned == 120 && anel.Missing == 680, "duas peças somam necessidade sem duplicar estoque");
+        Check(fake.Queries.Count == 0, "editar estoque e seleção não dispara pesquisa");
+        vm.CalculateCommand.Execute(null);
+        var deadline = DateTime.UtcNow.AddSeconds(5);
+        while (vm.IsBusy && DateTime.UtcNow < deadline) Dispatcher.CurrentDispatcher.Invoke(() => { }, DispatcherPriority.Background);
+        Check(!vm.IsBusy && vm.TotalText != "—", "cotação com fixture offline conclui");
+        Check(anel.SubtotalText == "68.000" && anel.UnitPriceText == "100,00", "subtotal consolidado usa 680 unidades e média ponderada");
+        Check(fake.Queries.Count == fake.Queries.Distinct().Count(), "pesquisas deduplicadas entre equipamentos");
+        anel.Owned = 121;
+        Check(vm.TotalText == "—" && anel.UnitPriceText == "—", "editar estoque invalida cotação anterior");
+        vm.SwitchCategory("sagrado"); vm.SwitchCategory("milenar");
+        Check(vm.MaterialRows.Single(r => r.MaterialId == "anel_crepusculo").Owned == 121 && vm.Equipments.Count(e => e.IsSelected) == 2,
+            "troca de categoria preserva inventário e seleção");
+        vm.HideUnused = false; Check(vm.VisibleMaterialRows.Cast<object>().Count() == 10, "filtro pode mostrar todos os materiais");
+        foreach (var equipment in vm.Equipments) equipment.IsSelected = false;
+        vm.HideUnused = true; Check(vm.VisibleMaterialRows.IsEmpty && vm.SelectionSummary.Contains("Nenhum"), "seleção vazia limpa a tabela");
+        foreach (var equipment in vm.Equipments) equipment.IsSelected = true;
+        window.Width = window.MinWidth; window.Height = window.MinHeight;
+        window.UpdateLayout(); Dispatcher.CurrentDispatcher.Invoke(() => { }, DispatcherPriority.ContextIdle); window.UpdateLayout();
+        Check(vm.VisibleMaterialRows.Cast<object>().Count() == 10 && vm.InventoryProgress >= 0 && vm.InventoryProgress <= 100,
+            "set completo mostra dez materiais e progresso válido");
+        var small = new RenderTargetBitmap((int)window.ActualWidth, (int)window.ActualHeight, 96, 96, PixelFormats.Pbgra32);
+        small.Render(window);
+        using (var stream = new FileStream(Path.ChangeExtension(output, ".minima.png"), FileMode.CreateNew))
+        { var png = new PngBitmapEncoder(); png.Frames.Add(BitmapFrame.Create(small)); png.Save(stream); }
+        window.Close(); app.Shutdown();
+        return 0;
+    }
+}

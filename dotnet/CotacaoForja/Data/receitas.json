@@ -1,0 +1,265 @@
+{
+  "schemaVersion": 1,
+  "equipments": [
+    {
+      "id": "bota",
+      "name": "Bota",
+      "iconKey": "IconBoot",
+      "order": 1
+    },
+    {
+      "id": "luva",
+      "name": "Luva",
+      "iconKey": "IconGlove",
+      "order": 2
+    },
+    {
+      "id": "calca",
+      "name": "Calça",
+      "iconKey": "IconPants",
+      "order": 3
+    },
+    {
+      "id": "peitoral",
+      "name": "Peitoral",
+      "iconKey": "IconChest",
+      "order": 4
+    }
+  ],
+  "materials": [
+    {
+      "id": "anel_crepusculo",
+      "name": "Anel Entalhado do Crepúsculo",
+      "searchQuery": "Anel Bruto Entalhado",
+      "expectedOfferName": "Anel Bruto Entalhado do Crepúsc",
+      "iconKey": "ItemIcon59999"
+    },
+    {
+      "id": "roda_destino",
+      "name": "Roda do Destino",
+      "searchQuery": "Roda do Destino",
+      "expectedOfferName": "Roda do Destino",
+      "iconKey": "ItemIcon59988",
+      "conversions": [
+        {
+          "expectedOfferName": "Frag. da Roda do Destino Bruto",
+          "unitsPerMaterial": 10
+        }
+      ]
+    },
+    {
+      "id": "gloria_soberano",
+      "name": "Glória de um Soberano",
+      "searchQuery": "Glória de um Soberano",
+      "expectedOfferName": "Glória de um Soberano Bruta",
+      "iconKey": "ItemIcon59981"
+    },
+    {
+      "id": "mascara_tsu",
+      "name": "Máscara de Tsu",
+      "searchQuery": "Máscara de Tsu",
+      "expectedOfferName": "Máscara de Tsu Bruta",
+      "iconKey": "ItemIcon59982"
+    },
+    {
+      "id": "malicia_conselheiro",
+      "name": "Malícia do Conselheiro",
+      "searchQuery": "Malícia do Conselheiro",
+      "expectedOfferName": "Malícia do Conselheiro Bruta",
+      "iconKey": "ItemIcon59983"
+    },
+    {
+      "id": "lamento_dinastia",
+      "name": "Lamento de uma Dinastia",
+      "searchQuery": "Lamento de uma Dinastia",
+      "expectedOfferName": "Lamento de uma Dinastia Bruta",
+      "iconKey": "ItemIcon59980"
+    },
+    {
+      "id": "lamina_demoniaca",
+      "name": "Lâmina Demoníaca",
+      "searchQuery": "Lâmina Demoníaca",
+      "expectedOfferName": "Lâmina Demoníaca Bruta",
+      "iconKey": "ItemIcon59987"
+    },
+    {
+      "id": "absurdo_senhora",
+      "name": "Absurdo da Senhora das Ilusões",
+      "searchQuery": "Absurdo Sra. das Ilusões",
+      "expectedOfferName": "Absurdo Sra. das Ilusões Bruta",
+      "iconKey": "ItemIcon59984"
+    },
+    {
+      "id": "cinzas_ilusao",
+      "name": "Cinzas do Reino da Ilusão",
+      "searchQuery": "Cinzas do Reino da Ilusão",
+      "expectedOfferName": "Cinzas do Reino da Ilusão Bruta",
+      "iconKey": "ItemIcon59985"
+    },
+    {
+      "id": "morte_demonio",
+      "name": "Morte do Demônio Ancião",
+      "searchQuery": "Morte do Demônio Ancião",
+      "expectedOfferName": "Morte do Demônio Ancião Bruto",
+      "iconKey": "ItemIcon59986"
+    },
+    {
+      "id": "sagrado_pendente_1",
+      "name": "Material Sagrado 1 (pendente)",
+      "searchQuery": "",
+      "expectedOfferName": "",
+      "iconKey": "IconCrystal"
+    },
+    {
+      "id": "sagrado_pendente_2",
+      "name": "Material Sagrado 2 (pendente)",
+      "searchQuery": "",
+      "expectedOfferName": "",
+      "iconKey": "IconOre"
+    }
+  ],
+  "categories": [
+    {
+      "id": "milenar",
+      "name": "Milenar",
+      "order": 1,
+      "isDataConfirmed": true,
+      "dataNote": null,
+      "materialIds": [
+        "anel_crepusculo",
+        "roda_destino",
+        "gloria_soberano",
+        "mascara_tsu",
+        "malicia_conselheiro",
+        "lamento_dinastia",
+        "lamina_demoniaca",
+        "absurdo_senhora",
+        "cinzas_ilusao",
+        "morte_demonio"
+      ],
+      "equipmentRecipes": [
+        {
+          "equipmentId": "bota",
+          "craftingFeeCoins": 0,
+          "materials": [
+            {
+              "materialId": "anel_crepusculo",
+              "quantity": 400
+            },
+            {
+              "materialId": "roda_destino",
+              "quantity": 10
+            },
+            {
+              "materialId": "gloria_soberano",
+              "quantity": 200
+            },
+            {
+              "materialId": "mascara_tsu",
+              "quantity": 20
+            }
+          ]
+        },
+        {
+          "equipmentId": "luva",
+          "craftingFeeCoins": 0,
+          "materials": [
+            {
+              "materialId": "anel_crepusculo",
+              "quantity": 400
+            },
+            {
+              "materialId": "roda_destino",
+              "quantity": 10
+            },
+            {
+              "materialId": "malicia_conselheiro",
+              "quantity": 200
+            },
+            {
+              "materialId": "lamento_dinastia",
+              "quantity": 20
+            }
+          ]
+        },
+        {
+          "equipmentId": "calca",
+          "craftingFeeCoins": 0,
+          "materials": [
+            {
+              "materialId": "anel_crepusculo",
+              "quantity": 400
+            },
+            {
+              "materialId": "roda_destino",
+              "quantity": 10
+            },
+            {
+              "materialId": "lamina_demoniaca",
+              "quantity": 200
+            },
+            {
+              "materialId": "absurdo_senhora",
+              "quantity": 20
+            }
+          ]
+        },
+        {
+          "equipmentId": "peitoral",
+          "craftingFeeCoins": 0,
+          "materials": [
+            {
+              "materialId": "anel_crepusculo",
+              "quantity": 400
+            },
+            {
+              "materialId": "roda_destino",
+              "quantity": 10
+            },
+            {
+              "materialId": "cinzas_ilusao",
+              "quantity": 200
+            },
+            {
+              "materialId": "morte_demonio",
+              "quantity": 20
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sagrado",
+      "name": "Sagrado",
+      "order": 2,
+      "isDataConfirmed": false,
+      "dataNote": "Receitas reais da categoria Sagrado ainda não foram informadas. Preencha Data/receitas.json e defina isDataConfirmed=true.",
+      "materialIds": [
+        "sagrado_pendente_1",
+        "sagrado_pendente_2"
+      ],
+      "equipmentRecipes": [
+        {
+          "equipmentId": "bota",
+          "craftingFeeCoins": 0,
+          "materials": []
+        },
+        {
+          "equipmentId": "luva",
+          "craftingFeeCoins": 0,
+          "materials": []
+        },
+        {
+          "equipmentId": "calca",
+          "craftingFeeCoins": 0,
+          "materials": []
+        },
+        {
+          "equipmentId": "peitoral",
+          "craftingFeeCoins": 0,
+          "materials": []
+        }
+      ]
+    }
+  ]
+}

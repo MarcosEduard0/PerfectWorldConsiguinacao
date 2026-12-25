@@ -1,0 +1,10 @@
+{
+  "success": false,
+  "capturedUtc": "2026-12-24T20:46:40.5776216+00:00",
+  "pid": 27032,
+  "Id": "anel_crepusculo",
+  "ExpectedOfferName": "Anel Bruto Entalhado do Crep\u00FAsculo",
+  "errorType": "InvalidOperationException",
+  "error": "Outro item encontrado na pesquisa: \u0027Anel Bruto Entalhado do Crep\u00FAsc\u0027 (esperado: \u0027Anel Bruto Entalhado do Crep\u00FAsculo\u0027).",
+  "mechanism": "Diagn\u00F3stico somente leitura; nenhuma entrada enviada."
+}

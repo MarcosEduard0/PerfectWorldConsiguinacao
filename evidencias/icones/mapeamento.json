@@ -1,0 +1,31 @@
+{
+  "elements": "C:\\Users\\Marcos Eduardo\\Desktop\\Programas PW\\Codigos PW\\elements.data",
+  "elements_sha256": "641a07df6529a57cf31faf2cc9fa312ee8d4c6a53ad3a614f7c358d63f82f010",
+  "header": {
+    "version": "0x3000025c",
+    "stamp": 314768,
+    "metadata_size": 1594277,
+    "exporter_name_size": 9,
+    "hardware_size": 46,
+    "first_list_offset": 1594364
+  },
+  "atlas": "C:\\Users\\Marcos Eduardo\\Desktop\\Programas PW\\Codigos PW\\sufaces\\iconlist_ivtrm.dds",
+  "index_encoding": "cp936",
+  "cell_width": 32,
+  "cell_height": 32,
+  "rows": 116,
+  "columns": 128,
+  "matches": [],
+  "unmatched_expected_names": [
+    "Absurdo Sra. das Ilusões Bruta",
+    "Anel Bruto Entalhado do Crepúsc",
+    "Cinzas do Reino da Ilusão Bruta",
+    "Glória de um Soberano Bruta",
+    "Lamento de uma Dinastia Bruta",
+    "Lâmina Demoníaca Bruta",
+    "Malícia do Conselheiro Bruta",
+    "Morte do Demônio Ancião Bruto",
+    "Máscara de Tsu Bruta",
+    "Roda do Destino"
+  ]
+}
