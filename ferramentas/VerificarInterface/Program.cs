@@ -18,8 +18,17 @@ internal static class Program
     private sealed class FakeMarket : IMarketClient
     {
         public List<string> Queries = new();
+        public int? SelectedProcessId;
+        public List<ClientProcessOption> AvailableClients = new()
+        {
+            new(1234, 100, "Coitadinho", 10880, true, true),
+            new(5678, 200, null, 0, true, false)
+        };
+        public Task<IReadOnlyList<ClientProcessOption>> ListClientsAsync(CancellationToken ct) =>
+            Task.FromResult<IReadOnlyList<ClientProcessOption>>(AvailableClients.ToArray());
+        public void SelectClient(int? processId, ulong? creationFileTime = null) => SelectedProcessId = processId;
         public Task<SearchWindowStatus> CheckSearchWindowStatusAsync(CancellationToken ct) =>
-            Task.FromResult(new SearchWindowStatus(true, true, true, 0, "Fixture", "Teste offline"));
+            Task.FromResult(new SearchWindowStatus(true, true, true, SelectedProcessId ?? 1234, "Fixture", "Teste offline"));
         public Task<MarketSnapshot> QuerySellOffersAsync(MaterialDefinition material, CancellationToken ct)
         {
             Queries.Add(material.Id);
@@ -55,6 +64,10 @@ internal static class Program
         window.UpdateLayout();
 
         Check(vm.ActiveViewTitle == "Materiais: Bota", "título inicial é Materiais: Bota");
+        Check(vm.Clients.Count == 2 && vm.Clients[0].DisplayText == "Coitadinho" && vm.Clients[1].DisplayText == "PID 5678",
+            "dropdown lista nick quando disponível e PID como fallback");
+        Check(fake.SelectedProcessId == 1234 && vm.SelectedClient?.ProcessId == 1234,
+            "cliente com janela aberta é vinculado inicialmente");
         Check(vm.Equipments.Single(e => e.Id == "bota").IsActive, "Bota inicia como aba ativa");
         Check(vm.VisibleMaterialRows.Cast<object>().Count() == 4, "Bota mostra só 4 materiais usados");
         Check(vm.MaterialRows.Single(r => r.MaterialId == "anel_crepusculo").Needed == 400, "necessidade inicial correta");

@@ -12,6 +12,13 @@ internal static class Program
         public SearchWindowStatus Status { get; set; } = new(true, true, true, 1234, "Coitadinho", "Pesquisa de itens aberta");
         public Dictionary<string, MarketSnapshot> Snapshots { get; } = new(StringComparer.OrdinalIgnoreCase);
         public List<string> QueriedMaterialIds { get; } = new();
+        public int? SelectedProcessId { get; private set; }
+
+        public Task<IReadOnlyList<ClientProcessOption>> ListClientsAsync(CancellationToken cancellationToken) =>
+            Task.FromResult<IReadOnlyList<ClientProcessOption>>(Array.Empty<ClientProcessOption>());
+
+        public void SelectClient(int? processId, ulong? creationFileTime = null) =>
+            SelectedProcessId = processId;
 
         public Task<SearchWindowStatus> CheckSearchWindowStatusAsync(CancellationToken cancellationToken) =>
             Task.FromResult(Status);
@@ -40,6 +47,7 @@ internal static class Program
         await RunAsync("Coordinator blocks unconfirmed category data", TestCoordinatorUnconfirmedCategory);
         await RunAsync("Coordinator deduplicates queries and reports progress", TestCoordinatorDeduplicationAndProgress);
         Run("App Data/receitas.json loads cleanly", TestAppRecipesFileLoads);
+        Run("ClientProcessOption DisplayText uses nick or PID fallback", TestClientDisplayText);
         Run("Ten wheels need one hundred fragments", TestTenWheels);
         Run("Fragments from separate offers form complete groups", TestSplitFragments);
         Run("Incomplete fragment groups do not create fractional wheels", TestIncompleteFragments);
@@ -492,6 +500,17 @@ internal static class Program
         AssertEqual(20, catalog.GetRequiredQuantity("milenar", "luva", "lamento_dinastia"), "luva lamento");
         AssertEqual(0, catalog.GetRequiredQuantity("milenar", "bota", "cinzas_ilusao"), "bota nao usa cinzas");
         AssertTrue(!catalog.GetCategory("sagrado").IsDataConfirmed, "Sagrado segue pendente");
+    }
+
+    private static void TestClientDisplayText()
+    {
+        var withNick = new ClientProcessOption(27032, 1, "Coitadinho", 10880, true, true);
+        var emptyNick = new ClientProcessOption(27032, 1, "   ", 0, true, false);
+        var nullNick = new ClientProcessOption(9999, 0, null, 0, false, false);
+
+        AssertEqual("Coitadinho", withNick.DisplayText, "nick deve ser exibido sozinho");
+        AssertEqual("PID 27032", emptyNick.DisplayText, "espaço vazio usa PID");
+        AssertEqual("PID 9999", nullNick.DisplayText, "nick nulo usa PID");
     }
 
     private sealed class SyncProgress(Action<QuoteProgress> handler) : IProgress<QuoteProgress>

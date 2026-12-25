@@ -31,3 +31,15 @@ public sealed record SearchWindowStatus(
     public static SearchWindowStatus Closed(string message) =>
         new(false, false, false, null, null, message);
 }
+
+public sealed record ClientProcessOption(
+    int ProcessId,
+    ulong CreationFileTime,
+    string? CharacterName,
+    uint PlayerId,
+    bool IsBuildSupported,
+    bool IsSearchWindowOpen)
+{
+    public string DisplayText =>
+        !string.IsNullOrWhiteSpace(CharacterName) ? CharacterName.Trim() : $"PID {ProcessId}";
+}

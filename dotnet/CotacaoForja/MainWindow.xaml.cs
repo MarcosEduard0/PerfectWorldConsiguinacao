@@ -24,6 +24,12 @@ public partial class MainWindow : Window
     private void OnCloseClick(object sender, RoutedEventArgs e) =>
         Close();
 
+    private void OnClientDropDownOpened(object sender, EventArgs e)
+    {
+        if (DataContext is MainViewModel vm)
+            _ = vm.RefreshClientsAsync();
+    }
+
     private void OnEquipmentCardMouseLeftButtonDown(object sender, MouseButtonEventArgs e)
     {
         if (IsDescendantOfCheckBox(e.OriginalSource as DependencyObject))

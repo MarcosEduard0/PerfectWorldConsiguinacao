@@ -326,3 +326,21 @@ Ajustado o comportamento da lateral **Equipamentos** mantendo o visual claro min
 - **Interface WPF offline:** `ferramentas/VerificarInterface` atualizado para cobrir separação clique vs checkbox, sincronização de estoque entre abas, `Resumo do Set`, invalidação de cotação, preservação entre categorias e filtro — **25/25 verificações passaram**.
 - **Builds atualizados:** `Debug|x64` (via harness) e `Release|x64` de `CotacaoForja`, 0 avisos/erros.
 - **Capturas inspecionadas:** `evidencias/interface-clara/navegacao-lateral.png` (visão individual `Materiais: Bota`) e `navegacao-lateral.resumo.png` (visão consolidada `Resumo do Set` com 4 peças marcadas). Nenhuma consulta real ou transação foi acionada.
+
+
+## Dropdown de seleção do processo `element` (25/12/2026)
+
+Adicionado dropdown no cabeçalho para vincular explicitamente qual processo `elementclient_64_beta` será consultado, seguindo o padrão do ecossistema (exibe apenas o nick do personagem quando disponível; caso contrário, `PID <número>`).
+
+- `dotnet/CotacaoForja.Core/Models/MarketModels.cs`: adicionado `ClientProcessOption` (`ProcessId`, `CreationFileTime`, `CharacterName`, `PlayerId`, `IsBuildSupported`, `IsSearchWindowOpen`) com propriedade `DisplayText`.
+- `dotnet/CotacaoForja.Core/Services/IMarketClient.cs`: adicionados `ListClientsAsync` e `SelectClient`.
+- `dotnet/CotacaoForja.GameClient/PwMarketClient.cs`: enumera os processos `elementclient_64_beta`, lê identidade quando possível (sem descartar processos cujo nick ainda não está disponível) e vincula verificações de status e consultas exclusivamente ao processo selecionado, conferindo `CreationFileTime` contra reaproveitamento de PID.
+- `dotnet/CotacaoForja/ViewModels/MainViewModel.cs`: adicionados `Clients`, `SelectedClient` e `RefreshClientsAsync` (preserva a seleção atual por PID/horário de criação; inicialmente seleciona o primeiro cliente com janela de pesquisa aberta ou o primeiro disponível).
+- `dotnet/CotacaoForja/MainWindow.xaml` e `MainWindow.xaml.cs`: `ComboBox` `ClientComboBox` no cabeçalho, desabilitado durante consultas (`IsBusy`), com atualização automática ao abrir (`DropDownOpened`).
+
+### Validações
+
+- **Core:** **23/23 testes passaram** (incluindo `ClientProcessOption.DisplayText` com nick, vazio e nulo).
+- **Interface WPF offline:** **27/27 verificações passaram** (incluindo listagem nick/`PID` e vinculação inicial do cliente).
+- **Builds:** `Debug|x64` e `Release|x64` de `CotacaoForja`, 0 avisos/erros.
+- **Captura visual inspecionada:** `evidencias/interface-clara/dropdown-cliente.png`.

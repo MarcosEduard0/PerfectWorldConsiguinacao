@@ -150,8 +150,10 @@ public sealed class MainViewModel : ViewModelBase, IDisposable
     private readonly DispatcherTimer _statusTimer;
     private CancellationTokenSource? _activeQueryCts;
     private bool _checkingStatus;
+    private bool _refreshingClients;
     private bool _disposed;
 
+    private ClientProcessOption? _selectedClient;
     private bool _isSearchWindowOpen;
     private string _statusText = "Pesquisa de itens fechada";
     private string _totalText = "—";
@@ -163,9 +165,25 @@ public sealed class MainViewModel : ViewModelBase, IDisposable
     private bool _hasUnconfirmedData;
     private string _dataNoticeText = string.Empty;
 
+    public ObservableCollection<ClientProcessOption> Clients { get; } = new();
     public ObservableCollection<EquipmentCardViewModel> Equipments { get; } = new();
     public ObservableCollection<CategoryTabViewModel> Categories { get; } = new();
     public ObservableCollection<ConsolidatedMaterialViewModel> MaterialRows { get; } = new();
+
+    public ClientProcessOption? SelectedClient
+    {
+        get => _selectedClient;
+        set
+        {
+            if (ReferenceEquals(_selectedClient, value) || _selectedClient == value)
+                return;
+
+            _selectedClient = value;
+            OnPropertyChanged();
+            _marketClient.SelectClient(value?.ProcessId, value?.CreationFileTime);
+            _ = RefreshSearchWindowStatusAsync();
+        }
+    }
     public ICollectionView VisibleMaterialRows { get; }
     private bool _hideUnused = true;
     private bool _isSummaryActive;
@@ -340,7 +358,7 @@ public sealed class MainViewModel : ViewModelBase, IDisposable
         _statusTimer = new DispatcherTimer { Interval = TimeSpan.FromSeconds(2.5) };
         _statusTimer.Tick += async (_, _) => await RefreshSearchWindowStatusAsync();
         _statusTimer.Start();
-        _ = RefreshSearchWindowStatusAsync();
+        _ = RefreshClientsAsync();
     }
 
     public void SwitchCategory(string categoryId)
@@ -540,6 +558,56 @@ public sealed class MainViewModel : ViewModelBase, IDisposable
             TotalText = formatted;
             IsTotalIncomplete = false;
             TotalTooltip = $"Atualizada às {quote.CalculatedUtc.ToLocalTime():HH:mm:ss}";
+        }
+    }
+
+    public async Task RefreshClientsAsync()
+    {
+        if (_refreshingClients || _disposed || IsBusy)
+            return;
+
+        _refreshingClients = true;
+        try
+        {
+            var previousPid = _selectedClient?.ProcessId;
+            var previousCreated = _selectedClient?.CreationFileTime;
+
+            var list = await _marketClient.ListClientsAsync(CancellationToken.None);
+            if (_disposed)
+                return;
+
+            Clients.Clear();
+            foreach (var item in list)
+                Clients.Add(item);
+
+            ClientProcessOption? next = null;
+            if (previousPid.HasValue)
+            {
+                next = list.FirstOrDefault(c =>
+                    c.ProcessId == previousPid.Value &&
+                    (previousCreated is null or 0 || c.CreationFileTime == previousCreated.Value));
+            }
+
+            next ??= list.FirstOrDefault(c => c.IsSearchWindowOpen) ?? list.FirstOrDefault();
+
+            _selectedClient = next;
+            OnPropertyChanged(nameof(SelectedClient));
+            _marketClient.SelectClient(next?.ProcessId, next?.CreationFileTime);
+            await RefreshSearchWindowStatusAsync();
+        }
+        catch
+        {
+            if (!_disposed)
+            {
+                Clients.Clear();
+                _selectedClient = null;
+                OnPropertyChanged(nameof(SelectedClient));
+                _marketClient.SelectClient(null);
+            }
+        }
+        finally
+        {
+            _refreshingClients = false;
         }
     }
 

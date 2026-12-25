@@ -28,7 +28,27 @@
                         </StackPanel>
                     </StackPanel>
                 </StackPanel>
-                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Top" shell:WindowChrome.IsHitTestVisibleInChrome="True">
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center" shell:WindowChrome.IsHitTestVisibleInChrome="True">
+                    <ComboBox x:Name="ClientComboBox"
+                              ItemsSource="{Binding Clients}"
+                              SelectedItem="{Binding SelectedClient, Mode=TwoWay}"
+                              DisplayMemberPath="DisplayText"
+                              DropDownOpened="OnClientDropDownOpened"
+                              Width="180"
+                              Height="30"
+                              Margin="0,0,12,0"
+                              VerticalAlignment="Center"
+                              ToolTip="Selecionar processo do jogo vinculado">
+                        <ComboBox.Style>
+                            <Style TargetType="ComboBox" BasedOn="{StaticResource {x:Type ComboBox}}">
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding IsBusy}" Value="True">
+                                        <Setter Property="IsEnabled" Value="False"/>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </ComboBox.Style>
+                    </ComboBox>
                     <Button Content="−" Style="{StaticResource CaptionButton}" Click="OnMinimizeClick" ToolTip="Minimizar"/>
                     <Button Content="□" Style="{StaticResource CaptionButton}" Click="OnMaximizeRestoreClick" ToolTip="Maximizar / Restaurar"/>
                     <Button Content="×" Style="{StaticResource CaptionButton}" Click="OnCloseClick" ToolTip="Fechar"/>
