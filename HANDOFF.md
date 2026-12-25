@@ -11,7 +11,8 @@ Pedido atual: manter o layout (incluindo seletor de conta e botão de tema no to
 - Clique na pill abre modal com notas da release e o botão **Abrir página da release**. Não baixa nem substitui o executável nesta etapa.
 - Falhas de rede, 404, limite da API e JSON inválido são silenciosos: a pill permanece oculta e a interface não mostra erro.
 - Layout da lateral, seletor de conta, tema, tabela, receitas e consulta ao jogo não foram alterados.
-- Repositório público `https://github.com/MarcosEduard0/PerfectWorldConsiguinacao` publicado em 25/12/2026 (`origin/master` = `2435fcb`). O código de versão/atualização ainda está só no disco local, sem commit. Não há tags nem releases; `/releases/latest` continua 404. Até a primeira release, o app abre só com `v1.0.0`.
+- Repositório público: `https://github.com/MarcosEduard0/PerfectWorldConsiguinacao`. Código de versão enviado em `master` (`256c9fd`). Tag e release `v1.0.0` publicadas em 25/12/2026; `/releases/latest` responde 200 com `tag_name=v1.0.0`.
+- Workflow `.github/workflows/release.yml`: ao enviar uma tag `v*`, o GitHub Actions cria a Release com notas geradas. Próximas versões: atualizar `<Version>`, commitar, criar tag `vX.Y.Z` e `git push origin vX.Y.Z`.
 - Referência reutilizada: parser/versão e tratamento de `tag_name` do Conduíte (`../Perfect World Conduite/dotnet/src/Updater.cs`), sem copiar o auto-update de executável único.
 
 ### Validação desta etapa
@@ -20,6 +21,7 @@ Pedido atual: manter o layout (incluindo seletor de conta e botão de tema no to
 - **Interface WPF offline:** 35/35 verificações passaram (FakeMarket + FakeUpdates; sem jogo e sem GitHub real no harness).
 - **Builds:** Debug x64, Release x64 e Debug padrão, 0 avisos/erros. `ProductVersion` do Debug x64: `1.0.0`.
 - Capturas inspecionadas: `evidencias/interface-clara/versao-atualizacao.png` (só `v1.0.0`), `.atualizacao.png` (pill + modal com fixture) e `.escuro.png` (tema escuro com a tag). Nenhuma pesquisa real, compra, venda ou forja foi acionada.
+- Consulta real a `/releases/latest` em 25/12/2026: HTTP 200, `tag_name=v1.0.0`, `draft=false`, `prerelease=false`. Parser: versão local `1.0.0` → sem atualização; versão local `0.9.0` → atualização `v1.0.0` com URL da release. Com o app em `v1.0.0`, a pill permanece oculta, como esperado.
 
 ```powershell
 dotnet run --project dotnet/CotacaoForja.Tests/CotacaoForja.Tests.csproj -c Release -p:Platform=x64
@@ -27,7 +29,7 @@ dotnet run --project ferramentas/VerificarInterface/VerificarInterface.csproj -p
 dotnet build dotnet/CotacaoForja/CotacaoForja.csproj -c Debug -p:Platform=x64
 ```
 
-Próximo passo concreto: commitar e enviar o sistema de versão (ainda local), depois criar a primeira GitHub Release com tag `v1.0.0` alinhada a `<Version>`. Sem release, a consulta continua em 404 silencioso. Para ver a pill, publicar depois uma tag maior, por exemplo `v1.0.1`. Cotação completa ao vivo segue pendente; não acionar compras/forja.
+Próximo passo concreto: para ver a pill no app atual, publicar uma release maior que `v1.0.0` (atualizar `<Version>` na próxima entrega). Cotação completa ao vivo segue pendente; não acionar compras/forja.
 
 ## Estado anterior — interface clara e compras consolidadas (24/12/2026)
 
