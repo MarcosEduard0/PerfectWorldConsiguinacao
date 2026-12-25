@@ -308,3 +308,21 @@ Pendências:
 - Confirmar eventual taxa em moedas (`craftingFeeCoins`) por peça em **Milenar**.
 - Fornecer a receita real de **Sagrado** (permanece `isDataConfirmed: false`).
 - Validar a cotação ao vivo com `elementclient_64_beta` aberto (conferindo os nomes exatos retornados na consignação para os 8 materiais ainda não testados ao vivo).
+
+
+## Navegação separada da seleção na sidebar (25/12/2026)
+
+Ajustado o comportamento da lateral **Equipamentos** mantendo o visual claro minimalista atual:
+
+- **Clique no card (Bota, Luva, Calça, Peitoral):** atua apenas como aba de navegação (`CategoryState.ActiveViewId` / `EquipmentCardViewModel.IsActive`), destacando o card com fundo `#EDF5F7`, borda `#397F91` e barra lateral esquerda. A tabela principal mostra somente os materiais daquela peça e o título muda dinamicamente (`Materiais: Bota`, `Materiais: Luva`, etc.).
+- **Checkbox dentro do card:** controla exclusivamente a inclusão/exclusão no cálculo final (`Total Estimado` e `Calcular cotação`), sem trocar a aba ativa nem empilhar/misturar materiais na visão individual. Em `MainWindow.xaml.cs`, `OnEquipmentCardMouseLeftButtonDown` ignora cliques originados dentro de um `CheckBox` via `VisualTreeHelper.GetParent`.
+- **Item `Resumo do Set`:** adicionado logo abaixo dos quatro cards na lateral, ativando a visão consolidada de todos os equipamentos marcados (com título `Resumo do Set` e soma sem duplicar estoque).
+- **Estoque global (`Já Possuo`) sincronizado:** continua ligado a `CategoryState.SharedOwned`, refletindo o mesmo saldo ao navegar entre Bota, Luva, Calça, Peitoral e Resumo do Set. Editar estoque ou alternar aba/categoria não dispara consultas automáticas e preserva estado por categoria (`ActiveViewId`, `SelectedEquipmentIds`, `SharedOwned`, `LastQuote`).
+- **Cotação na tabela:** na visão individual exibe as alocações daquela peça (quando incluída na última cotação); em `Resumo do Set` exibe as alocações consolidadas. `InventoryProgress` / `InventoryProgressText` acompanham o set marcado (`Progresso do set marcado: X% dos materiais em estoque`).
+
+### Validação desta etapa
+
+- **Core:** `dotnet run --project dotnet/CotacaoForja.Tests/CotacaoForja.Tests.csproj -c Release -p:Platform=x64` — **22/22 testes passaram**, 0 avisos/erros.
+- **Interface WPF offline:** `ferramentas/VerificarInterface` atualizado para cobrir separação clique vs checkbox, sincronização de estoque entre abas, `Resumo do Set`, invalidação de cotação, preservação entre categorias e filtro — **25/25 verificações passaram**.
+- **Builds atualizados:** `Debug|x64` (via harness) e `Release|x64` de `CotacaoForja`, 0 avisos/erros.
+- **Capturas inspecionadas:** `evidencias/interface-clara/navegacao-lateral.png` (visão individual `Materiais: Bota`) e `navegacao-lateral.resumo.png` (visão consolidada `Resumo do Set` com 4 peças marcadas). Nenhuma consulta real ou transação foi acionada.

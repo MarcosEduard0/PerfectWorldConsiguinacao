@@ -10,6 +10,7 @@ using CotacaoForja.Controls;
 using CotacaoForja.Core.Catalog;
 using CotacaoForja.Core.Models;
 using CotacaoForja.Core.Services;
+using CotacaoForja.Core.State;
 using CotacaoForja.ViewModels;
 
 internal static class Program
@@ -44,7 +45,7 @@ internal static class Program
     public static int Main(string[] args)
     {
         var app = new CotacaoForja.App { ShutdownMode = ShutdownMode.OnExplicitShutdown };
-        app.InitializeComponent(); // Não inicia App.OnStartup nem o cliente real.
+        app.InitializeComponent();
         var catalog = JsonRecipeCatalog.LoadFromFile(args[0]);
         var fake = new FakeMarket();
         using var vm = new MainViewModel(catalog, fake);
@@ -52,14 +53,19 @@ internal static class Program
         window.Show(); window.UpdateLayout();
         Dispatcher.CurrentDispatcher.Invoke(() => { }, DispatcherPriority.ContextIdle);
         window.UpdateLayout();
+
+        Check(vm.ActiveViewTitle == "Materiais: Bota", "título inicial é Materiais: Bota");
+        Check(vm.Equipments.Single(e => e.Id == "bota").IsActive, "Bota inicia como aba ativa");
         Check(vm.VisibleMaterialRows.Cast<object>().Count() == 4, "Bota mostra só 4 materiais usados");
         Check(vm.MaterialRows.Single(r => r.MaterialId == "anel_crepusculo").Needed == 400, "necessidade inicial correta");
         Check(vm.MaterialRows.All(r => r.UnitPriceText == "—"), "nenhum preço fictício na interface inicial");
+
         var bitmap = new RenderTargetBitmap((int)window.ActualWidth, (int)window.ActualHeight, 96, 96, PixelFormats.Pbgra32);
         bitmap.Render(window);
         var output = Path.GetFullPath(args[1]); Directory.CreateDirectory(Path.GetDirectoryName(output)!);
         if (File.Exists(output)) throw new IOException("Captura já existe");
         using (var stream = File.Create(output)) { var png = new PngBitmapEncoder(); png.Frames.Add(BitmapFrame.Create(bitmap)); png.Save(stream); }
+
         var anel = vm.MaterialRows.Single(r => r.MaterialId == "anel_crepusculo");
         var spinner = Descendants<NumericSpinner>(window).Single(s => ReferenceEquals(s.DataContext, anel));
         ((TextBox)spinner.FindName("InputBox")).Text = "119";
@@ -69,32 +75,67 @@ internal static class Program
         Check(spinner.ActualWidth >= 85, "campo numérico respeita largura para seis dígitos");
         var mascara = vm.MaterialRows.Single(r => r.MaterialId == "mascara_tsu"); mascara.Owned = 20;
         Check(anel.Missing == 280 && mascara.MissingText == "0 (Concluído)", "estoque edita falta e conclusão imediatamente");
+
+        // Marcar checkbox da Luva NÃO muda a aba ativa nem empilha materiais na tela da Bota.
         vm.Equipments.Single(e => e.Id == "luva").IsSelected = true;
-        Check(anel.Needed == 800 && anel.Owned == 120 && anel.Missing == 680, "duas peças somam necessidade sem duplicar estoque");
-        Check(fake.Queries.Count == 0, "editar estoque e seleção não dispara pesquisa");
+        Check(vm.ActiveViewTitle == "Materiais: Bota" && vm.Equipments.Single(e => e.Id == "bota").IsActive,
+            "marcar checkbox da Luva mantém Bota como aba ativa");
+        Check(anel.Needed == 400 && vm.VisibleMaterialRows.Cast<object>().Count() == 4,
+            "marcar checkbox não mistura materiais na tabela individual");
+
+        // Navegar para Luva mostra apenas materiais da Luva, mantendo estoque global sincronizado.
+        vm.ActivateEquipmentCommand.Execute(vm.Equipments.Single(e => e.Id == "luva"));
+        Check(vm.ActiveViewTitle == "Materiais: Luva" && vm.Equipments.Single(e => e.Id == "luva").IsActive && !vm.Equipments.Single(e => e.Id == "bota").IsActive,
+            "clicar no card da Luva troca aba ativa");
+        Check(anel.Needed == 400 && anel.Owned == 120 && anel.Missing == 280,
+            "estoque global permanece sincronizado ao trocar para Luva");
+        Check(vm.MaterialRows.Single(r => r.MaterialId == "malicia_conselheiro").Needed == 200 &&
+              vm.MaterialRows.Single(r => r.MaterialId == "mascara_tsu").Needed == 0,
+            "Luva mostra somente materiais da Luva");
+
+        // Navegar para Resumo do Set mostra a soma das peças marcadas sem duplicar estoque.
+        vm.ActivateSummaryCommand.Execute(null);
+        Check(vm.IsSummaryActive && vm.ActiveViewTitle == "Resumo do Set", "Resumo do Set ativa visão consolidada");
+        Check(anel.Needed == 800 && anel.Owned == 120 && anel.Missing == 680,
+            "Resumo do Set soma peças marcadas sem duplicar estoque");
+        Check(fake.Queries.Count == 0, "navegar, editar estoque e seleção não dispara pesquisa");
+
         vm.CalculateCommand.Execute(null);
         var deadline = DateTime.UtcNow.AddSeconds(5);
         while (vm.IsBusy && DateTime.UtcNow < deadline) Dispatcher.CurrentDispatcher.Invoke(() => { }, DispatcherPriority.Background);
         Check(!vm.IsBusy && vm.TotalText != "—", "cotação com fixture offline conclui");
         Check(anel.SubtotalText == "68.000" && anel.UnitPriceText == "100,00", "subtotal consolidado usa 680 unidades e média ponderada");
         Check(fake.Queries.Count == fake.Queries.Distinct().Count(), "pesquisas deduplicadas entre equipamentos");
+
+        // Voltar para Bota mostra a parte dela da cotação e mantém o total do set marcado.
+        vm.ActivateEquipmentCommand.Execute("bota");
+        Check(vm.ActiveViewTitle == "Materiais: Bota" && anel.Needed == 400 && anel.SubtotalText == "28.000",
+            "visão individual mostra alocação da Bota após cotação");
+
         anel.Owned = 121;
         Check(vm.TotalText == "—" && anel.UnitPriceText == "—", "editar estoque invalida cotação anterior");
+
         vm.SwitchCategory("sagrado"); vm.SwitchCategory("milenar");
-        Check(vm.MaterialRows.Single(r => r.MaterialId == "anel_crepusculo").Owned == 121 && vm.Equipments.Count(e => e.IsSelected) == 2,
-            "troca de categoria preserva inventário e seleção");
+        Check(vm.MaterialRows.Single(r => r.MaterialId == "anel_crepusculo").Owned == 121 && vm.Equipments.Count(e => e.IsSelected) == 2 &&
+              vm.ActiveViewTitle == "Materiais: Bota",
+            "troca de categoria preserva inventário, seleção e aba ativa");
+
         vm.HideUnused = false; Check(vm.VisibleMaterialRows.Cast<object>().Count() == 10, "filtro pode mostrar todos os materiais");
+        vm.ActivateSummaryCommand.Execute(null);
         foreach (var equipment in vm.Equipments) equipment.IsSelected = false;
-        vm.HideUnused = true; Check(vm.VisibleMaterialRows.IsEmpty && vm.SelectionSummary.Contains("Nenhum"), "seleção vazia limpa a tabela");
+        vm.HideUnused = true; Check(vm.VisibleMaterialRows.IsEmpty && vm.SelectionSummary.Contains("Nenhum"), "Resumo do Set com seleção vazia limpa a tabela");
+
         foreach (var equipment in vm.Equipments) equipment.IsSelected = true;
         window.Width = window.MinWidth; window.Height = window.MinHeight;
         window.UpdateLayout(); Dispatcher.CurrentDispatcher.Invoke(() => { }, DispatcherPriority.ContextIdle); window.UpdateLayout();
         Check(vm.VisibleMaterialRows.Cast<object>().Count() == 10 && vm.InventoryProgress >= 0 && vm.InventoryProgress <= 100,
-            "set completo mostra dez materiais e progresso válido");
+            "Resumo do Set completo mostra dez materiais e progresso válido");
+
         var small = new RenderTargetBitmap((int)window.ActualWidth, (int)window.ActualHeight, 96, 96, PixelFormats.Pbgra32);
         small.Render(window);
-        using (var stream = new FileStream(Path.ChangeExtension(output, ".minima.png"), FileMode.CreateNew))
+        using (var stream = new FileStream(Path.ChangeExtension(output, ".resumo.png"), FileMode.CreateNew))
         { var png = new PngBitmapEncoder(); png.Frames.Add(BitmapFrame.Create(small)); png.Save(stream); }
+
         window.Close(); app.Shutdown();
         return 0;
     }

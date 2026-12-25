@@ -1,4 +1,4 @@
-﻿using System.Collections.ObjectModel;
+using System.Collections.ObjectModel;
 using System.Globalization;
 using System.Windows;
 using System.Windows.Media;
@@ -15,6 +15,7 @@ namespace CotacaoForja.ViewModels;
 public sealed class EquipmentCardViewModel : ViewModelBase
 {
     private bool _isSelected;
+    private bool _isActive;
     private string _estimateText = "—";
     private bool _isIncomplete;
     private string? _tooltipText;
@@ -24,6 +25,7 @@ public sealed class EquipmentCardViewModel : ViewModelBase
     public string Name { get; }
     public Geometry? IconGeometry { get; }
 
+    /// <summary>Checkbox: inclui ou exclui o equipamento do cálculo final (Total Estimado).</summary>
     public bool IsSelected
     {
         get => _isSelected;
@@ -32,6 +34,13 @@ public sealed class EquipmentCardViewModel : ViewModelBase
             if (SetProperty(ref _isSelected, value))
                 _onSelectionChanged(Id, value);
         }
+    }
+
+    /// <summary>Aba ativa: indica qual equipamento está sendo exibido na tabela principal.</summary>
+    public bool IsActive
+    {
+        get => _isActive;
+        set => SetProperty(ref _isActive, value);
     }
 
     public string EstimateText
@@ -159,25 +168,58 @@ public sealed class MainViewModel : ViewModelBase, IDisposable
     public ObservableCollection<ConsolidatedMaterialViewModel> MaterialRows { get; } = new();
     public ICollectionView VisibleMaterialRows { get; }
     private bool _hideUnused = true;
+    private bool _isSummaryActive;
+    private string _activeViewTitle = string.Empty;
     public bool HideUnused
     {
         get => _hideUnused;
         set { if (SetProperty(ref _hideUnused, value)) VisibleMaterialRows.Refresh(); }
+    }
+    public bool IsSummaryActive
+    {
+        get => _isSummaryActive;
+        private set => SetProperty(ref _isSummaryActive, value);
+    }
+    public string ActiveViewTitle
+    {
+        get => _activeViewTitle;
+        private set => SetProperty(ref _activeViewTitle, value);
     }
     public string SelectionSummary
     {
         get
         {
             var selected = Equipments.Where(e => e.IsSelected).Select(e => e.Name).ToArray();
-            return selected.Length == 0 ? "Nenhum equipamento selecionado" :
-                $"{selected.Length} {(selected.Length == 1 ? "item selecionado" : "itens selecionados")} ({string.Join(", ", selected)})";
+            return selected.Length == 0 ? "Nenhum equipamento incluído no cálculo" :
+                $"No cálculo: {selected.Length} {(selected.Length == 1 ? "item" : "itens")} ({string.Join(", ", selected)})";
         }
     }
-    public double InventoryProgress => MaterialRows.Sum(r => (long)r.Needed) is var needed && needed > 0
-        ? 100.0 * MaterialRows.Sum(r => (long)Math.Min(r.Owned, r.Needed)) / needed : 0;
-    public string InventoryProgressText => $"Progresso: {InventoryProgress:N0}% dos materiais em estoque";
+    public double InventoryProgress
+    {
+        get
+        {
+            if (string.IsNullOrEmpty(_state.ActiveCategoryId)) return 0;
+            var category = _catalog.GetCategory(_state.ActiveCategoryId);
+            var catState = _state.GetCategoryState(category.Id);
+            long totalNeeded = 0;
+            long totalCovered = 0;
+            foreach (var materialId in category.MaterialIds)
+            {
+                var needed = _catalog.Equipments
+                    .Where(e => catState.SelectedEquipmentIds.Contains(e.Id))
+                    .Sum(e => _catalog.GetRequiredQuantity(category.Id, e.Id, materialId));
+                var owned = catState.SharedOwned.GetValueOrDefault(materialId);
+                totalNeeded += needed;
+                totalCovered += Math.Min(owned, needed);
+            }
+            return totalNeeded > 0 ? 100.0 * totalCovered / totalNeeded : 0;
+        }
+    }
+    public string InventoryProgressText => $"Progresso do set marcado: {InventoryProgress:N0}% dos materiais em estoque";
 
     public RelayCommand ToggleEquipmentCommand { get; }
+    public RelayCommand ActivateEquipmentCommand { get; }
+    public RelayCommand ActivateSummaryCommand { get; }
     public RelayCommand SelectCategoryCommand { get; }
     public RelayCommand CalculateCommand { get; }
 
@@ -259,6 +301,16 @@ public sealed class MainViewModel : ViewModelBase, IDisposable
                 card.IsSelected = !card.IsSelected;
         });
 
+        ActivateEquipmentCommand = new RelayCommand(param =>
+        {
+            if (param is EquipmentCardViewModel card)
+                SwitchActiveView(card.Id);
+            else if (param is string equipmentId)
+                SwitchActiveView(equipmentId);
+        });
+
+        ActivateSummaryCommand = new RelayCommand(_ => SwitchActiveView(CategoryState.SummaryViewId));
+
         SelectCategoryCommand = new RelayCommand(param =>
         {
             if (param is CategoryTabViewModel tab)
@@ -279,8 +331,10 @@ public sealed class MainViewModel : ViewModelBase, IDisposable
             Categories.Add(new CategoryTabViewModel(cat));
 
         var firstCategory = _catalog.Categories[0];
-        // Pré-seleciona o primeiro equipamento (Bota) na primeira categoria, fiel à imagem de referência.
-        _state.GetCategoryState(firstCategory.Id).SelectedEquipmentIds.Add(_catalog.Equipments[0].Id);
+        var firstState = _state.GetCategoryState(firstCategory.Id);
+        // Pré-seleciona o primeiro equipamento (Bota) para inclusão no cálculo e visualização inicial.
+        firstState.SelectedEquipmentIds.Add(_catalog.Equipments[0].Id);
+        firstState.ActiveViewId = _catalog.Equipments[0].Id;
         SwitchCategory(firstCategory.Id);
 
         _statusTimer = new DispatcherTimer { Interval = TimeSpan.FromSeconds(2.5) };
@@ -298,6 +352,8 @@ public sealed class MainViewModel : ViewModelBase, IDisposable
             tab.IsActive = string.Equals(tab.Id, category.Id, StringComparison.OrdinalIgnoreCase);
 
         var catState = _state.GetCategoryState(category.Id);
+        if (string.IsNullOrEmpty(catState.ActiveViewId))
+            catState.ActiveViewId = _catalog.Equipments[0].Id;
 
         foreach (var card in Equipments)
             card.SetSelectionSilent(catState.SelectedEquipmentIds.Contains(card.Id));
@@ -309,16 +365,57 @@ public sealed class MainViewModel : ViewModelBase, IDisposable
             var icon = Application.Current?.TryFindResource(material.IconKey) as ImageSource;
             var row = new ConsolidatedMaterialViewModel(material, icon,
                 catState.SharedOwned.GetValueOrDefault(materialId), OnSharedOwnedChanged);
-            row.SetNeeded(_catalog.Equipments.Where(e => catState.SelectedEquipmentIds.Contains(e.Id))
-                .Sum(e => _catalog.GetRequiredQuantity(category.Id, e.Id, materialId)));
             MaterialRows.Add(row);
         }
 
         HasUnconfirmedData = !category.IsDataConfirmed;
         DataNoticeText = category.DataNote ?? string.Empty;
 
+        UpdateActiveViewState(category, catState);
         ApplyCategoryQuote(catState.LastQuote);
         RefreshConsolidatedSummary();
+    }
+
+    public void SwitchActiveView(string viewId)
+    {
+        if (string.IsNullOrEmpty(_state.ActiveCategoryId))
+            return;
+
+        var category = _catalog.GetCategory(_state.ActiveCategoryId);
+        var catState = _state.GetCategoryState(category.Id);
+        catState.ActiveViewId = viewId;
+
+        UpdateActiveViewState(category, catState);
+        ApplyTableQuote(catState.LastQuote);
+        VisibleMaterialRows.Refresh();
+    }
+
+    private void UpdateActiveViewState(CategoryDefinition category, CategoryState catState)
+    {
+        var activeId = catState.ActiveViewId ?? _catalog.Equipments[0].Id;
+        var showSummary = string.Equals(activeId, CategoryState.SummaryViewId, StringComparison.OrdinalIgnoreCase);
+
+        IsSummaryActive = showSummary;
+        foreach (var card in Equipments)
+            card.IsActive = !showSummary && string.Equals(card.Id, activeId, StringComparison.OrdinalIgnoreCase);
+
+        if (showSummary)
+        {
+            ActiveViewTitle = "Resumo do Set";
+            foreach (var row in MaterialRows)
+            {
+                row.SetNeeded(_catalog.Equipments
+                    .Where(e => catState.SelectedEquipmentIds.Contains(e.Id))
+                    .Sum(e => _catalog.GetRequiredQuantity(category.Id, e.Id, row.MaterialId)));
+            }
+        }
+        else
+        {
+            var eq = _catalog.GetEquipment(activeId);
+            ActiveViewTitle = $"Materiais: {eq.Name}";
+            foreach (var row in MaterialRows)
+                row.SetNeeded(_catalog.GetRequiredQuantity(category.Id, eq.Id, row.MaterialId));
+        }
     }
 
     private void OnEquipmentSelectionChanged(string equipmentId, bool isSelected)
@@ -331,10 +428,19 @@ public sealed class MainViewModel : ViewModelBase, IDisposable
             catState.SelectedEquipmentIds.Add(equipmentId);
         else
             catState.SelectedEquipmentIds.Remove(equipmentId);
-        var category = _catalog.GetCategory(_state.ActiveCategoryId);
-        foreach (var row in MaterialRows)
-            row.SetNeeded(_catalog.Equipments.Where(e => catState.SelectedEquipmentIds.Contains(e.Id))
-                .Sum(e => _catalog.GetRequiredQuantity(category.Id, e.Id, row.MaterialId)));
+
+        // Marcar/desmarcar checkbox só recalcula a tabela se o usuário estiver na visão "Resumo do Set".
+        if (IsSummaryActive)
+        {
+            var category = _catalog.GetCategory(_state.ActiveCategoryId);
+            foreach (var row in MaterialRows)
+            {
+                row.SetNeeded(_catalog.Equipments
+                    .Where(e => catState.SelectedEquipmentIds.Contains(e.Id))
+                    .Sum(e => _catalog.GetRequiredQuantity(category.Id, e.Id, row.MaterialId)));
+            }
+        }
+
         catState.LastQuote = null;
         ApplyCategoryQuote(null);
         RefreshConsolidatedSummary();
@@ -356,13 +462,53 @@ public sealed class MainViewModel : ViewModelBase, IDisposable
         OnPropertyChanged(nameof(InventoryProgressText));
     }
 
+    private void ApplyTableQuote(CategoryQuoteResult? quote)
+    {
+        IEnumerable<MaterialAllocation>? allocations = null;
+        if (quote is not null)
+        {
+            if (IsSummaryActive)
+            {
+                allocations = quote.EquipmentQuotes.Values.SelectMany(e => e.Allocations);
+            }
+            else if (!string.IsNullOrEmpty(_state.ActiveCategoryId))
+            {
+                var activeId = _state.GetCategoryState(_state.ActiveCategoryId).ActiveViewId;
+                if (activeId is not null && quote.EquipmentQuotes.TryGetValue(activeId, out var eqQuote))
+                    allocations = eqQuote.Allocations;
+            }
+        }
+
+        foreach (var row in MaterialRows)
+            row.ApplyQuote(allocations);
+    }
+
     private void ApplyCategoryQuote(CategoryQuoteResult? quote)
     {
-        foreach (var row in MaterialRows)
-            row.ApplyQuote(quote?.EquipmentQuotes.Values.SelectMany(e => e.Allocations));
+        ApplyTableQuote(quote);
         if (quote is null)
         {
-            TotalText = MaterialRows.Any(r => r.Needed > 0) && MaterialRows.All(r => r.Missing == 0) ? "0" : "—";
+            var hasSelectedNeeded = false;
+            var allSatisfied = true;
+            if (!string.IsNullOrEmpty(_state.ActiveCategoryId))
+            {
+                var category = _catalog.GetCategory(_state.ActiveCategoryId);
+                var catState = _state.GetCategoryState(category.Id);
+                foreach (var materialId in category.MaterialIds)
+                {
+                    var needed = _catalog.Equipments
+                        .Where(e => catState.SelectedEquipmentIds.Contains(e.Id))
+                        .Sum(e => _catalog.GetRequiredQuantity(category.Id, e.Id, materialId));
+                    if (needed > 0)
+                    {
+                        hasSelectedNeeded = true;
+                        if (catState.SharedOwned.GetValueOrDefault(materialId) < needed)
+                            allSatisfied = false;
+                    }
+                }
+            }
+
+            TotalText = hasSelectedNeeded && allSatisfied ? "0" : "—";
             IsTotalIncomplete = false;
             TotalTooltip = null;
             foreach (var card in Equipments)

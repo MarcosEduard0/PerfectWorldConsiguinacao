@@ -4,7 +4,11 @@ namespace CotacaoForja.Core.State;
 
 public sealed class CategoryState
 {
+    public const string SummaryViewId = "__summary__";
+
     public HashSet<string> SelectedEquipmentIds { get; } = new(StringComparer.OrdinalIgnoreCase);
+
+    public string? ActiveViewId { get; set; }
 
     private readonly Dictionary<(string EquipmentId, string MaterialId), int> _ownedQuantities = new();
 
