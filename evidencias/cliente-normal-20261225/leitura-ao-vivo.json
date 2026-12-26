@@ -1,0 +1,229 @@
+{
+  "exported_utc": "2026-12-26T02:15:41.917549+00:00",
+  "pid": 61292,
+  "created_filetime": 134427247426005180,
+  "path": "C:\\Users\\Marcos Eduardo\\Documents\\The Classic PW 1.8.7\\x64\\elementclient_64.exe",
+  "sha256": "1d94b83f312f6c32386e0006d183534d3a687bdc80734d1513c15fef639cd795",
+  "base": "0x140000000",
+  "image_size": 31502336,
+  "game": "0x141c43390",
+  "run": "0x1ae0d920",
+  "host": "0xcb1c2be0",
+  "host_vtable_rva": "0x156e440",
+  "player_id": 10880,
+  "nick": "Coitadinho",
+  "ui": "0xaf8bc4e0",
+  "shop_manager": "0xb3229e00",
+  "page_index": 0,
+  "page_count": 0,
+  "dialogs": {
+    "Win_ShopList": {
+      "address": "0xa8ddf210",
+      "vtable_rva": "0x14a3690",
+      "name_at_0x80": "Win_ShopList",
+      "visible": 1,
+      "pos": [
+        1384,
+        375
+      ],
+      "controls": {
+        "Edt_Search": {
+          "address": "0xa8d942e0",
+          "parent_ok": true,
+          "name": "Edt_Search",
+          "enabled": 1,
+          "text": "",
+          "checked": null
+        },
+        "Btn_Search": {
+          "address": "0xabf3c9b0",
+          "parent_ok": true,
+          "name": "Btn_Search",
+          "enabled": 1,
+          "text": "Pesquisar Item",
+          "checked": null
+        },
+        "Rdo_Sell": {
+          "address": "0xb65b3ec0",
+          "parent_ok": true,
+          "name": "Rdo_Sell",
+          "enabled": 1,
+          "text": "Vendendo",
+          "checked": 1
+        },
+        "Rdo_Buy": {
+          "address": "0xb65b40d0",
+          "parent_ok": true,
+          "name": "Rdo_Buy",
+          "enabled": 1,
+          "text": "Comprando",
+          "checked": 0
+        },
+        "Btn_1": {
+          "address": "0xabf3cbf0",
+          "parent_ok": true,
+          "name": "Btn_1",
+          "enabled": 1,
+          "text": "Entrar",
+          "checked": null
+        },
+        "Btn_PageUp": {
+          "address": "0xabf3c770",
+          "parent_ok": true,
+          "name": "Btn_PageUp",
+          "enabled": 1,
+          "text": "Anterior",
+          "checked": null
+        },
+        "Btn_PageDown": {
+          "address": "0xabf3c530",
+          "parent_ok": true,
+          "name": "Btn_PageDown",
+          "enabled": 1,
+          "text": "Próxima",
+          "checked": null
+        },
+        "Lbl_Search": {
+          "address": "0xa8de76a0",
+          "parent_ok": true,
+          "name": "Lbl_Search",
+          "enabled": 1,
+          "text": "",
+          "checked": null
+        },
+        "Lbl_Name1": {
+          "address": "0xa8de11a0",
+          "parent_ok": true,
+          "name": "Lbl_Name1",
+          "enabled": 1,
+          "text": "Del",
+          "checked": null
+        },
+        "Lbl_Money1": {
+          "error": "Lbl_Money1"
+        },
+        "Img_1": {
+          "error": "Img_1"
+        }
+      }
+    },
+    "Win_ShopItemList": {
+      "address": "0xd65934f0",
+      "vtable_rva": "0x14a2e18",
+      "name_at_0x80": "Win_ShopItemList",
+      "visible": 0,
+      "pos": [
+        1384,
+        375
+      ],
+      "controls": {
+        "Edt_Search": {
+          "address": "0xa8d88e80",
+          "parent_ok": true,
+          "name": "Edt_Search",
+          "enabled": 1,
+          "text": "",
+          "checked": null
+        },
+        "Btn_Search": {
+          "address": "0xabf38870",
+          "parent_ok": true,
+          "name": "Btn_Search",
+          "enabled": 1,
+          "text": "Pesquisar Item",
+          "checked": null
+        },
+        "Rdo_Sell": {
+          "address": "0xb65b3aa0",
+          "parent_ok": true,
+          "name": "Rdo_Sell",
+          "enabled": 1,
+          "text": "Vendendo",
+          "checked": 0
+        },
+        "Rdo_Buy": {
+          "address": "0xb65b3cb0",
+          "parent_ok": true,
+          "name": "Rdo_Buy",
+          "enabled": 1,
+          "text": "Comprando",
+          "checked": 0
+        },
+        "Btn_1": {
+          "address": "0xabf38ab0",
+          "parent_ok": true,
+          "name": "Btn_1",
+          "enabled": 1,
+          "text": "Comprar",
+          "checked": null
+        },
+        "Btn_PageUp": {
+          "address": "0xabf38630",
+          "parent_ok": true,
+          "name": "Btn_PageUp",
+          "enabled": 1,
+          "text": "Anterior",
+          "checked": null
+        },
+        "Btn_PageDown": {
+          "address": "0xabf383f0",
+          "parent_ok": true,
+          "name": "Btn_PageDown",
+          "enabled": 1,
+          "text": "Próximo",
+          "checked": null
+        },
+        "Lbl_Search": {
+          "address": "0xa8dd4150",
+          "parent_ok": true,
+          "name": "Lbl_Search",
+          "enabled": 1,
+          "text": "Pesquisando...",
+          "checked": null
+        },
+        "Lbl_Name1": {
+          "address": "0xa8d15f80",
+          "parent_ok": true,
+          "name": "Lbl_Name1",
+          "enabled": 1,
+          "text": "O nome deverá conter no máximo 9 caracteres",
+          "checked": null
+        },
+        "Lbl_Money1": {
+          "address": "0xa8dfd1d0",
+          "parent_ok": true,
+          "name": "Lbl_Money1",
+          "enabled": 1,
+          "text": "9999999",
+          "checked": null
+        },
+        "Img_1": {
+          "address": "0xacc2e140",
+          "parent_ok": true,
+          "name": "Img_1",
+          "enabled": 1,
+          "text": "",
+          "checked": null
+        }
+      }
+    }
+  },
+  "live_function_bytes32": {
+    "0x5f8240": "48895c2408574883ec208bda488bf9e89cfcfffff6c301740dba60070000488b",
+    "0x5f9030": "40565741564883ec4048c7442430feffffff48895c246848896c2470488bd945",
+    "0x5f9630": "40534883ec20488bd9e89298daff4883b8c832000000745db201488bcbe80eee",
+    "0x5f96b0": "48895c2408574883ec20488bd9e87e3000004863834807000085c07813488b8c",
+    "0x5f9940": "48895c24084889742410574883ec20488bd9ff1578dddf00488b53208bf0488b",
+    "0x5f9a30": "40574883ec40488b4120488bf9488b88c83200004885c974628b91d403000085",
+    "0x5f99f0": "488b41204c8bc1488b88c83200004885c974148b91d4030000ffc24189908c00",
+    "0xd67120": "488b05515ce800c3cccccccccccccccc4883ec28e8e7ffffff488b40384883c4"
+  },
+  "reread": {
+    "host": "0xcb1c2be0",
+    "player": 10880,
+    "shop_list_visible": 1,
+    "manager": "0xb3229e00"
+  },
+  "clicks": false,
+  "transactions": false
+}

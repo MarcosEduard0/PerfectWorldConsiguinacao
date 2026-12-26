@@ -2,7 +2,81 @@
 
 Atualizado em 25/12/2026. Leia também AGENTS.md e o central.
 
-## Estado atual — publicação v1.0.2 (25/12/2026)
+## Estado atual — publicação v1.0.3 com os dois clientes (25/12/2026)
+
+Pedido: confirmar se o app olha o beta e o normal, commit, push e publicar a nova versão para baixar/atualizar.
+
+O leitor aceita **os dois** hashes já conferidos. Outro SHA-256 continua bloqueado. A lista enumera `elementclient*`; o nick só aparece quando o hash é um destes:
+
+- `elementclient_64_beta.exe`: `64aa608360362ec6db58d03fb35c4ef78ced4d61b4c11c5a046d17ba55373558`
+- `elementclient_64.exe`: `1d94b83f312f6c32386e0006d183534d3a687bdc80734d1513c15fef639cd795`
+
+As RVAs são as mesmas nas duas amostras. Isso não autoriza outro executável.
+
+### Publicação pedida
+
+- Versão: `<Version>` `1.0.3`, tag `v1.0.3`.
+- Entra nesta release: leitura do cliente normal `elementclient_64` além do beta.
+- Cópias `v1.0.2` com atualizador devem baixar e se substituir sozinhas depois que a release estiver no ar. Cópias `v1.0.0`/`v1.0.1` ainda precisam baixar o exe uma vez.
+- Sem commit de dumps de memória. Sem pesquisa, compra, venda ou forja nesta publicação.
+
+### Validação antes da tag
+
+- **Core:** 28/28 testes passaram.
+- **Interface WPF offline:** 38/38. Captura inspecionada: `evidencias/interface-clara/release-1.0.3.png` (tag `v1.0.3`; fixture offline).
+- **Debug x64:** compilou. `ProductVersion` `1.0.3`.
+- **Publish local:** `dotnet/aplicativo/CotacaoForja.exe` único, 134683691 bytes, SHA-256 `a48108cff6c039144ade887b8653d8f930ae31636cda708801fa4e8bde7f4f5f`, `ProductVersion` `1.0.3`. Manifesto extraído: `requireAdministrator`.
+- **Leitor ao vivo:** `elementclient_64` PID `61292` ainda aberto; nick `Coitadinho`, `supported=True`, `player=10880`. A janela de consignação estava fechada neste instante (`shop=False`). Sem pesquisa, compra, venda ou forja.
+- Cotação de anúncios no cliente normal continua pendente.
+
+### Próximo passo
+
+Esperar a GitHub Release `v1.0.3`, conferir o exe anexado e abrir a cópia `v1.0.2` para a atualização automática. Com o jogo aberto, conferir o nick no cliente que estiver em execução.
+
+## Estado anterior — cliente `elementclient_64` aberto (25/12/2026)
+
+Pedido: o projeto olhava `elementclient_64_beta`. Localizar onde isso estava fixado e passar a ler o `elementclient_64` que está aberto. Sem compras, vendas, forja, cliques ou alteração do executável.
+
+### Onde o beta estava fixado
+
+- `dotnet/CotacaoForja.GameClient/BetaBuildProfile.cs`: `ProcessName = "elementclient_64_beta"` e hash `64aa608360362ec6db58d03fb35c4ef78ced4d61b4c11c5a046d17ba55373558`.
+- `ProcessMemoryReader` recusava qualquer outro SHA-256 com “Build diferente do perfil beta validado”.
+- `ferramentas/cliente_leitura.py` usava o mesmo hash único.
+- O seletor já enumerava `elementclient*`, por isso o processo normal aparecia, mas só como `PID`.
+- Disco deste PC ainda tem os dois executáveis em `C:\Users\Marcos Eduardo\Documents\The Classic PW 1.8.7\x64\`. O processo aberto agora é o normal, não o beta.
+
+### Identidade ao vivo
+
+- Processo: PID `61292`, `elementclient_64.exe`, título `The Classic PW 1.8.7`, início `25/12/2026 23:12:22`.
+- SHA-256: `1d94b83f312f6c32386e0006d183534d3a687bdc80734d1513c15fef639cd795`. Coincide com o banco Ghidra `ConduitStatic` do Conduíte.
+- AMD64, base real `0x140000000`, tamanho de imagem `31502336`. Sessão de leitura **não elevada**; `OpenProcess(0x1010)` funcionou neste instante.
+- Beta em disco permanece `64aa608360362ec6db58d03fb35c4ef78ced4d61b4c11c5a046d17ba55373558`. As nove seções dos dois arquivos têm os mesmos hashes/RVAs; o hash completo difere pelo overlay final. Isso não substitui a leitura ao vivo.
+
+### Leitura confirmada neste hash
+
+Cadeia igual à já usada: `B+0x1BECD78 → +0x38 → +0x78`, vtable `B+0x156E440`, ID `host+0x948`, nick `host+0xD48`. Ao vivo: personagem `Coitadinho`, ID `10880`, host `0xCB1C2BE0`.
+
+Diálogos: `Win_ShopList` visível, vtable RVA `0x14A3690`; `Win_ShopItemList` presente e oculto, vtable RVA `0x14A2E18`. Controles `Edt_Search`, `Btn_Search`, `Rdo_Sell`/`Rdo_Buy`, `Btn_PageUp`/`Btn_PageDown` lidos com pai/nome conferidos. Paginação: `host+0x32C8`, índice `+0x3D4`, total `+0x3E0`. Com a lista de lojas aberta e sem pesquisa de item, índice/total estavam `0/0`.
+
+Ghidra somente leitura em `ConduitStatic` (`elementclient_64.exe`, hash `1d94b83f...`): `FUN_140d67120` lê `DAT_141becd78`; `FUN_140c038f0` grava índice em `+0x3D4` depois de `FUN_140c023d0` comparar com `+0x3E0`. Os alvos `1405f*` não estão definidos como funções nesse banco; o PseudoDisassembler leu os mesmos RVAs, inclusive `host+0x32C8` e `manager+0x3D4` em `1405f9a30`. Evidências: `evidencias/ghidra-cliente-normal-20261225/`, `evidencias/cliente-normal-20261225/leitura-ao-vivo.json`.
+
+### Código
+
+- O leitor aceita os dois hashes conferidos. Outro SHA-256 continua bloqueado.
+- Python `cliente_leitura.py` usa a mesma lista.
+- Debug x64 recompilado. Versão continua `1.0.2`. Sem commit e sem publicação nesta etapa. A release `v1.0.2` ainda recusa o hash normal.
+
+### Validação desta etapa
+
+- **Core:** 28/28. **Interface WPF offline:** 38/38. Captura: `evidencias/interface-clara/cliente-normal-hash.png` (fixture; não é cotação real).
+- **Leitor .NET ao vivo:** `listed=1`, `nick=Coitadinho`, `supported=True`, `shop=True`, `player=10880`. Sem pesquisa, compra, venda ou forja.
+- Cotação de anúncios no `Win_ShopItemList` deste cliente ainda não foi feita: a janela de resultados estava fechada.
+
+### Próximo passo
+
+Abrir o Debug x64, selecionar `Coitadinho` e, com a consignação em pesquisa de itens, cotar uma peça. Publicar versão nova só quando o usuário pedir. A cópia publicada `v1.0.2` ainda não lê este hash.
+
+## Estado anterior — publicação v1.0.2 (25/12/2026)
 
 Pedido: commit e publicar a nova versão para testar no notebook.
 
@@ -183,10 +257,10 @@ dotnet publish dotnet/CotacaoForja/CotacaoForja.csproj -c Release -p:Platform=x6
 ### Publicar uma versão nova
 
 1. Concluir as alterações do app.
-2. Aumentar `<Version>` em `dotnet/CotacaoForja/CotacaoForja.csproj` (hoje `1.0.2`; próxima, por exemplo, `1.0.3`). A tag precisa ser maior que a versão que as pessoas já usam.
+2. Aumentar `<Version>` em `dotnet/CotacaoForja/CotacaoForja.csproj` (hoje `1.0.3`; próxima, por exemplo, `1.0.4`). A tag precisa ser maior que a versão que as pessoas já usam.
 3. Testar: testes Core, harness WPF se a interface mudou, build Debug x64 e `dotnet publish` conferindo um único exe.
 4. Commit e `git push origin master`.
-5. Criar a tag alinhada: `git tag -a v1.0.3 -m "Cotação de Forja v1.0.3"` e `git push origin v1.0.3`.
+5. Criar a tag alinhada: `git tag -a v1.0.4 -m "Cotação de Forja v1.0.4"` e `git push origin v1.0.4`.
 6. O workflow publica o exe e cria a GitHub Release. Conferir `https://github.com/MarcosEduard0/PerfectWorldConsiguinacao/releases/latest` e o anexo `CotacaoForja.exe`.
 7. A partir da versão com atualizador, o exe único baixa e se substitui sozinho. Cópias anteriores a esse código ainda mostram a pill e abrem a página da release.
 

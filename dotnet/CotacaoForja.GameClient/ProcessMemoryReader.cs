@@ -56,8 +56,8 @@ public sealed class ProcessMemoryReader : IDisposable
             CreationFileTime = created.ToUInt64();
             Sha256 = GetOrComputeSha256(processId, CreationFileTime, ImagePath);
 
-            if (!string.Equals(Sha256, BetaBuildProfile.ExpectedSha256, StringComparison.OrdinalIgnoreCase))
-                throw new InvalidOperationException("Build diferente do perfil beta validado; leitura interrompida.");
+            if (!BetaBuildProfile.IsSupportedSha256(Sha256))
+                throw new InvalidOperationException("Build diferente dos perfis validados; leitura interrompida.");
 
             var snapshot = NativeMethods.CreateToolhelp32Snapshot(
                 NativeMethods.Th32csSnapModule | NativeMethods.Th32csSnapModule32,
@@ -161,7 +161,7 @@ public sealed class ProcessMemoryReader : IDisposable
         throw new InvalidDataException("Texto sem terminador dentro do limite.");
     }
 
-    // Nome opcional no perfil beta já usado por este projeto e pelo Conduite.
+    // Nome opcional nos perfis validados, também usado pelo Conduite.
     // Falha de leitura não impede listar o processo; o seletor cai para o PID.
     public string? TryReadCharacterName()
     {

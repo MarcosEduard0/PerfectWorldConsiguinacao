@@ -1,0 +1,15 @@
+{
+  "exported_utc": "2026-12-26T02:20:00Z",
+  "pid": 61292,
+  "process_name": "elementclient_64",
+  "sha256": "1d94b83f312f6c32386e0006d183534d3a687bdc80734d1513c15fef639cd795",
+  "base": "0x140000000",
+  "nick": "Coitadinho",
+  "player_id": 10880,
+  "host": "0xCB1C2BE0",
+  "supported": true,
+  "shop_open": true,
+  "display": "Coitadinho",
+  "clicks": false,
+  "transactions": false
+}

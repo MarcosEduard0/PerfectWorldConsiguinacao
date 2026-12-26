@@ -1,13 +1,20 @@
 namespace CotacaoForja.GameClient;
 
 /// <summary>
-/// Perfil de offsets validado exclusivamente para o executável beta de 24/12/2026.
+/// Perfil de offsets validado para o beta de 24/12/2026 e para o
+/// <c>elementclient_64.exe</c> aberto em 25/12/2026. Os hashes de arquivo
+/// diferem; as RVAs só valem para estas duas amostras já conferidas.
 /// Não reutilizar em builds com SHA-256 diferente.
 /// </summary>
 public static class BetaBuildProfile
 {
     public const string ProcessName = "elementclient_64_beta";
     public const string ExpectedSha256 = "64aa608360362ec6db58d03fb35c4ef78ced4d61b4c11c5a046d17ba55373558";
+    public const string NormalClientSha256 = "1d94b83f312f6c32386e0006d183534d3a687bdc80734d1513c15fef639cd795";
+
+    public static bool IsSupportedSha256(string? sha256) =>
+        string.Equals(sha256, ExpectedSha256, StringComparison.OrdinalIgnoreCase) ||
+        string.Equals(sha256, NormalClientSha256, StringComparison.OrdinalIgnoreCase);
 
     // Cadeia de identidade do personagem e UI.
     public const ulong GamePtrRva = 0x1BECD78;

@@ -32,7 +32,7 @@ O aplicativo agora percorre as páginas da pesquisa, incluindo resultados mistos
 
 A tabela usa os ícones originais dos materiais da receita, extraídos do atlas do jogo e incorporados ao executável. Os 20 PNGs (normais e variantes negociáveis) e seu manifesto ficam em `dotnet/CotacaoForja/Assets/Items/`; não é necessário abrir sELedit nem disponibilizar o atlas para executar o app.
 
-Fluxo definido pelo usuário: manter o jogo aberto e abrir o programa quando quiser consultar as cotações dos itens configurados. A consulta será feita pelo cliente do jogo. O acesso atual já valida pesquisar um novo item e ler os dois lados, com a janela de consignação aberta.
+Fluxo definido pelo usuário: manter o jogo aberto e abrir o programa quando quiser consultar as cotações dos itens configurados. A consulta será feita pelo cliente do jogo. O leitor aceita `elementclient_64` e `elementclient_64_beta` quando o SHA-256 coincide com um dos dois hashes documentados no handoff. O acesso já valida pesquisar um novo item e ler os dois lados, com a janela de consignação aberta.
 
 **Segundo teste real:** digitada a busca Cinzas do Reino da Ilusão, cujo resultado foi **Cinzas do Reino da Ilusão Bruta**. Menor venda observada: 1.000.000 moedas para 9 unidades; maior compra: 950.000 para 114. Detalhes e distinção do nome em [RESULTADO_CINZAS.md](RESULTADO_CINZAS.md).
 
@@ -47,12 +47,12 @@ Os testes originais abaixo usaram auxiliares Python de diagnóstico. O protótip
 
 ## Reproduzir somente a leitura
 
-Requisitos: Windows x64, Python 3, cliente beta do hash documentado no handoff. Pillow é necessário apenas para capturas de imagem. `pefile`, Java e Ghidra foram usados na investigação estática, não no leitor de página.
+Requisitos: Windows x64, Python 3, cliente `elementclient_64` ou `elementclient_64_beta` com hash documentado no handoff. Pillow é necessário apenas para capturas de imagem. `pefile`, Java e Ghidra foram usados na investigação estática, não no leitor de página.
 
 Na raiz desta pasta, redescubra o PID/HWND com PowerShell:
 
 ```powershell
-Get-Process -Name elementclient_64_beta | Select-Object Id, MainWindowHandle, MainWindowTitle
+Get-Process | Where-Object { $_.ProcessName -like 'elementclient*' } | Select-Object Id, ProcessName, MainWindowHandle, MainWindowTitle
 ```
 
 Com a pesquisa do item exato aberta e a aba escolhida manualmente, substitua o PID pelo valor atual e escolha uma saída nova:

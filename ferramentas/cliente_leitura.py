@@ -1,4 +1,4 @@
-"""Acesso delimitado, somente leitura, ao beta identificado. Sem ações no jogo."""
+"""Acesso delimitado, somente leitura, aos clientes identificados. Sem ações no jogo."""
 import ctypes as c
 from ctypes import wintypes as w
 import hashlib
@@ -6,6 +6,8 @@ from pathlib import Path
 import struct
 
 EXPECTED_SHA256 = '64aa608360362ec6db58d03fb35c4ef78ced4d61b4c11c5a046d17ba55373558'
+NORMAL_SHA256 = '1d94b83f312f6c32386e0006d183534d3a687bdc80734d1513c15fef639cd795'
+SUPPORTED_SHA256 = {EXPECTED_SHA256, NORMAL_SHA256}
 k = c.WinDLL('kernel32', use_last_error=True)
 u = c.WinDLL('user32', use_last_error=True)
 k.OpenProcess.argtypes = [w.DWORD, w.BOOL, w.DWORD]; k.OpenProcess.restype = w.HANDLE
@@ -42,8 +44,8 @@ class Reader:
                 raise c.WinError(c.get_last_error())
             self.path = Path(path.value)
             self.sha256 = hashlib.sha256(self.path.read_bytes()).hexdigest()
-            if self.sha256 != EXPECTED_SHA256:
-                raise ValueError('Build diferente do perfil beta; interrompido sem tentar offsets.')
+            if self.sha256 not in SUPPORTED_SHA256:
+                raise ValueError('Build diferente dos perfis validados; interrompido sem tentar offsets.')
             times = [w.FILETIME() for _ in range(4)]
             if not k.GetProcessTimes(self.handle,*[c.byref(t) for t in times]):
                 raise c.WinError(c.get_last_error())
