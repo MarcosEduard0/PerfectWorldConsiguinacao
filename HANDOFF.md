@@ -29,9 +29,13 @@ As RVAs são as mesmas nas duas amostras. Isso não autoriza outro executável.
 - **Leitor ao vivo:** `elementclient_64` PID `61292` ainda aberto; nick `Coitadinho`, `supported=True`, `player=10880`. A janela de consignação estava fechada neste instante (`shop=False`). Sem pesquisa, compra, venda ou forja.
 - Cotação de anúncios no cliente normal continua pendente.
 
+- Commit: `044a2cf`. Tag anotada `v1.0.3` nesse commit.
+- Release: `https://github.com/MarcosEduard0/PerfectWorldConsiguinacao/releases/tag/v1.0.3`. Workflow `51883286154` concluiu com sucesso. `/releases/latest` responde `tag_name=v1.0.3`.
+- Anexos: `CotacaoForja.exe` (134683691 bytes, SHA-256 `05069eb18cabd9adb03f455a283d6e314ba9114ba7ebf4b17f192fc5e25b16be`) e `CotacaoForja.exe.sha256`. O exe baixado tem `ProductVersion` `1.0.3`, hash conferido, manifesto `requireAdministrator` e os dois hashes de cliente no binário.
+
 ### Próximo passo
 
-Esperar a GitHub Release `v1.0.3`, conferir o exe anexado e abrir a cópia `v1.0.2` para a atualização automática. Com o jogo aberto, conferir o nick no cliente que estiver em execução.
+Abrir a cópia `v1.0.2` (ou baixar o exe da `v1.0.3`), aceitar o UAC e conferir o nick com `elementclient_64` ou `elementclient_64_beta`. Cotação de anúncios no cliente normal ainda não foi feita; a janela de resultados precisa estar aberta. Não acionar compras/forja.
 
 ## Estado anterior — cliente `elementclient_64` aberto (25/12/2026)
 
