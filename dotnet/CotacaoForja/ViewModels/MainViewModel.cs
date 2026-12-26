@@ -148,15 +148,19 @@ public sealed class MainViewModel : ViewModelBase, IDisposable
     private readonly IRecipeCatalog _catalog;
     private readonly IMarketClient _marketClient;
     private readonly IAppUpdateChecker _updateChecker;
+    private readonly GitHubAppUpdateInstaller _updateInstaller;
     private readonly QuoteCoordinator _coordinator;
     private readonly WorkspaceState _state = new();
     private readonly DispatcherTimer _statusTimer;
     private CancellationTokenSource? _activeQueryCts;
     private CancellationTokenSource? _updateCheckCts;
+    private CancellationTokenSource? _updateInstallCts;
     private GitHubReleaseInfo? _availableRelease;
     private bool _checkingStatus;
     private bool _refreshingClients;
     private bool _checkingUpdates;
+    private bool _installingUpdate;
+    private bool _autoUpdateAttempted;
     private bool _disposed;
 
     private ClientProcessOption? _selectedClient;
@@ -285,7 +289,33 @@ public sealed class MainViewModel : ViewModelBase, IDisposable
         private set => SetProperty(ref _updateNotesText, value);
     }
 
-    public string UpdateActionText { get; } = "Abrir página da release";
+    private string _updateActionText = "Atualizar agora";
+    public string UpdateActionText
+    {
+        get => _updateActionText;
+        private set => SetProperty(ref _updateActionText, value);
+    }
+
+    private string _updateProgressText = string.Empty;
+    public string UpdateProgressText
+    {
+        get => _updateProgressText;
+        private set => SetProperty(ref _updateProgressText, value);
+    }
+
+    private double _updateProgressValue;
+    public double UpdateProgressValue
+    {
+        get => _updateProgressValue;
+        private set => SetProperty(ref _updateProgressValue, value);
+    }
+
+    private bool _isUpdating;
+    public bool IsUpdating
+    {
+        get => _isUpdating;
+        private set => SetProperty(ref _isUpdating, value);
+    }
 
     public RelayCommand ToggleEquipmentCommand { get; }
     public RelayCommand ActivateEquipmentCommand { get; }
@@ -295,7 +325,7 @@ public sealed class MainViewModel : ViewModelBase, IDisposable
     public RelayCommand CalculateCommand { get; }
     public RelayCommand OpenUpdateDialogCommand { get; }
     public RelayCommand CloseUpdateDialogCommand { get; }
-    public RelayCommand OpenReleasePageCommand { get; }
+    public RelayCommand ApplyUpdateCommand { get; }
 
     public bool IsSearchWindowOpen
     {
@@ -361,11 +391,16 @@ public sealed class MainViewModel : ViewModelBase, IDisposable
         private set => SetProperty(ref _dataNoticeText, value);
     }
 
-    public MainViewModel(IRecipeCatalog catalog, IMarketClient marketClient, IAppUpdateChecker? updateChecker = null)
+    public MainViewModel(
+        IRecipeCatalog catalog,
+        IMarketClient marketClient,
+        IAppUpdateChecker? updateChecker = null,
+        GitHubAppUpdateInstaller? updateInstaller = null)
     {
         _catalog = catalog ?? throw new ArgumentNullException(nameof(catalog));
         _marketClient = marketClient ?? throw new ArgumentNullException(nameof(marketClient));
         _updateChecker = updateChecker ?? new GitHubAppUpdateChecker();
+        _updateInstaller = updateInstaller ?? new GitHubAppUpdateInstaller();
         AppVersionText = _updateChecker.CurrentVersionText;
         _coordinator = new QuoteCoordinator(_catalog, _marketClient, new QuoteCalculator());
         VisibleMaterialRows = CollectionViewSource.GetDefaultView(MaterialRows);
@@ -403,9 +438,11 @@ public sealed class MainViewModel : ViewModelBase, IDisposable
             _ => OpenUpdateDialog(),
             _ => IsUpdateAvailable && _availableRelease is not null);
 
-        CloseUpdateDialogCommand = new RelayCommand(_ => IsUpdateDialogOpen = false);
+        CloseUpdateDialogCommand = new RelayCommand(_ => CloseUpdateDialog());
 
-        OpenReleasePageCommand = new RelayCommand(_ => OpenReleasePage());
+        ApplyUpdateCommand = new RelayCommand(
+            _ => _ = ApplyUpdateAsync(),
+            _ => IsUpdateAvailable && _availableRelease is not null && !_installingUpdate);
 
         foreach (var eq in _catalog.Equipments)
         {
@@ -447,6 +484,8 @@ public sealed class MainViewModel : ViewModelBase, IDisposable
                 return;
 
             ApplyUpdateCheck(result);
+            if (CanAutoInstall(result))
+                await InstallUpdateAsync(automatic: true).ConfigureAwait(true);
         }
         catch
         {
@@ -467,7 +506,9 @@ public sealed class MainViewModel : ViewModelBase, IDisposable
             IsUpdateAvailable = false;
             UpdateBadgeText = string.Empty;
             IsUpdateDialogOpen = false;
+            UpdateProgressText = string.Empty;
             OpenUpdateDialogCommand.RaiseCanExecuteChanged();
+            ApplyUpdateCommand.RaiseCanExecuteChanged();
             return;
         }
 
@@ -478,8 +519,20 @@ public sealed class MainViewModel : ViewModelBase, IDisposable
         UpdateNotesText = string.IsNullOrWhiteSpace(result.Release.Notes)
             ? "Esta versão não inclui notas de alteração."
             : result.Release.Notes;
+        UpdateActionText = CanInstallRelease(result.Release) ? "Atualizar agora" : "Abrir página da release";
         OpenUpdateDialogCommand.RaiseCanExecuteChanged();
+        ApplyUpdateCommand.RaiseCanExecuteChanged();
     }
+
+    private bool CanInstallRelease(GitHubReleaseInfo release) =>
+        release.HasInstallableAsset && _updateInstaller.CanSelfUpdate();
+
+    private bool CanAutoInstall(AppUpdateCheckResult result) =>
+        !_autoUpdateAttempted
+        && !_disposed
+        && result.UpdateAvailable
+        && result.Release is not null
+        && CanInstallRelease(result.Release);
 
     private void OpenUpdateDialog()
     {
@@ -487,6 +540,121 @@ public sealed class MainViewModel : ViewModelBase, IDisposable
             return;
 
         IsUpdateDialogOpen = true;
+    }
+
+    private void CloseUpdateDialog()
+    {
+        if (_installingUpdate)
+        {
+            _updateInstallCts?.Cancel();
+            return;
+        }
+
+        IsUpdateDialogOpen = false;
+        UpdateProgressText = string.Empty;
+        UpdateProgressValue = 0;
+    }
+
+    private async Task ApplyUpdateAsync()
+    {
+        if (_availableRelease is null || _installingUpdate || _disposed)
+            return;
+
+        if (CanInstallRelease(_availableRelease))
+        {
+            await InstallUpdateAsync(automatic: false).ConfigureAwait(true);
+            return;
+        }
+
+        OpenReleasePage();
+    }
+
+    private async Task InstallUpdateAsync(bool automatic)
+    {
+        if (_availableRelease is null || _installingUpdate || _disposed)
+            return;
+
+        var release = _availableRelease;
+        var processPath = Environment.ProcessPath;
+        if (!CanInstallRelease(release) || string.IsNullOrWhiteSpace(processPath))
+        {
+            if (!automatic)
+                OpenReleasePage();
+            return;
+        }
+
+        _autoUpdateAttempted = true;
+        _installingUpdate = true;
+        IsUpdating = true;
+        IsUpdateDialogOpen = true;
+        UpdateProgressValue = 0;
+        UpdateProgressText = $"Baixando {release.DisplayVersion}...";
+        ApplyUpdateCommand.RaiseCanExecuteChanged();
+        _updateInstallCts?.Cancel();
+        _updateInstallCts?.Dispose();
+        _updateInstallCts = new CancellationTokenSource();
+
+        var stagedPath = processPath + ".new";
+        var progress = new Progress<(long BytesRead, long? TotalBytes)>(value =>
+        {
+            if (value.TotalBytes is > 0)
+            {
+                var percent = Math.Clamp(100d * value.BytesRead / value.TotalBytes.Value, 0, 100);
+                UpdateProgressValue = percent;
+                UpdateProgressText = $"Baixando {release.DisplayVersion}... {percent:0}%";
+            }
+            else
+            {
+                UpdateProgressText = $"Baixando {release.DisplayVersion}... {value.BytesRead / (1024d * 1024d):0.0} MB";
+            }
+        });
+
+        try
+        {
+            await _updateInstaller
+                .DownloadAndVerifyAsync(release, stagedPath, progress, _updateInstallCts.Token)
+                .ConfigureAwait(true);
+            if (_disposed)
+                return;
+
+            UpdateProgressText = "Aplicando a nova versão e reiniciando...";
+            UpdateProgressValue = 100;
+            _updateInstaller.ApplyAndRestart(processPath, stagedPath);
+            Application.Current?.Shutdown();
+        }
+        catch (OperationCanceledException)
+        {
+            AppSelfUpdate.TryDelete(stagedPath);
+            if (!_disposed)
+            {
+                UpdateProgressText = "Atualização cancelada.";
+                IsUpdating = false;
+            }
+        }
+        catch (Exception ex)
+        {
+            AppSelfUpdate.TryDelete(stagedPath);
+            if (!_disposed)
+            {
+                UpdateProgressText = string.Empty;
+                IsUpdating = false;
+                if (!automatic)
+                    ShowWarning("Não foi possível atualizar automaticamente:\n" + ex.Message);
+                else
+                    UpdateNotesText = string.IsNullOrWhiteSpace(release.Notes)
+                        ? "A atualização automática falhou. Tente de novo pelo botão Atualizar agora."
+                        : release.Notes + "\n\nA atualização automática falhou. Tente de novo pelo botão Atualizar agora.";
+            }
+        }
+        finally
+        {
+            _installingUpdate = false;
+            if (!_disposed)
+            {
+                IsUpdating = false;
+                ApplyUpdateCommand.RaiseCanExecuteChanged();
+            }
+        }
     }
 
     private void OpenReleasePage()
@@ -870,5 +1038,7 @@ public sealed class MainViewModel : ViewModelBase, IDisposable
         _activeQueryCts?.Dispose();
         _updateCheckCts?.Cancel();
         _updateCheckCts?.Dispose();
+        _updateInstallCts?.Cancel();
+        _updateInstallCts?.Dispose();
     }
 }

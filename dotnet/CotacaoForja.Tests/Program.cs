@@ -62,6 +62,8 @@ internal static class Program
         Run("App version parser accepts tags and rejects prereleases", TestAppVersionParser);
         Run("GitHub latest release parser detects a newer stable tag", TestGitHubReleaseParserNewer);
         Run("GitHub latest release parser ignores current, draft and invalid payloads", TestGitHubReleaseParserIgnored);
+        Run("GitHub latest release parser reads the installable exe asset", TestGitHubReleaseParserInstallableAsset);
+        Run("Self-update helpers parse SHA-256 and gate the published exe", TestAppSelfUpdateHelpers);
 
         Console.WriteLine($"OK: {_passed} testes passaram.");
         return 0;
@@ -578,6 +580,80 @@ internal static class Program
             "URL fora do GitHub cai no endereço padrão da release");
         AssertTrue(!GitHubReleaseParser.IsAllowedReleaseUrl("http://github.com/MarcosEduard0/PerfectWorldConsiguinacao"),
             "HTTP simples é rejeitado");
+    }
+
+    private static void TestGitHubReleaseParserInstallableAsset()
+    {
+        var sampleHash = Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(
+            System.Text.Encoding.UTF8.GetBytes("cotacao-test"))).ToLowerInvariant();
+        var json = $$"""
+            {
+              "tag_name": "v1.2.0",
+              "draft": false,
+              "prerelease": false,
+              "html_url": "https://github.com/MarcosEduard0/PerfectWorldConsiguinacao/releases/tag/v1.2.0",
+              "body": "Atualização automática",
+              "assets": [
+                {
+                  "name": "CotacaoForja.exe",
+                  "size": 134663211,
+                  "digest": "sha256:{{sampleHash}}",
+                  "browser_download_url": "https://github.com/MarcosEduard0/PerfectWorldConsiguinacao/releases/download/v1.2.0/CotacaoForja.exe"
+                },
+                {
+                  "name": "CotacaoForja.exe.sha256",
+                  "size": 83,
+                  "browser_download_url": "https://github.com/MarcosEduard0/PerfectWorldConsiguinacao/releases/download/v1.2.0/CotacaoForja.exe.sha256"
+                }
+              ]
+            }
+            """;
+        var result = GitHubReleaseParser.ParseLatestRelease(json, new Version(1, 0, 1, 0));
+        AssertTrue(result.UpdateAvailable && result.Release is not null, "release com exe deve ser detectada");
+        AssertTrue(result.Release!.HasInstallableAsset, "exe e checksum devem ficar disponíveis para instalação");
+        AssertEqual(sampleHash, result.Release.ExpectedSha256, "digest SHA-256 do exe");
+        AssertEqual(134663211, result.Release.Size, "tamanho do exe");
+        AssertTrue(GitHubReleaseParser.IsAllowedReleaseUrl(result.Release.DownloadUrl), "URL do exe deve ser do GitHub");
+        AssertTrue(GitHubReleaseParser.IsAllowedReleaseUrl(result.Release.ChecksumUrl), "URL do checksum deve ser do GitHub");
+
+        var untrusted = json.Replace(
+            "https://github.com/MarcosEduard0/PerfectWorldConsiguinacao/releases/download",
+            "https://evil.example/download");
+        var untrustedResult = GitHubReleaseParser.ParseLatestRelease(untrusted, new Version(1, 0, 1, 0));
+        AssertTrue(untrustedResult.UpdateAvailable, "tag mais nova continua visível");
+        AssertTrue(!untrustedResult.Release!.HasInstallableAsset, "URL fora do GitHub não libera instalação automática");
+    }
+
+    private static void TestAppSelfUpdateHelpers()
+    {
+        var sampleHash = Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(
+            System.Text.Encoding.UTF8.GetBytes("cotacao-test"))).ToLowerInvariant();
+        AssertEqual(sampleHash, AppSelfUpdate.ParseDigest("sha256:" + sampleHash.ToUpperInvariant()), "digest GitHub");
+        AssertTrue(AppSelfUpdate.ParseDigest("md5:1234") is null, "digest que não é SHA-256 é rejeitado");
+        AssertEqual(sampleHash, AppSelfUpdate.ParseSha256Asset($"{sampleHash}  CotacaoForja.exe\n"), "linha do arquivo sha256");
+        AssertEqual(sampleHash, AppSelfUpdate.ParseSha256Asset($"outro  outro.exe\n{sampleHash} *CotacaoForja.exe\n"),
+            "marcador binário do sha256");
+        AssertTrue(AppSelfUpdate.ParseSha256Asset("nao-e-hash  CotacaoForja.exe") is null, "sha256 inválido é rejeitado");
+
+        var tempDir = Path.Combine(Path.GetTempPath(), $"cotacao-self-update-{Guid.NewGuid():N}");
+        Directory.CreateDirectory(tempDir);
+        try
+        {
+            var exePath = Path.Combine(tempDir, "CotacaoForja.exe");
+            File.WriteAllText(exePath, "cotacao-test");
+            AssertTrue(AppSelfUpdate.CanSelfUpdate(exePath), "exe único permite atualização automática");
+            File.WriteAllText(Path.Combine(tempDir, "CotacaoForja.dll"), "dll");
+            AssertTrue(!AppSelfUpdate.CanSelfUpdate(exePath), "build com DLL ao lado bloqueia a troca do exe");
+            AssertTrue(!AppSelfUpdate.CanSelfUpdate(Path.Combine(tempDir, "dotnet.exe")), "host dotnet não se atualiza");
+            AssertTrue(AppSelfUpdate.VerifyFileSha256(exePath, sampleHash), "hash do arquivo de teste confere");
+            var script = AppSelfUpdate.BuildApplyScript(1234, exePath, exePath + ".new");
+            AssertTrue(script.Contains("$targetPid = 1234"), "script espera o processo atual");
+            AssertTrue(script.Contains("CotacaoForja.exe"), "script troca o exe publicado");
+        }
+        finally
+        {
+            try { Directory.Delete(tempDir, true); } catch { /* limpeza de teste */ }
+        }
     }
 
     private static void TestClientDisplayText()

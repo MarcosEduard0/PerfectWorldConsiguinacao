@@ -39,9 +39,9 @@ internal static class Program
     }
     private sealed class FakeUpdates : IAppUpdateChecker
     {
-        public Version CurrentVersion { get; } = new(1, 0, 1, 0);
-        public string CurrentVersionText => "v1.0.1";
-        public AppUpdateCheckResult Next { get; set; } = AppUpdateCheckResult.None(new Version(1, 0, 1, 0));
+        public Version CurrentVersion { get; } = new(1, 0, 2, 0);
+        public string CurrentVersionText => "v1.0.2";
+        public AppUpdateCheckResult Next { get; set; } = AppUpdateCheckResult.None(new Version(1, 0, 2, 0));
         public Task<AppUpdateCheckResult> CheckAsync(CancellationToken cancellationToken) => Task.FromResult(Next);
     }
     private static void Check(bool condition, string message)
@@ -87,7 +87,7 @@ internal static class Program
         Check(vm.VisibleMaterialRows.Cast<object>().Count() == 4, "Bota mostra só 4 materiais usados");
         Check(vm.MaterialRows.Single(r => r.MaterialId == "anel_crepusculo").Needed == 400, "necessidade inicial correta");
         Check(vm.MaterialRows.All(r => r.UnitPriceText == "—"), "nenhum preço fictício na interface inicial");
-        Check(vm.AppVersionText == "v1.0.1", "tag de versão atual aparece na barra de título");
+        Check(vm.AppVersionText == "v1.0.2", "tag de versão atual aparece na barra de título");
         Check(!vm.IsUpdateAvailable && string.IsNullOrEmpty(vm.UpdateBadgeText), "pill de nova versão permanece oculta sem atualização");
 
         var bitmap = new RenderTargetBitmap((int)window.ActualWidth, (int)window.ActualHeight, 96, 96, PixelFormats.Pbgra32);
@@ -191,6 +191,8 @@ internal static class Program
         window.UpdateLayout();
         Check(vm.IsUpdateDialogOpen && vm.UpdateNotesText.Contains("Notas de teste"),
             "modal da atualização mostra as notas da versão");
+        Check(vm.UpdateActionText == "Abrir página da release",
+            "harness sem exe publicado mantém o fallback da página da release");
         var updateShot = new RenderTargetBitmap((int)window.ActualWidth, (int)window.ActualHeight, 96, 96, PixelFormats.Pbgra32);
         updateShot.Render(window);
         using (var stream = new FileStream(Path.ChangeExtension(output, ".atualizacao.png"), FileMode.CreateNew))

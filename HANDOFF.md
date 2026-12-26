@@ -2,7 +2,97 @@
 
 Atualizado em 25/12/2026. Leia também AGENTS.md e o central.
 
-## Estado atual — publicação v1.0.1 (25/12/2026)
+## Estado atual — publicação v1.0.2 (25/12/2026)
+
+Pedido: commit e publicar a nova versão para testar no notebook.
+
+- Versão: `<Version>` `1.0.2`, tag `v1.0.2`.
+- Entra nesta release: atualização automática do exe único; `requireAdministrator`; seletor `elementclient*` com nick ou PID.
+- Cópias `v1.0.0`/`v1.0.1` ainda precisam baixar este exe uma vez. O pedido de UAC deve ser aceito.
+- Notebook ainda não retestado nesta publicação.
+
+### Validação antes da tag
+
+- **Core:** 28/28 testes passaram.
+- **Interface WPF offline:** 38/38. Captura inspecionada: `evidencias/interface-clara/release-1.0.2.png` (tag `v1.0.2`; fixture offline).
+- **Debug x64:** compilou. `ProductVersion` `1.0.2`.
+- **Publish local:** `dotnet/aplicativo/CotacaoForja.exe` único, 134683691 bytes, `ProductVersion` `1.0.2`. Manifesto extraído: `requireAdministrator`.
+
+### Próximo passo
+
+No notebook, baixar o `CotacaoForja.exe` da release `v1.0.2`, aceitar o UAC, abrir o jogo e conferir nick ou PID. Cotação completa ao vivo segue pendente; não acionar compras/forja.
+
+## Estado anterior — nick versus PID no seletor (25/12/2026)
+
+Pergunta: o Conduíte, como administrador, reconhece o nick e a consignação só mostra o PID.
+
+### Observado agora neste PC
+
+- Cliente aberto: `elementclient_64_beta.exe`, PID 33984, SHA-256 `64aa608360362ec6db58d03fb35c4ef78ced4d61b4c11c5a046d17ba55373558`, **não elevado**.
+- A sessão de diagnóstico também não estava elevada. `OpenProcess(0x1010)` nesse PID funcionou.
+- O `PwMarketClient` atual listou `nick=Coitadinho`, `display=Coitadinho`, `supported=True`, `player=10880`.
+- O exe publicado da GitHub `v1.0.1` (`asInvoker`) também mostrou `Coitadinho` no ComboBox. Sem pesquisa, compra, venda ou forja.
+
+### Causa
+
+A cadeia do nick é a mesma do Conduíte: `B+0x1BECD78 → +0x38 → +0x78`, vtable `B+0x156E440`, ID `host+0x948`, nome `host+0xD48`. Quando a leitura falha, `PwMarketClient.ReadClientOption` engole a exceção e devolve nick nulo; a UI mostra `PID <número>`.
+
+O exe da release `v1.0.1` abre como usuário comum (`asInvoker`). O Conduíte pede `requireAdministrator`. Se o jogo estiver elevado, o Windows bloqueia a leitura a partir de um processo comum: `OpenProcess` falha e o seletor cai no PID. O Conduíte elevado consegue ler o mesmo nick.
+
+Neste instante o jogo não estava elevado, então a consignação leu o nick mesmo sem admin. Isso não contradiz a falha quando o cliente está em nível alto.
+
+A cópia local `dotnet/aplicativo/CotacaoForja.exe` já pede administrador, mas a release publicada ainda é `asInvoker`. Notebook não retestado nesta pergunta.
+
+### Próximo passo
+
+Publicar a versão com `requireAdministrator` quando o usuário pedir. Abrir essa cópia, aceitar o UAC e conferir o nick com o mesmo cliente que o Conduíte já reconhece.
+
+## Estado anterior — abrir como administrador (25/12/2026)
+
+Pedido: o programa deve solicitar, por padrão, que seja aberto como administrador.
+
+- `dotnet/CotacaoForja/app.manifest` pede `requireAdministrator`, no mesmo padrão de `../Perfect World Conduite/dotnet/src/app.manifest` e do Astrolábio. O `.csproj` aponta `ApplicationManifest` para esse arquivo.
+- Debug x64 e o exe único publicado passam a disparar o UAC ao abrir. Sem aceitar a elevação, o programa não inicia.
+- Motivo prático: a leitura do cliente usa `OpenProcess`/`ReadProcessMemory`; o jogo costuma exigir o mesmo nível de integridade.
+- O harness `ferramentas/VerificarInterface` continua sem esse manifesto, para as verificações offline.
+- A atualização automática reabre o exe pelo script PowerShell; o novo arquivo também pede administrador.
+- Versão no `.csproj` continua `1.0.1`. Esta etapa não publicou tag nova e não fez commit.
+
+### Validação desta etapa
+
+- Manifesto extraído com `mt.exe` do Debug x64 e de `dotnet/aplicativo/CotacaoForja.exe`: ambos `requestedExecutionLevel level="requireAdministrator"`. O exe do Conduíte publicado tem o mesmo nível.
+- **Debug x64** e **publish** do exe único concluíram. Publish gerou só `CotacaoForja.exe` (134683691 bytes).
+- **Core:** 28/28. **Interface WPF offline:** 38/38. Captura inspecionada: `evidencias/interface-clara/administrador.png` (layout igual; harness sem UAC).
+- O executável não foi aberto nesta sessão: `requireAdministrator` dispara UAC, e a confirmação não foi solicitada daqui. Sem pesquisa, compra, venda ou forja.
+
+### Próximo passo
+
+Abrir `dotnet/aplicativo/CotacaoForja.exe`, aceitar o UAC e conferir a leitura do cliente. Publicar versão nova só quando o usuário pedir, para as cópias em uso receberem o manifesto e o atualizador.
+
+## Estado anterior — atualização automática do exe (25/12/2026)
+
+Pedido: o programa deve atualizar sozinho, sem a pessoa ir ao site baixar o exe.
+
+- O executável único, ao abrir, consulta `/releases/latest`. Se a tag estável for mais nova, baixa `CotacaoForja.exe`, confere SHA-256 (digest da API ou `CotacaoForja.exe.sha256`), grava `CotacaoForja.exe.new`, fecha, troca o arquivo e reabre.
+- Referência: `../Perfect World Conduite/dotnet/src/Updater.cs` e o fluxo de `MainForm.CheckForUpdatesAsync`, adaptados para o WPF. URLs fora de `github.com`/`githubusercontent.com` não são baixadas.
+- Debug com `CotacaoForja.dll` ao lado não se substitui. Nesse caso a pill continua e o botão abre a página da release.
+- **Limite importante:** as cópias já distribuídas `v1.0.0` e `v1.0.1` não têm este código. Elas ainda só mostram a pill e abrem o site. A pessoa precisa instalar uma vez o exe que contém o atualizador; as versões seguintes passam a se trocar sozinhas.
+- Versão no `.csproj` ainda é `1.0.1`. Esta etapa não publicou tag nova e não fez commit.
+- Troca real de uma cópia em uso ainda não ocorreu: a release atual `v1.0.1` não contém o atualizador, e uma versão mais nova ainda não foi publicada.
+
+### Validação desta etapa
+
+- **Core:** 28/28 testes passaram, incluindo parser do exe/checksum e o bloqueio do Debug com DLL ao lado.
+- **Interface WPF offline:** 38/38. Capturas inspecionadas: `evidencias/interface-clara/autoatualizacao.png` (layout igual, `v1.0.1`) e `autoatualizacao.atualizacao.png` (pill + modal; o harness não é o exe publicado, então o botão permanece **Abrir página da release**).
+- **Debug x64:** compilou. Há `CotacaoForja.dll` ao lado do exe, então essa saída não se autoatualiza.
+- **Publish local:** `dotnet/aplicativo/CotacaoForja.exe` único, 134683691 bytes, `ProductVersion` `1.0.1`, sem DLL ao lado. A troca automática só pode ser observada depois de publicar uma versão mais nova e abrir uma cópia que já tenha o atualizador.
+- Sem pesquisa, compra, venda ou forja.
+
+### Próximo passo
+
+Publicar `v1.0.2` quando o usuário pedir. Quem estiver em `v1.0.0`/`v1.0.1` ainda precisa baixar esse exe uma vez. A partir daí, versões seguintes se substituem sozinhas. Cotação completa ao vivo segue pendente; não acionar compras/forja.
+
+## Estado anterior — publicação v1.0.1 (25/12/2026)
 
 Pedido: commit, push e publicar a nova versão para o programa atualizar.
 
@@ -90,14 +180,14 @@ dotnet publish dotnet/CotacaoForja/CotacaoForja.csproj -c Release -p:Platform=x6
 ### Publicar uma versão nova
 
 1. Concluir as alterações do app.
-2. Aumentar `<Version>` em `dotnet/CotacaoForja/CotacaoForja.csproj` (hoje `1.0.1`; próxima, por exemplo, `1.0.2`). A tag precisa ser maior que a versão que as pessoas já usam.
+2. Aumentar `<Version>` em `dotnet/CotacaoForja/CotacaoForja.csproj` (hoje `1.0.2`; próxima, por exemplo, `1.0.3`). A tag precisa ser maior que a versão que as pessoas já usam.
 3. Testar: testes Core, harness WPF se a interface mudou, build Debug x64 e `dotnet publish` conferindo um único exe.
 4. Commit e `git push origin master`.
-5. Criar a tag alinhada: `git tag -a v1.0.2 -m "Cotação de Forja v1.0.2"` e `git push origin v1.0.2`.
+5. Criar a tag alinhada: `git tag -a v1.0.3 -m "Cotação de Forja v1.0.3"` e `git push origin v1.0.3`.
 6. O workflow publica o exe e cria a GitHub Release. Conferir `https://github.com/MarcosEduard0/PerfectWorldConsiguinacao/releases/latest` e o anexo `CotacaoForja.exe`.
-7. Quem estiver numa versão antiga verá a pill ao abrir o app e poderá baixar o exe na página da release.
+7. A partir da versão com atualizador, o exe único baixa e se substitui sozinho. Cópias anteriores a esse código ainda mostram a pill e abrem a página da release.
 
-Para publicar a próxima versão, use a skill global `$publicar-versao`. O app continua só abrindo a página da versão; não há substituição automática do executável. Cotação completa ao vivo segue pendente; não acionar compras/forja.
+Para publicar a próxima versão, use a skill global `$publicar-versao`. Depois desta etapa, o exe único baixa e se substitui sozinho; cópias anteriores ao atualizador ainda precisam baixar o arquivo uma vez. Cotação completa ao vivo segue pendente; não acionar compras/forja.
 
 ## Estado anterior — versão e atualização via GitHub Releases (25/12/2026)
 

@@ -21,9 +21,10 @@ Scripts de investigação em `ferramentas/`; capturas e resultados delimitados e
 ## Aplicação .NET e receitas
 
 - Interface atual: tema claro `Themes/LightTheme.xaml`, painel lateral e tabela consolidada. `CategoryState.SharedOwned` guarda inventário por material/categoria; `SharedInventory.Allocate` distribui uma única vez entre peças. Editar seleção/estoque invalida cotação e não dispara consulta. Preço unitário é média ponderada do custo efetivamente cotado, incluindo conversões. Detalhes atuais no início do [HANDOFF.md](HANDOFF.md).
-- Validação: 26 testes Core e 37 verificações WPF offline em `ferramentas/VerificarInterface` (FakeMarket/FakeUpdates, sem jogo). Não confundir screenshots/valores de fixture com cotação real.
-- Versão atual: `<Version>` em `CotacaoForja.csproj`. A barra de título mostra `vX.X.X` e, se houver release estável mais nova em `MarcosEduard0/PerfectWorldConsiguinacao`, a pill de atualização. Falhas da API ficam silenciosas.
+- Validação: 28 testes Core e 38 verificações WPF offline em `ferramentas/VerificarInterface` (FakeMarket/FakeUpdates, sem jogo). Não confundir screenshots/valores de fixture com cotação real.
+- Versão atual: `<Version>` em `CotacaoForja.csproj`. A barra de título mostra `vX.X.X`. No executável único, uma release estável mais nova em `MarcosEduard0/PerfectWorldConsiguinacao` é baixada, conferida por SHA-256, substitui o exe e o programa reabre. O Debug não se autoatualiza. Falhas da API na consulta inicial ficam silenciosas.
 - Seletor de processo: liste `elementclient*`, mostre o nick quando o perfil beta ler o nome e use `PID <número>` se o nick falhar. Procedimento compartilhado em `engenharia-software-pw/references/selecao-cliente.md`. Não aplicar a cadeia de nick a outra build sem revalidar o hash.
+- Elevação: `dotnet/CotacaoForja/app.manifest` usa `requireAdministrator`, como o Conduíte. Debug e o exe publicado pedem UAC ao abrir. O harness WPF não usa esse manifesto.
 
 - Solução `dotnet/CotacaoForja.sln`, WPF/.NET 9 x64, com Core, GameClient, UI e testes offline.
 - Receita fonte: `dotnet/CotacaoForja/Data/receitas.json`. No Debug e no build comum, o app carrega `Data/receitas.json` ao lado do executável uma única vez na inicialização. No exe publicado, a mesma receita vai embutida. Atualizar a fonte exige compilar/publicar e reabrir a aplicação.

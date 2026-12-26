@@ -10,7 +10,8 @@
     <LangVersion>latest</LangVersion>
     <AssemblyName>CotacaoForja</AssemblyName>
     <ApplicationIcon>..\consiguinacao.ico</ApplicationIcon>
-    <Version>1.0.1</Version>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <Version>1.0.2</Version>
     <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)' == 'Release'">
