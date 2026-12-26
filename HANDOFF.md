@@ -10,6 +10,14 @@ Pedido: commit, push e publicar a nova versão para o programa atualizar.
 - Entra nesta release: exe único autocontido; seletor `elementclient*` com nick ou `PID <número>`; pastas de saída limpas.
 - Atualização no app: ao abrir uma cópia `1.0.0`, a pill deve aparecer se `/releases/latest` for `v1.0.1`. O clique abre a página da release para baixar o exe. Não há substituição automática do executável.
 - Notebook ainda não retestado.
+- Commit local desta entrega: `ef53105`. Tag `v1.0.1` ainda não enviada nesta anotação; conferir a release depois do workflow.
+
+### Validação antes da tag
+
+- **Core:** 26/26 testes passaram.
+- **Interface WPF offline:** 37/37. Captura inspecionada: `evidencias/interface-clara/release-1.0.1.png` (tag `v1.0.1`; fixture offline).
+- **Debug x64:** compilou. `ProductVersion` do Debug: `1.0.1`.
+- **Publish local:** `dotnet/aplicativo/CotacaoForja.exe` único, 134663211 bytes. Restos de Release intermediário foram apagados depois do publish.
 
 ## Estado anterior — conhecimento de nick/PID compartilhado (25/12/2026)
 
@@ -75,10 +83,10 @@ dotnet publish dotnet/CotacaoForja/CotacaoForja.csproj -c Release -p:Platform=x6
 ### Publicar uma versão nova
 
 1. Concluir as alterações do app.
-2. Aumentar `<Version>` em `dotnet/CotacaoForja/CotacaoForja.csproj` (hoje `1.0.0`; próxima, por exemplo, `1.0.1`). A tag precisa ser maior que a versão que as pessoas já usam.
+2. Aumentar `<Version>` em `dotnet/CotacaoForja/CotacaoForja.csproj` (hoje `1.0.1`; próxima, por exemplo, `1.0.2`). A tag precisa ser maior que a versão que as pessoas já usam.
 3. Testar: testes Core, harness WPF se a interface mudou, build Debug x64 e `dotnet publish` conferindo um único exe.
 4. Commit e `git push origin master`.
-5. Criar a tag alinhada: `git tag -a v1.0.1 -m "Cotação de Forja v1.0.1"` e `git push origin v1.0.1`.
+5. Criar a tag alinhada: `git tag -a v1.0.2 -m "Cotação de Forja v1.0.2"` e `git push origin v1.0.2`.
 6. O workflow publica o exe e cria a GitHub Release. Conferir `https://github.com/MarcosEduard0/PerfectWorldConsiguinacao/releases/latest` e o anexo `CotacaoForja.exe`.
 7. Quem estiver numa versão antiga verá a pill ao abrir o app e poderá baixar o exe na página da release.
 
