@@ -161,6 +161,51 @@ public sealed class ProcessMemoryReader : IDisposable
         throw new InvalidDataException("Texto sem terminador dentro do limite.");
     }
 
+    // Nome opcional no perfil beta já usado por este projeto e pelo Conduite.
+    // Falha de leitura não impede listar o processo; o seletor cai para o PID.
+    public string? TryReadCharacterName()
+    {
+        try
+        {
+            ulong Host() => ReadU64(ReadU64(ReadU64(BaseAddress + BetaBuildProfile.GamePtrRva) + BetaBuildProfile.GameToRunOffset) + BetaBuildProfile.RunToHostOffset);
+
+            var host = Host();
+            if (ReadU64(host) != BaseAddress + BetaBuildProfile.HostVTableRva)
+                return null;
+
+            var playerId = ReadU32(host + BetaBuildProfile.HostPlayerIdOffset);
+            if (playerId == 0)
+                return null;
+
+            var pointer = ReadU64(host + BetaBuildProfile.HostNamePtrOffset);
+            if (pointer == 0)
+                return null;
+
+            var bytes = new List<byte>(128);
+            for (var i = 0; i < 64; i++)
+            {
+                var unit = ReadBytes(pointer + (ulong)i * 2, 2);
+                bytes.Add(unit[0]);
+                bytes.Add(unit[1]);
+                if (unit[0] == 0 && unit[1] == 0)
+                    break;
+            }
+
+            if (Host() != host ||
+                ReadU32(host + BetaBuildProfile.HostPlayerIdOffset) != playerId ||
+                ReadU64(host + BetaBuildProfile.HostNamePtrOffset) != pointer)
+            {
+                return null;
+            }
+
+            return CharacterNames.Decode(bytes.ToArray());
+        }
+        catch (Exception ex) when (ex is InvalidOperationException or Win32Exception or ArgumentOutOfRangeException or InvalidDataException)
+        {
+            return null;
+        }
+    }
+
     public ClientIdentity ReadIdentity()
     {
         var game = ReadU64(BaseAddress + BetaBuildProfile.GamePtrRva);
@@ -171,8 +216,7 @@ public sealed class ProcessMemoryReader : IDisposable
         if (ReadU64(host) != BaseAddress + BetaBuildProfile.HostVTableRva || playerId == 0)
             throw new InvalidOperationException("Tipo ou identidade do personagem não confirmados.");
 
-        var namePtr = ReadU64(host + BetaBuildProfile.HostNamePtrOffset);
-        var characterName = namePtr != 0 ? ReadString(namePtr, wide: true, maxChars: 64) : string.Empty;
+        var characterName = TryReadCharacterName() ?? string.Empty;
         var uiState = ReadU64(run + BetaBuildProfile.RunToUiStateOffset);
         var ui = ReadU64(uiState + BetaBuildProfile.UiStateToUiOffset);
 

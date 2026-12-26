@@ -10,13 +10,61 @@ permissions:
 
 jobs:
   release:
-    runs-on: ubuntu-latest
+    runs-on: windows-latest
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+
+      - name: Setup .NET 9
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '9.0.x'
+
+      - name: Validar versão da tag
+        shell: pwsh
+        run: |
+          $tag = '${{ github.ref_name }}'
+          if ($tag -notmatch '^v(\d+)\.(\d+)\.(\d+)(\.\d+)?$') {
+            throw "Tag invalida '$tag'. Use o formato vX.Y.Z (ex.: v1.0.1)."
+          }
+          $version = $tag.Substring(1)
+          [xml]$csproj = Get-Content 'dotnet/CotacaoForja/CotacaoForja.csproj'
+          $csprojVersion = $csproj.Project.PropertyGroup.Version | Where-Object { $_ } | Select-Object -First 1
+          if ($csprojVersion -ne $version) {
+            throw "Versao no .csproj ($csprojVersion) difere da tag ($version)."
+          }
+
+      - name: Publicar executável único
+        shell: pwsh
+        run: dotnet publish dotnet/CotacaoForja/CotacaoForja.csproj -c Release -p:Platform=x64 -o release_out
+
+      - name: Conferir arquivo único
+        shell: pwsh
+        run: |
+          $files = @(Get-ChildItem -LiteralPath 'release_out' -File)
+          $names = $files.Name
+          if ($names -notcontains 'CotacaoForja.exe') {
+            throw "Executavel nao encontrado em release_out."
+          }
+          $extra = $files | Where-Object { $_.Name -ne 'CotacaoForja.exe' }
+          if ($extra) {
+            throw ("Publish gerou arquivos extras: " + (($extra.Name) -join ', '))
+          }
+
+      - name: Gerar SHA-256
+        shell: pwsh
+        run: |
+          $exe = Join-Path $PWD 'release_out/CotacaoForja.exe'
+          $hash = (Get-FileHash -LiteralPath $exe -Algorithm SHA256).Hash.ToLowerInvariant()
+          $outFile = Join-Path $PWD 'release_out/CotacaoForja.exe.sha256'
+          [System.IO.File]::WriteAllText($outFile, "$hash  CotacaoForja.exe`n", (New-Object System.Text.UTF8Encoding($false)))
+          Write-Host "SHA-256: $hash"
 
       - name: Criar GitHub Release
         uses: softprops/action-gh-release@v2
         with:
           generate_release_notes: true
-          fail_on_unmatched_files: false
+          fail_on_unmatched_files: true
+          files: |
+            release_out/CotacaoForja.exe
+            release_out/CotacaoForja.exe.sha256

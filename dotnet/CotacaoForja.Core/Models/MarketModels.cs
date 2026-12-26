@@ -40,6 +40,15 @@ public sealed record ClientProcessOption(
     bool IsBuildSupported,
     bool IsSearchWindowOpen)
 {
-    public string DisplayText =>
-        !string.IsNullOrWhiteSpace(CharacterName) ? CharacterName.Trim() : $"PID {ProcessId}";
+    public string DisplayText
+    {
+        get
+        {
+            if (!string.IsNullOrWhiteSpace(CharacterName))
+                return CharacterName.Trim();
+            return ProcessId > 0 ? $"PID {ProcessId}" : "Cliente";
+        }
+    }
+
+    public override string ToString() => DisplayText;
 }

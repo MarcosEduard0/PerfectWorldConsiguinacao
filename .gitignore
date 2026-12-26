@@ -2,6 +2,7 @@ __pycache__/
 *.pyc
 bin/
 obj/
+dotnet/aplicativo/
 investigacao/ghidra/*.rep/
 investigacao/ghidra/*.gpr
 investigacao/ghidra/cache/

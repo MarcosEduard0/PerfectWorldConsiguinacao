@@ -39,9 +39,9 @@ internal static class Program
     }
     private sealed class FakeUpdates : IAppUpdateChecker
     {
-        public Version CurrentVersion { get; } = new(1, 0, 0, 0);
-        public string CurrentVersionText => "v1.0.0";
-        public AppUpdateCheckResult Next { get; set; } = AppUpdateCheckResult.None(new Version(1, 0, 0, 0));
+        public Version CurrentVersion { get; } = new(1, 0, 1, 0);
+        public string CurrentVersionText => "v1.0.1";
+        public AppUpdateCheckResult Next { get; set; } = AppUpdateCheckResult.None(new Version(1, 0, 1, 0));
         public Task<AppUpdateCheckResult> CheckAsync(CancellationToken cancellationToken) => Task.FromResult(Next);
     }
     private static void Check(bool condition, string message)
@@ -64,6 +64,12 @@ internal static class Program
         var app = new CotacaoForja.App { ShutdownMode = ShutdownMode.OnExplicitShutdown };
         app.InitializeComponent();
         var catalog = JsonRecipeCatalog.LoadFromFile(args[0]);
+        var embedded = CotacaoForja.Services.RecipeCatalogLoader.LoadEmbedded();
+        Check(embedded.GetCategory("milenar").IsDataConfirmed && embedded.GetCategory("milenar").MaterialIds.Count == 10,
+            "receita embutida carrega Milenar confirmada");
+        var startup = CotacaoForja.Services.RecipeCatalogLoader.LoadForStartup();
+        Check(startup.Equipments.Count == catalog.Equipments.Count && startup.Categories.Count == catalog.Categories.Count,
+            "inicialização carrega o catálogo pelo arquivo ao lado do executável ou pela receita embutida");
         var fake = new FakeMarket();
         var updates = new FakeUpdates();
         using var vm = new MainViewModel(catalog, fake, updates);
@@ -81,7 +87,7 @@ internal static class Program
         Check(vm.VisibleMaterialRows.Cast<object>().Count() == 4, "Bota mostra só 4 materiais usados");
         Check(vm.MaterialRows.Single(r => r.MaterialId == "anel_crepusculo").Needed == 400, "necessidade inicial correta");
         Check(vm.MaterialRows.All(r => r.UnitPriceText == "—"), "nenhum preço fictício na interface inicial");
-        Check(vm.AppVersionText == "v1.0.0", "tag de versão atual aparece na barra de título");
+        Check(vm.AppVersionText == "v1.0.1", "tag de versão atual aparece na barra de título");
         Check(!vm.IsUpdateAvailable && string.IsNullOrEmpty(vm.UpdateBadgeText), "pill de nova versão permanece oculta sem atualização");
 
         var bitmap = new RenderTargetBitmap((int)window.ActualWidth, (int)window.ActualHeight, 96, 96, PixelFormats.Pbgra32);

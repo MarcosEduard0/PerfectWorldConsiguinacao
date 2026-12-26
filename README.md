@@ -8,7 +8,7 @@ A interface clara apresenta uma lista consolidada de compras: selecione as peça
 
 ## Abrir o aplicativo .NET
 
-Executável Debug x64: [CotacaoForja.exe](dotnet/CotacaoForja/bin/x64/Debug/net9.0-windows/CotacaoForja.exe). Requer .NET Desktop Runtime 9 x64. A receita Milenar está preenchida; Sagrado ainda aguarda confirmação.
+Executável Debug x64: [CotacaoForja.exe](dotnet/CotacaoForja/bin/x64/Debug/net9.0-windows/CotacaoForja.exe). Essa compilação de desenvolvimento requer .NET Desktop Runtime 9 x64. A receita Milenar está preenchida; Sagrado ainda aguarda confirmação.
 
 Na raiz do projeto, para atualizar a compilação usada acima:
 
@@ -16,9 +16,17 @@ Na raiz do projeto, para atualizar a compilação usada acima:
 dotnet build dotnet/CotacaoForja/CotacaoForja.csproj -c Debug -p:Platform=x64
 ```
 
-O app lê `Data/receitas.json` ao lado do executável ao iniciar. Ao alterar a receita fonte em `dotnet/CotacaoForja/Data/receitas.json`, compile e reabra o aplicativo. Debug, Debug x64 e Release x64 possuem cópias independentes. A imagem com quatro materiais zerados correspondia à cópia antiga de Debug x64; essa saída foi atualizada e conferida visualmente em 24/12/2026.
+Para gerar o executável único de distribuição, autocontido e sem instalar o runtime:
 
-A versão atual aparece na barra de título, ao lado do estado da pesquisa. Ao abrir, o programa consulta a última release em `https://github.com/MarcosEduard0/PerfectWorldConsiguinacao/releases/latest`. Se houver uma tag estável mais nova, surge a pill **Nova versão disponível**; o clique mostra as notas e abre a página da release. Sem rede, sem release publicada ou com limite da API, a interface permanece só com a versão atual. Para publicar uma versão nova: atualize `<Version>` em `dotnet/CotacaoForja/CotacaoForja.csproj`, envie o commit e a tag `vX.Y.Z`; o workflow cria a GitHub Release.
+```powershell
+dotnet publish dotnet/CotacaoForja/CotacaoForja.csproj -c Release -p:Platform=x64 -o dotnet/aplicativo
+```
+
+Envie só `dotnet/aplicativo/CotacaoForja.exe` (cerca de 128 MB). Não precisa de DLLs nem de `receitas.json` ao lado. O Windows x64 continua necessário.
+
+No Debug, o app lê `Data/receitas.json` ao lado do executável ao iniciar. No exe publicado, a receita vai embutida. Ao alterar a receita fonte em `dotnet/CotacaoForja/Data/receitas.json`, compile ou publique de novo e reabra o aplicativo. Para usar o programa, abra `dotnet/aplicativo/CotacaoForja.exe`. O Debug de desenvolvimento fica em `dotnet/CotacaoForja/bin/x64/Debug/net9.0-windows/`. As pastas `bin/Debug` sem `x64` e `bin/x64/Release/.../win-x64` são restos de compilação e podem ser apagadas. A imagem com quatro materiais zerados correspondia à cópia antiga de Debug x64; essa saída foi atualizada e conferida visualmente em 24/12/2026.
+
+A versão atual aparece na barra de título, ao lado do estado da pesquisa. Ao abrir, o programa consulta a última release em `https://github.com/MarcosEduard0/PerfectWorldConsiguinacao/releases/latest`. Se houver uma tag estável mais nova, surge a pill **Nova versão disponível**; o clique mostra as notas e abre a página da release, de onde se baixa `CotacaoForja.exe`. Sem rede, sem release publicada ou com limite da API, a interface permanece só com a versão atual. Para publicar uma versão nova: atualize `<Version>` em `dotnet/CotacaoForja/CotacaoForja.csproj`, envie o commit e a tag `vX.Y.Z`; o workflow publica o exe único e cria a GitHub Release.
 
 O aplicativo agora percorre as páginas da pesquisa, incluindo resultados mistos. Para Roda do Destino, compara a compra pronta com a conversão de **10 fragmentos por Roda**, podendo combinar fontes conforme preços e estoque. A linha da receita continua em Rodas; a composição usada aparece no tooltip da estimativa. No teste real, leu 2 páginas e 33 anúncios. Os materiais para 10 Rodas saíram por 298 milhões em fragmentos, contra 427 milhões nas prontas, nos preços daquele instante. Detalhes no [resultado da paginação](RESULTADO_PAGINACAO.md).
 

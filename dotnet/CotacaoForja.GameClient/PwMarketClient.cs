@@ -32,7 +32,7 @@ public sealed class PwMarketClient : IMarketClient
         {
             cancellationToken.ThrowIfCancellationRequested();
 
-            var processes = Process.GetProcessesByName(BetaBuildProfile.ProcessName);
+            var processes = ClientProcessDiscovery.GetCandidateProcesses();
             var options = new List<ClientProcessOption>(processes.Length);
 
             try
@@ -40,47 +40,7 @@ public sealed class PwMarketClient : IMarketClient
                 foreach (var proc in processes.OrderBy(p => p.Id))
                 {
                     cancellationToken.ThrowIfCancellationRequested();
-                    try
-                    {
-                        using var reader = new ProcessMemoryReader(proc.Id);
-                        var created = reader.CreationFileTime;
-                        try
-                        {
-                            var identity = reader.ReadIdentity();
-                            var (dialog, _) = _reader.TryFindOpenConsignmentDialog(reader, identity);
-                            var nick = string.IsNullOrWhiteSpace(identity.CharacterName)
-                                ? null
-                                : identity.CharacterName.Trim();
-
-                            options.Add(new ClientProcessOption(
-                                proc.Id,
-                                created,
-                                nick,
-                                identity.PlayerId,
-                                true,
-                                dialog != 0));
-                        }
-                        catch
-                        {
-                            options.Add(new ClientProcessOption(
-                                proc.Id,
-                                created,
-                                null,
-                                0,
-                                true,
-                                false));
-                        }
-                    }
-                    catch
-                    {
-                        options.Add(new ClientProcessOption(
-                            proc.Id,
-                            TryGetProcessCreationFileTime(proc),
-                            null,
-                            0,
-                            false,
-                            false));
-                    }
+                    options.Add(ReadClientOption(proc));
                 }
             }
             finally
@@ -112,7 +72,7 @@ public sealed class PwMarketClient : IMarketClient
                 return CheckSingleProcess(selectedPid.Value, selectedCreated);
             }
 
-            var processes = Process.GetProcessesByName(BetaBuildProfile.ProcessName);
+            var processes = ClientProcessDiscovery.GetCandidateProcesses();
             if (processes.Length == 0)
             {
                 return SearchWindowStatus.Closed("Pesquisa de itens fechada");
@@ -183,7 +143,7 @@ public sealed class PwMarketClient : IMarketClient
                     cancellationToken).ConfigureAwait(false);
             }
 
-            var processes = Process.GetProcessesByName(BetaBuildProfile.ProcessName);
+            var processes = ClientProcessDiscovery.GetCandidateProcesses();
             if (processes.Length == 0)
                 throw new InvalidOperationException("Cliente do jogo não encontrado em execução.");
 
@@ -223,6 +183,52 @@ public sealed class PwMarketClient : IMarketClient
                     proc.Dispose();
             }
         }, cancellationToken);
+    }
+
+    private ClientProcessOption ReadClientOption(Process proc)
+    {
+        var created = TryGetProcessCreationFileTime(proc);
+        try
+        {
+            using var reader = new ProcessMemoryReader(proc.Id);
+            created = reader.CreationFileTime;
+            var nick = reader.TryReadCharacterName();
+            uint playerId = 0;
+            var shopOpen = false;
+
+            try
+            {
+                var identity = reader.ReadIdentity();
+                playerId = identity.PlayerId;
+                if (string.IsNullOrWhiteSpace(nick) && !string.IsNullOrWhiteSpace(identity.CharacterName))
+                    nick = identity.CharacterName.Trim();
+
+                var (dialog, _) = _reader.TryFindOpenConsignmentDialog(reader, identity);
+                shopOpen = dialog != 0;
+            }
+            catch
+            {
+                // Login, troca de personagem ou UI ainda incompleta: manter nick/PID.
+            }
+
+            return new ClientProcessOption(
+                proc.Id,
+                created,
+                nick,
+                playerId,
+                true,
+                shopOpen);
+        }
+        catch
+        {
+            return new ClientProcessOption(
+                proc.Id,
+                created,
+                null,
+                0,
+                false,
+                false);
+        }
     }
 
     private SearchWindowStatus CheckSingleProcess(int processId, ulong? expectedCreationFileTime)

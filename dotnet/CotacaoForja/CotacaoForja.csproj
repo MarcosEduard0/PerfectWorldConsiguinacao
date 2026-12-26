@@ -10,18 +10,28 @@
     <LangVersion>latest</LangVersion>
     <AssemblyName>CotacaoForja</AssemblyName>
     <ApplicationIcon>..\consiguinacao.ico</ApplicationIcon>
-    <Version>1.0.0</Version>
+    <Version>1.0.1</Version>
     <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)' == 'Release'">
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <SelfContained>true</SelfContained>
+    <PublishSingleFile>true</PublishSingleFile>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+    <DebugType>embedded</DebugType>
   </PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="..\CotacaoForja.Core\CotacaoForja.Core.csproj" />
     <ProjectReference Include="..\CotacaoForja.GameClient\CotacaoForja.GameClient.csproj" />
   </ItemGroup>
   <ItemGroup>
+    <InternalsVisibleTo Include="VerificarInterface" />
     <Resource Include="..\consiguinacao.ico" Link="consiguinacao.ico" />
     <Resource Include="Assets\Items\*.png" />
     <Content Include="Data\receitas.json">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <CopyToPublishDirectory>Never</CopyToPublishDirectory>
     </Content>
+    <EmbeddedResource Include="Data\receitas.json" LogicalName="CotacaoForja.Data.receitas.json" />
   </ItemGroup>
 </Project>

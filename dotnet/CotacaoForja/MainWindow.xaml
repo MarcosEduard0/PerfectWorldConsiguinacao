@@ -84,11 +84,17 @@
                                           Grid.Column="0"
                                           ItemsSource="{Binding Clients}"
                                           SelectedItem="{Binding SelectedClient, Mode=TwoWay}"
-                                          DisplayMemberPath="DisplayText"
                                           DropDownOpened="OnClientDropDownOpened"
                                           Height="32"
                                           VerticalAlignment="Center"
                                           ToolTip="Selecionar conta online vinculada">
+                                    <ComboBox.ItemTemplate>
+                                        <DataTemplate>
+                                            <TextBlock Text="{Binding DisplayText}"
+                                                       TextTrimming="CharacterEllipsis"
+                                                       VerticalAlignment="Center"/>
+                                        </DataTemplate>
+                                    </ComboBox.ItemTemplate>
                                     <ComboBox.Style>
                                         <Style TargetType="ComboBox" BasedOn="{StaticResource {x:Type ComboBox}}">
                                             <Style.Triggers>

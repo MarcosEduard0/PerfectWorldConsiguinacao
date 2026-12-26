@@ -1,6 +1,4 @@
-using System.IO;
 using System.Windows;
-using CotacaoForja.Core.Catalog;
 using CotacaoForja.GameClient;
 using CotacaoForja.Services;
 using CotacaoForja.ViewModels;
@@ -17,8 +15,7 @@ public partial class App : Application
 
         try
         {
-            var recipesPath = Path.Combine(AppContext.BaseDirectory, "Data", "receitas.json");
-            var catalog = JsonRecipeCatalog.LoadFromFile(recipesPath);
+            var catalog = RecipeCatalogLoader.LoadForStartup();
             var marketClient = new PwMarketClient();
             _viewModel = new MainViewModel(catalog, marketClient, new GitHubAppUpdateChecker());
 

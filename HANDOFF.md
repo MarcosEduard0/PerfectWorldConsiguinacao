@@ -2,7 +2,89 @@
 
 Atualizado em 25/12/2026. Leia também AGENTS.md e o central.
 
-## Estado atual — versão e atualização via GitHub Releases (25/12/2026)
+## Estado atual — publicação v1.0.1 (25/12/2026)
+
+Pedido: commit, push e publicar a nova versão para o programa atualizar.
+
+- Versão: `<Version>` `1.0.1`, tag `v1.0.1`.
+- Entra nesta release: exe único autocontido; seletor `elementclient*` com nick ou `PID <número>`; pastas de saída limpas.
+- Atualização no app: ao abrir uma cópia `1.0.0`, a pill deve aparecer se `/releases/latest` for `v1.0.1`. O clique abre a página da release para baixar o exe. Não há substituição automática do executável.
+- Notebook ainda não retestado.
+
+## Estado anterior — conhecimento de nick/PID compartilhado (25/12/2026)
+
+Pedido da etapa: registrar o procedimento de seleção do cliente para projetos novos obterem nick/PID da mesma forma. A skill `engenharia-software-pw` agora aponta para `references/selecao-cliente.md`. O catálogo central e o README do workspace também apontam para ela. Offsets continuam locais à build validada.
+
+## Estado anterior — seletor de processo com nick ou PID (25/12/2026)
+
+Pedido atual: revisar o dropdown de processo. No PC o personagem aparecia; no notebook não aparecia nem o nick nem o PID. Sem nick, o seletor deve mostrar `PID <número>`. Referência: lista do Conduíte e leitura delimitada do nick.
+
+- Causa observada no código: a lista procurava só o processo `elementclient_64_beta`. No mesmo diretório do jogo existe também `elementclient_64.exe`, com SHA-256 diferente (`1d94b83f312f6c32386e0006d183534d3a687bdc80734d1513c15fef639cd795`). Se o notebook abrir esse executável, o dropdown antigo ficava vazio. O Conduíte lista qualquer processo cujo nome contenha `elementclient`.
+- A lista agora enumera processos `elementclient*`. Todo processo encontrado entra no seletor. Nick só é lido quando o hash coincide com o perfil beta `64aa608360362ec6db58d03fb35c4ef78ced4d61b4c11c5a046d17ba55373558`. Sem nick, falha de leitura ou build diferente, o texto é `PID <número>`.
+- Leitura do nick no perfil beta: `B+0x1BECD78 → +0x38 → +0x78`, vtable `B+0x156E440`, ID `host+0x948`, ponteiro `host+0xD48`, UTF-16LE delimitado em 128 bytes, com releitura de host/ID/ponteiro. Adaptado de RemontarPT/Conduite; não aplicado ao executável normal de hash diferente.
+- ComboBox passou a usar template com `DisplayText` e `ToString()` devolve o mesmo texto, para o item não ficar em branco.
+- Consulta de consignação continua exigindo o perfil beta. Cliente de outro hash aparece no seletor como PID, mas a leitura de mercado permanece bloqueada.
+- Notebook não foi retestado nesta máquina. Próximo passo: abrir o `dotnet/aplicativo/CotacaoForja.exe` atualizado no notebook com o jogo aberto e conferir nick ou PID.
+
+### Validação desta etapa
+
+- Neste PC, com `elementclient_64_beta` PID 33984, a lista leu o nick `Coitadinho`. Captura real: `evidencias/interface-clara/seletor-ao-vivo.png`. UI Automation do item: `Coitadinho`. Sem pesquisa, compra, venda ou forja.
+- **Core:** 26/26. **Interface offline:** 37/37. Debug x64 e publish do exe único atualizados. `dotnet/aplicativo/CotacaoForja.exe` também listou `Coitadinho` ao vivo.
+
+## Estado anterior — pastas de saída limpas (25/12/2026)
+
+Pedido atual: esclarecer as pastas e limpar saídas que não precisam ser usadas.
+
+- Para usar o programa publicado: `dotnet/aplicativo/CotacaoForja.exe` (~128 MB).
+- Para desenvolvimento: `dotnet/CotacaoForja/bin/x64/Debug/net9.0-windows/CotacaoForja.exe`.
+- `dotnet/CotacaoForja/bin/Debug/net9.0-windows/` não é necessária. Surgia quando o build rodava sem `-p:Platform=x64`. Foi apagada. `Directory.Build.props` agora assume Platform x64 se a plataforma vier vazia ou AnyCPU; um `dotnet build -c Debug` seguinte gravou só em `bin/x64/Debug`.
+- `dotnet/CotacaoForja/bin/x64/Release/net9.0-windows/win-x64/` não é o arquivo único. É saída intermediária do `dotnet publish`/`build -c Release`, com o runtime solto. Foi apagada. Volta a aparecer se alguém publicar ou compilar Release, e pode ser apagada de novo. O exe para enviar continua só em `dotnet/aplicativo`.
+- Também foram removidas cópias antigas em `bin/Debug` de Core, GameClient, Tests e ferramentas, além das pastas temporárias de teste do publish. `dotnet/aplicativo` foi preservado.
+
+### Validação desta limpeza
+
+- Nenhum `CotacaoForja.exe` em execução.
+- Depois da limpeza e do rebuild Debug: restaram o exe único em `dotnet/aplicativo` e os Debug x64 do app e do harness. Sem `bin\Debug` e sem Release intermediário.
+- Builds Debug do projeto e da solução, 0 avisos/erros.
+
+## Estado anterior — executável único em Release (25/12/2026)
+
+Pedido da etapa: publicar o Release como o Conduíte, em um único `.exe` autocontido, mantendo o Debug com vários arquivos.
+
+- Release habilita `PublishSingleFile`, `SelfContained`, `win-x64`, extração de bibliotecas nativas e símbolos incorporados. O empacotamento real é `dotnet publish ... -c Release -p:Platform=x64`. `dotnet build -c Release` continua gerando intermediários com o runtime ao lado, como no Conduíte.
+- `Data/receitas.json` permanece a fonte e continua copiado para as saídas de build. No publish, o JSON **não** vai ao lado do exe: fica embutido como `CotacaoForja.Data.receitas.json`. Na inicialização, `RecipeCatalogLoader` usa o arquivo se existir; senão, o recurso embutido.
+- Debug x64 permanece com `CotacaoForja.exe`, DLLs do app e `Data/receitas.json`, e continua exigindo .NET Desktop Runtime 9 x64.
+- Layout, seletor de conta, tema, tabela, paginação e consulta ao jogo não foram alterados. A atualização continua só abrindo a página da release; não baixa nem substitui o executável.
+- Workflow `.github/workflows/release.yml` passou a Windows, publica o exe único, gera `CotacaoForja.exe.sha256` e anexa os dois na GitHub Release. A release `v1.0.0` ainda está sem binário até uma tag nova ser enviada. Versão atual permanece `1.0.0`; esta etapa não publicou versão nova.
+- Referência: `../Perfect World Conduite/dotnet/src/ConduiteDoCosmo.csproj` e o workflow de release do Conduíte. Não foi copiado o auto-update que substitui o exe.
+
+### Validação desta etapa
+
+- **Core:** 26/26 testes passaram.
+- **Interface WPF offline:** 37/37 verificações passaram, incluindo carga da receita embutida. Captura inspecionada: `evidencias/interface-clara/arquivo-unico.png` (layout igual; fixture offline, sem jogo).
+- **Builds:** Debug x64, Debug padrão e Release x64, 0 avisos/erros. Debug x64 ainda copia `Data/receitas.json`.
+- **Publish:** `dotnet publish dotnet/CotacaoForja/CotacaoForja.csproj -c Release -p:Platform=x64` gerou somente `CotacaoForja.exe` (~128,4 MB). Copiado sozinho para pasta isolada, abriu a janela `Cotação de Forja` e fechou normalmente. Sem pesquisa, compra, venda ou forja.
+
+```powershell
+dotnet run --project dotnet/CotacaoForja.Tests/CotacaoForja.Tests.csproj -c Release -p:Platform=x64
+dotnet run --project ferramentas/VerificarInterface/VerificarInterface.csproj -p:Platform=x64 -- dotnet/CotacaoForja/Data/receitas.json evidencias/interface-clara/nova-arquivo-unico.png
+dotnet build dotnet/CotacaoForja/CotacaoForja.csproj -c Debug -p:Platform=x64
+dotnet publish dotnet/CotacaoForja/CotacaoForja.csproj -c Release -p:Platform=x64 -o dotnet/aplicativo
+```
+
+### Publicar uma versão nova
+
+1. Concluir as alterações do app.
+2. Aumentar `<Version>` em `dotnet/CotacaoForja/CotacaoForja.csproj` (hoje `1.0.0`; próxima, por exemplo, `1.0.1`). A tag precisa ser maior que a versão que as pessoas já usam.
+3. Testar: testes Core, harness WPF se a interface mudou, build Debug x64 e `dotnet publish` conferindo um único exe.
+4. Commit e `git push origin master`.
+5. Criar a tag alinhada: `git tag -a v1.0.1 -m "Cotação de Forja v1.0.1"` e `git push origin v1.0.1`.
+6. O workflow publica o exe e cria a GitHub Release. Conferir `https://github.com/MarcosEduard0/PerfectWorldConsiguinacao/releases/latest` e o anexo `CotacaoForja.exe`.
+7. Quem estiver numa versão antiga verá a pill ao abrir o app e poderá baixar o exe na página da release.
+
+Para publicar a próxima versão, use a skill global `$publicar-versao`. O app continua só abrindo a página da versão; não há substituição automática do executável. Cotação completa ao vivo segue pendente; não acionar compras/forja.
+
+## Estado anterior — versão e atualização via GitHub Releases (25/12/2026)
 
 Pedido atual: manter o layout (incluindo seletor de conta e botão de tema no topo da lateral) e acrescentar só um sistema discreto de versão/atualização.
 
@@ -29,7 +111,17 @@ dotnet run --project ferramentas/VerificarInterface/VerificarInterface.csproj -p
 dotnet build dotnet/CotacaoForja/CotacaoForja.csproj -c Debug -p:Platform=x64
 ```
 
-Próximo passo concreto: para ver a pill no app atual, publicar uma release maior que `v1.0.0` (atualizar `<Version>` na próxima entrega). Cotação completa ao vivo segue pendente; não acionar compras/forja.
+### Publicar uma versão nova
+
+1. Concluir as alterações do app.
+2. Aumentar `<Version>` em `dotnet/CotacaoForja/CotacaoForja.csproj` (hoje `1.0.0`; próxima, por exemplo, `1.0.1`). A tag precisa ser maior que a versão que as pessoas já usam.
+3. Testar: testes Core, harness WPF se a interface mudou, build Debug x64.
+4. Commit e `git push origin master`.
+5. Criar a tag alinhada: `git tag -a v1.0.1 -m "Cotação de Forja v1.0.1"` e `git push origin v1.0.1`.
+6. O workflow `.github/workflows/release.yml` cria a GitHub Release. Conferir `https://github.com/MarcosEduard0/PerfectWorldConsiguinacao/releases/latest`.
+7. Recompilar/reabrir o exe local. Quem estiver numa versão antiga verá a pill ao abrir o app.
+
+Para publicar a próxima versão, use a skill global `$publicar-versao` (`%USERPROFILE%\.codex\skills\publicar-versao\`). Ela vale para qualquer repositório versionado: descobre a versão, revisa, testa, commita, envia a tag e confere a release. A Release atual ainda não anexa o `.exe`; o app só abre a página da versão. Cotação completa ao vivo segue pendente; não acionar compras/forja.
 
 ## Estado anterior — interface clara e compras consolidadas (24/12/2026)
 

@@ -589,6 +589,9 @@ internal static class Program
         AssertEqual("Coitadinho", withNick.DisplayText, "nick deve ser exibido sozinho");
         AssertEqual("PID 27032", emptyNick.DisplayText, "espaço vazio usa PID");
         AssertEqual("PID 9999", nullNick.DisplayText, "nick nulo usa PID");
+        AssertTrue(!string.IsNullOrWhiteSpace(nullNick.DisplayText), "seletor nunca fica sem texto");
+        AssertEqual("Coitadinho", withNick.ToString(), "ToString do item usa o nick");
+        AssertEqual("PID 9999", nullNick.ToString(), "ToString do item usa PID quando não há nick");
     }
 
     private sealed class SyncProgress(Action<QuoteProgress> handler) : IProgress<QuoteProgress>
