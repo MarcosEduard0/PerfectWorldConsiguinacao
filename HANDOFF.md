@@ -10,14 +10,21 @@ Pedido: commit, push e publicar a nova versão para o programa atualizar.
 - Entra nesta release: exe único autocontido; seletor `elementclient*` com nick ou `PID <número>`; pastas de saída limpas.
 - Atualização no app: ao abrir uma cópia `1.0.0`, a pill deve aparecer se `/releases/latest` for `v1.0.1`. O clique abre a página da release para baixar o exe. Não há substituição automática do executável.
 - Notebook ainda não retestado.
-- Commit local desta entrega: `ef53105`. Tag `v1.0.1` ainda não enviada nesta anotação; conferir a release depois do workflow.
+- Commits desta entrega: `ef53105` (código) e `b5746ed` (handoff antes da tag). Tag anotada `v1.0.1` no commit `b5746ed`.
+- Release: `https://github.com/MarcosEduard0/PerfectWorldConsiguinacao/releases/tag/v1.0.1`. Workflow `51877716974` concluiu com sucesso. `/releases/latest` responde `tag_name=v1.0.1`.
+- Anexos: `CotacaoForja.exe` (134663211 bytes, SHA-256 `2a5c34d0370b44d92fd2c13d87a4d01bebbef931d1968ddb9b037144956e6983`) e `CotacaoForja.exe.sha256`. O exe baixado tem `ProductVersion` `1.0.1` e o hash confere com o arquivo SHA-256.
+- Uma cópia `1.0.0` vê `v1.0.1` como mais nova. Uma cópia `1.0.1` não vê atualização. O clique continua abrindo a página da release; a troca do exe é manual.
 
 ### Validação antes da tag
 
 - **Core:** 26/26 testes passaram.
 - **Interface WPF offline:** 37/37. Captura inspecionada: `evidencias/interface-clara/release-1.0.1.png` (tag `v1.0.1`; fixture offline).
 - **Debug x64:** compilou. `ProductVersion` do Debug: `1.0.1`.
-- **Publish local:** `dotnet/aplicativo/CotacaoForja.exe` único, 134663211 bytes. Restos de Release intermediário foram apagados depois do publish.
+- **Publish local:** `dotnet/aplicativo/CotacaoForja.exe` único, 134663211 bytes, `ProductVersion` `1.0.1`. Restos de Release intermediário foram apagados depois do publish. O hash local pode diferir do anexo da GitHub porque o workflow recompila no Actions.
+
+### Próximo passo
+
+Abrir uma cópia `1.0.0`, conferir a pill e baixar o exe da release. No notebook, abrir o `CotacaoForja.exe` v1.0.1 com o jogo aberto e conferir nick ou PID. Cotação completa ao vivo segue pendente; não acionar compras/forja.
 
 ## Estado anterior — conhecimento de nick/PID compartilhado (25/12/2026)
 
