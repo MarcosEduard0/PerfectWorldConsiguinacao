@@ -10,6 +10,9 @@ Pedido: commit e publicar a nova versão para testar no notebook.
 - Entra nesta release: atualização automática do exe único; `requireAdministrator`; seletor `elementclient*` com nick ou PID.
 - Cópias `v1.0.0`/`v1.0.1` ainda precisam baixar este exe uma vez. O pedido de UAC deve ser aceito.
 - Notebook ainda não retestado nesta publicação.
+- Commit: `5407ec1`. Tag anotada `v1.0.2` nesse commit.
+- Release: `https://github.com/MarcosEduard0/PerfectWorldConsiguinacao/releases/tag/v1.0.2`. Workflow `51879206427` concluiu com sucesso. `/releases/latest` responde `tag_name=v1.0.2`.
+- Anexos: `CotacaoForja.exe` (134683691 bytes, SHA-256 `51cf0bc71001999a54405cda7b7d849683b8ad6940ba48ed195790e46aafdf7b`) e `CotacaoForja.exe.sha256`. O exe baixado tem `ProductVersion` `1.0.2`, hash conferido e manifesto `requireAdministrator`.
 
 ### Validação antes da tag
 
@@ -20,7 +23,7 @@ Pedido: commit e publicar a nova versão para testar no notebook.
 
 ### Próximo passo
 
-No notebook, baixar o `CotacaoForja.exe` da release `v1.0.2`, aceitar o UAC, abrir o jogo e conferir nick ou PID. Cotação completa ao vivo segue pendente; não acionar compras/forja.
+No notebook, baixar o `CotacaoForja.exe` da release `v1.0.2`, aceitar o UAC, abrir o jogo e conferir nick ou PID. A cópia `v1.0.1` ainda não se atualiza sozinha. Cotação completa ao vivo segue pendente; não acionar compras/forja.
 
 ## Estado anterior — nick versus PID no seletor (25/12/2026)
 
