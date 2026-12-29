@@ -2,15 +2,21 @@
 
 Atualizado em 29/12/2026. Leia também AGENTS.md e o central.
 
-## Publicação autorizada — v1.0.4 (29/12/2026)
+## Publicação concluída — v1.0.4 (29/12/2026)
 
 Usuário pediu atualização, commit e publicação na release. Aplicadas skills publicar-versao e engenharia-software-pw. Remoto origin MarcosEduard0/PerfectWorldConsiguinacao, branch master; fetch confirmou HEAD e origin/master alinhados, última release/tag v1.0.3. Versão avança patch para 1.0.4, tag v1.0.4, via workflow existente release.yml.
 
 - Escopo: melhorias acumuladas nas etapas abaixo — compra competitiva/MAD logarítmico, duas modalidades, estoque por peça/UP, resumo, ícones, padrão da seleção e abertura/retorno pelo menu. Nenhuma funcionalidade nova nesta preparação de release.
 - Fonte da versão: CotacaoForja.csproj; fixture WPF atualizada para 1.0.4; README/RELEASE_NOTES.md alinhados. .vs e evidências brutas/dumps de diagnóstico ficam fora do commit. Arquivos locais anteriores preservados; adicionar somente código, recursos, ferramentas e documentação da entrega.
 - Verificações da versão: **68 Core + 55 WPF passaram**, tag v1.0.4 visível na captura `evidencias/interface-clara/release-1.0.4.png` (fixture). Publicação local concluída em `dotnet/validacao-publicacao/release-1.0.4/CotacaoForja.exe`, único EXE win-x64, ProductVersion 1.0.4, requireAdministrator extraído/conferido, 134731819 bytes, SHA **`4b81d7bdb56c4163e938b74dd0e8845e9798d92cedbd247b2e7ff2cf65ce0bf7`**. Não aberto no jogo. Evidências brutas da sessão permanecem locais; a release leva fonte/recursos/notas e capturas de fixture, não dumps.
-- Próximo passo da publicação: commit em português, push master, tag anotada e aguardar workflow. Ainda não declarar release publicada. Commit, execução do workflow e hash remoto serão registrados depois da confirmação; o hash remoto pode diferir do build local por causa do ambiente.
+- Commit da versão **`d00c721f9e00cb647e65adb63aa9b10251e51764`** (`✨ feat: publicar v1.0.4 com cotação competitiva e abertura automática`), enviado a origin/master. Tag anotada **v1.0.4** aponta a esse commit; objeto da tag 9473ca758e918d2f0c18f13070671b11ea90bfd4. Caches .vs/dumps e evidências brutas da sessão ficaram fora; 47 arquivos de fonte/recursos/ferramentas/documentação/capturas de fixture entraram.
+- **Release confirmada:** https://github.com/MarcosEduard0/PerfectWorldConsiguinacao/releases/tag/v1.0.4 . Workflow **52604898356** concluiu com sucesso, incluindo validação da tag, publish, conferência de arquivo único, SHA-256 e anexos. `/releases/latest` retornou v1.0.4, estável, não draft.
+- Anexos: `CotacaoForja.exe` e `CotacaoForja.exe.sha256`. EXE remoto baixado e conferido contra checksum e digest da API: **`5e72fec23c646b951a2598c9a7cb853f1d606bccd0432cf9e1952ea428cc2a2d`**, 134731819 bytes, ProductVersion **1.0.4**, manifesto extraído requireAdministrator. O hash difere do publish local por ambiente, sem confundir os dois. Verificação completa em `evidencias/release-1.0.4/VALIDACAO.md`; dumps/artefatos auxiliares continuam locais.
+- **Cópia local atualizada com o próprio anexo GitHub:** `dotnet/aplicativo/CotacaoForja.exe`, versão 1.0.4 e hash igual ao remoto. Backup validado em `dotnet/validacao-publicacao/release-1.0.4-github/`. Arquivo estava livre nesta etapa; nenhum processo foi encerrado. EXE não aberto (UAC); nenhuma pesquisa/transação no jogo. Instâncias já carregadas precisam reabrir para usar código novo.
+- Atualizador: release estável/asset/checksum disponíveis para as cópias com autoatualização (1.0.2+). Não foi acionado teste de atualização no processo do usuário; reabrir/verificar na próxima utilização.
 - Pausa dos testes no jogo preservada; nenhum processo deve ser acionado pela publicação. Fluxo completo de abertura/troca ainda tem validação operacional pendente, registrada nas notas.
+
+Próximo passo concreto: usuário reabrir Cotação de Forja v1.0.4; validar uso/atualizador e fluxo Função recolhida/retorno de abas quando disponibilizar o jogo. Não repetir ações ou fazer compras/forja automaticamente. Esta seção supera as pendências históricas de cópia bloqueada e de publicação das etapas abaixo.
 
 ## Direcionamento atual — igualar o maior comprador válido (29/12/2026)
 
