@@ -103,6 +103,49 @@ public sealed class PwMarketClient : IMarketClient
     public Task<MarketSnapshot> QuerySellOffersAsync(
         MaterialDefinition material,
         CancellationToken cancellationToken)
+        => QueryOffersAsync(material, "vendendo", cancellationToken);
+
+    public Task<MarketSnapshot> QueryBuyOffersAsync(MaterialDefinition material, CancellationToken cancellationToken)
+        => QueryOffersAsync(material, "comprando", cancellationToken);
+
+    public Task FocusSelectedClientAsync(CancellationToken cancellationToken) => Task.Run(async () =>
+    {
+        int? selectedPid;
+        ulong? selectedCreated;
+        lock (_selectionLock)
+        {
+            selectedPid = _selectedProcessId;
+            selectedCreated = _selectedCreationFileTime;
+        }
+        if (!selectedPid.HasValue || !selectedCreated.HasValue)
+            throw new InvalidOperationException("Selecione o personagem novamente antes de calcular a cotação.");
+        cancellationToken.ThrowIfCancellationRequested();
+        using var proc = TryGetProcessById(selectedPid.Value)
+            ?? throw new InvalidOperationException("O cliente selecionado foi encerrado.");
+        using var reader = new ProcessMemoryReader(proc.Id);
+        if (reader.CreationFileTime != selectedCreated.Value)
+            throw new InvalidOperationException("O cliente selecionado foi reiniciado. Selecione o personagem novamente.");
+        reader.ReadIdentity(); // Perfil validado e personagem conectado antes de atuar na janela.
+        var hwnd = proc.MainWindowHandle;
+        NativeMethods.GetWindowThreadProcessId(hwnd, out var windowPid);
+        if (hwnd == IntPtr.Zero || windowPid != proc.Id)
+            throw new InvalidOperationException("Janela do personagem selecionado indisponível.");
+        if (NativeMethods.IsIconic(hwnd))
+        {
+            NativeMethods.ShowWindowAsync(hwnd, 9); // SW_RESTORE
+            await Task.Delay(150, cancellationToken).ConfigureAwait(false);
+        }
+        NativeMethods.SetForegroundWindow(hwnd);
+        for (var attempt = 0; attempt < 10; attempt++)
+        {
+            cancellationToken.ThrowIfCancellationRequested();
+            if (NativeMethods.GetForegroundWindow() == hwnd && !NativeMethods.IsIconic(hwnd)) return;
+            await Task.Delay(50, cancellationToken).ConfigureAwait(false);
+        }
+        throw new InvalidOperationException("O Windows não permitiu colocar o jogo em primeiro plano. Ative a janela e tente calcular novamente.");
+    }, cancellationToken);
+
+    private Task<MarketSnapshot> QueryOffersAsync(MaterialDefinition material, string side, CancellationToken cancellationToken)
     {
         ArgumentNullException.ThrowIfNull(material);
 
@@ -136,11 +179,11 @@ public sealed class PwMarketClient : IMarketClient
                 if (dialog == 0)
                     throw new InvalidOperationException("A janela de consignação (Lista de Lojas ou pesquisa de itens) não está aberta no cliente selecionado.");
 
-                return await _navigator.SearchSellOffersAsync(
+                return await _navigator.SearchOffersAsync(
                     reader,
                     proc.MainWindowHandle,
                     material,
-                    cancellationToken).ConfigureAwait(false);
+                    cancellationToken, side, requireForeground: true).ConfigureAwait(false);
             }
 
             var processes = ClientProcessDiscovery.GetCandidateProcesses();
@@ -163,11 +206,11 @@ public sealed class PwMarketClient : IMarketClient
                         if (dialog == 0)
                             continue;
 
-                        return await _navigator.SearchSellOffersAsync(
+                        return await _navigator.SearchOffersAsync(
                             reader,
                             proc.MainWindowHandle,
                             material,
-                            cancellationToken).ConfigureAwait(false);
+                            cancellationToken, side, requireForeground: true).ConfigureAwait(false);
                     }
                     catch (InvalidOperationException) when (processes.Length > 1)
                     {
@@ -184,6 +227,30 @@ public sealed class PwMarketClient : IMarketClient
             }
         }, cancellationToken);
     }
+
+    public Task<SearchWindowStatus> EnsureConsignmentOpenAsync(CancellationToken cancellationToken) => Task.Run(async () =>
+    {
+        int? selectedPid; ulong? selectedCreated;
+        lock (_selectionLock)
+        {
+            selectedPid = _selectedProcessId; selectedCreated = _selectedCreationFileTime;
+        }
+        cancellationToken.ThrowIfCancellationRequested();
+        if (!selectedPid.HasValue || !selectedCreated.HasValue)
+            throw new InvalidOperationException("Selecione o personagem antes de abrir a consignação.");
+        using var proc = TryGetProcessById(selectedPid.Value)
+            ?? throw new InvalidOperationException("O cliente selecionado foi encerrado.");
+        using var reader = new ProcessMemoryReader(proc.Id);
+        if (reader.CreationFileTime != selectedCreated.Value)
+            throw new InvalidOperationException("O processo foi reiniciado. Selecione o personagem novamente.");
+        var hwnd = proc.MainWindowHandle;
+        NativeMethods.GetWindowThreadProcessId(hwnd, out var owner);
+        if (hwnd == IntPtr.Zero || owner != proc.Id)
+            throw new InvalidOperationException("Janela do cliente selecionado indisponível.");
+        await _navigator.EnsureConsignmentOpenAsync(reader, hwnd, cancellationToken).ConfigureAwait(false);
+        var identity = reader.ReadIdentity();
+        return new SearchWindowStatus(true, true, true, proc.Id, identity.CharacterName, "Pesquisa de itens aberta");
+    }, cancellationToken);
 
     private ClientProcessOption ReadClientOption(Process proc)
     {

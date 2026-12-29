@@ -82,6 +82,32 @@ public sealed partial class ConsignmentReader
         return (0, false);
     }
 
+    public IReadOnlyList<ulong> FindOpenConsignmentMenus(ProcessMemoryReader reader, ClientIdentity identity)
+        => FindVisibleMenuControls(reader, identity, BetaBuildProfile.MainMenuDialogNames,
+            BetaBuildProfile.MainMenuDialogVTableRva, BetaBuildProfile.OpenConsignmentButton);
+
+    public IReadOnlyList<ulong> FindFunctionMenuExpanders(ProcessMemoryReader reader, ClientIdentity identity)
+        => FindVisibleMenuControls(reader, identity, BetaBuildProfile.FunctionMenuRootNames,
+            BetaBuildProfile.FunctionMenuRootVTableRva, BetaBuildProfile.ExpandFunctionMenuButton);
+
+    private IReadOnlyList<ulong> FindVisibleMenuControls(ProcessMemoryReader reader, ClientIdentity identity,
+        IEnumerable<string> names, ulong expectedVTableRva, string controlName)
+    {
+        var menus = new List<ulong>();
+        foreach (var name in names)
+        {
+            var dialog = TryFindOpenDialog(reader, identity, name, expectedVTableRva);
+            if (dialog == 0) continue;
+            if (reader.ReadString(reader.ReadU64(dialog + BetaBuildProfile.DialogNamePtrOffset), maxChars: 128) != name)
+                throw new SnapshotPendingException("Nome do menu mudou durante a leitura.");
+            var button = GetControl(reader, dialog, controlName);
+            if (reader.ReadU64(button) != reader.BaseAddress + BetaBuildProfile.StillImageButtonVTableRva)
+                throw new InvalidDataException($"Tipo do botão {controlName} não confirmado.");
+            if (reader.ReadU8(button + BetaBuildProfile.ControlEnabledOffset) != 0) menus.Add(dialog);
+        }
+        return menus;
+    }
+
     private ulong TryFindOpenDialog(
         ProcessMemoryReader reader,
         ClientIdentity identity,

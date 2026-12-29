@@ -10,6 +10,14 @@ public interface IMarketClient
 
     Task<SearchWindowStatus> CheckSearchWindowStatusAsync(CancellationToken cancellationToken);
 
+    Task FocusSelectedClientAsync(CancellationToken cancellationToken);
+
+    Task<SearchWindowStatus> EnsureConsignmentOpenAsync(CancellationToken cancellationToken);
+
+    Task<MarketSnapshot> QueryBuyOffersAsync(
+        MaterialDefinition material,
+        CancellationToken cancellationToken);
+
     Task<MarketSnapshot> QuerySellOffersAsync(
         MaterialDefinition material,
         CancellationToken cancellationToken);

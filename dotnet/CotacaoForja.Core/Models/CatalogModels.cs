@@ -33,7 +33,8 @@ public sealed record CategoryDefinition(
     bool IsDataConfirmed,
     string? DataNote,
     IReadOnlyList<string> MaterialIds,
-    IReadOnlyList<EquipmentRecipe> EquipmentRecipes);
+    IReadOnlyList<EquipmentRecipe> EquipmentRecipes,
+    IReadOnlyDictionary<string, int>? EquipmentItemIds = null);
 
 public sealed record RecipeCatalogDocument(
     int SchemaVersion,

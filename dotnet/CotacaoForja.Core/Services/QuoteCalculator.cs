@@ -108,13 +108,15 @@ public sealed class QuoteCalculator
         IReadOnlySet<string> selectedEquipmentIds,
         CategoryState state,
         IReadOnlyDictionary<string, MarketSnapshot> snapshotsByMaterialId,
-        DateTimeOffset? calculatedUtc = null)
+        DateTimeOffset? calculatedUtc = null,
+        QuoteMode mode = QuoteMode.TotalSelling)
     {
         ArgumentNullException.ThrowIfNull(catalog);
         ArgumentNullException.ThrowIfNull(category);
         ArgumentNullException.ThrowIfNull(selectedEquipmentIds);
         ArgumentNullException.ThrowIfNull(state);
         ArgumentNullException.ThrowIfNull(snapshotsByMaterialId);
+        if (!Enum.IsDefined(mode)) throw new ArgumentOutOfRangeException(nameof(mode));
 
         // Pool compartilhado de ofertas de venda por material para evitar dupla contagem entre peças.
         var pools = new Dictionary<string, List<SourcePool>>(StringComparer.OrdinalIgnoreCase);
@@ -122,6 +124,7 @@ public sealed class QuoteCalculator
 
         foreach (var (materialId, snapshot) in snapshotsByMaterialId)
         {
+            if (snapshot.Side != "vendendo") continue;
             var verifiedLots = snapshot.Offers
                 .Where(o => o.QuantityShown.HasValue && o.QuantityShown.Value > 0 && o.UnitPriceCoins >= 0)
                 .GroupBy(o => (o.ItemName, o.UnitsPerMaterial))
@@ -182,7 +185,20 @@ public sealed class QuoteCalculator
                 long lineCost = 0;
                 var purchases = new Dictionary<(string Name, int Ratio), MaterialPurchase>();
 
-                if (pools.TryGetValue(materialId, out var lots))
+                if (mode == QuoteMode.LowestPrice && snapshotsByMaterialId.TryGetValue(materialId, out var fixedSnapshot))
+                {
+                    // Preço fixo por material produzido; a quantidade do anúncio não limita a simulação.
+                    var best = LowestPricePolicy.SelectReferenceOffer(fixedSnapshot.Offers, fixedSnapshot.Side);
+                    if (best is not null)
+                    {
+                        lineCost = checked(best.UnitPriceCoins * best.UnitsPerMaterial * missing);
+                        purchased = missing;
+                        remainingToBuy = 0;
+                        purchases[(best.ItemName, best.UnitsPerMaterial)] = new MaterialPurchase(
+                            best.ItemName, best.UnitsPerMaterial, checked(missing * best.UnitsPerMaterial), missing, lineCost);
+                    }
+                }
+                else if (mode == QuoteMode.TotalSelling && pools.TryGetValue(materialId, out var lots))
                 {
                     while (remainingToBuy > 0)
                     {
@@ -216,7 +232,7 @@ public sealed class QuoteCalculator
                 }
 
                 var unconfirmedCount = unconfirmedCounts.GetValueOrDefault(materialId, 0);
-                var hasUnconfirmed = unconfirmedCount > 0;
+                var hasUnconfirmed = mode == QuoteMode.TotalSelling && unconfirmedCount > 0;
 
                 if (remainingToBuy > 0)
                 {
@@ -246,7 +262,8 @@ public sealed class QuoteCalculator
                     remainingToBuy,
                     lineCost,
                     hasUnconfirmed,
-                    purchases.Values.ToArray()));
+                    purchases.Values.ToArray(),
+                    snapshotsByMaterialId.GetValueOrDefault(materialId)?.Side));
             }
 
             var fee = catalog.GetCraftingFee(category.Id, equipment.Id);
@@ -282,6 +299,7 @@ public sealed class QuoteCalculator
             grandTotal,
             overallStatus,
             equipmentQuotes,
-            globalWarnings);
+            globalWarnings,
+            mode);
     }
 }

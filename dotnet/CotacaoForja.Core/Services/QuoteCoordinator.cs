@@ -25,7 +25,8 @@ public sealed class QuoteCoordinator
         IReadOnlySet<string> selectedEquipmentIds,
         CategoryState state,
         IProgress<QuoteProgress>? progress = null,
-        CancellationToken cancellationToken = default)
+        CancellationToken cancellationToken = default,
+        QuoteMode mode = QuoteMode.TotalSelling)
     {
         ArgumentNullException.ThrowIfNull(category);
         ArgumentNullException.ThrowIfNull(selectedEquipmentIds);
@@ -37,6 +38,10 @@ public sealed class QuoteCoordinator
         if (!category.IsDataConfirmed)
             throw new InvalidOperationException(
                 category.DataNote ?? $"Os dados reais das receitas da categoria '{category.Name}' ainda não foram configurados.");
+
+        if (!Enum.IsDefined(mode)) throw new ArgumentOutOfRangeException(nameof(mode));
+        cancellationToken.ThrowIfCancellationRequested();
+        await _marketClient.FocusSelectedClientAsync(cancellationToken).ConfigureAwait(false);
 
         var materialsToQuery = _calculator.GetDistinctMaterialsToQuery(
             _catalog,
@@ -54,6 +59,14 @@ public sealed class QuoteCoordinator
                 .ConfigureAwait(false);
 
             if (!windowStatus.IsSearchWindowOpen)
+            {
+                if (windowStatus.IsProcessFound && windowStatus.IsBuildSupported)
+                {
+                    progress?.Report(new QuoteProgress(0, materialsToQuery.Count + 1, "Abrindo Loja de Consignação..."));
+                    windowStatus = await _marketClient.EnsureConsignmentOpenAsync(cancellationToken).ConfigureAwait(false);
+                }
+            }
+            if (!windowStatus.IsSearchWindowOpen)
                 throw new InvalidOperationException(windowStatus.Message);
 
             for (var i = 0; i < materialsToQuery.Count; i++)
@@ -68,8 +81,25 @@ public sealed class QuoteCoordinator
                     materialsToQuery.Count + 1,
                     $"Pesquisando {material.Name} ({i + 1}/{materialsToQuery.Count})..."));
 
-                var snapshot = await _marketClient.QuerySellOffersAsync(material, cancellationToken)
-                    .ConfigureAwait(false);
+                MarketSnapshot snapshot;
+                if (mode == QuoteMode.LowestPrice)
+                {
+                    snapshot = await _marketClient.QueryBuyOffersAsync(material, cancellationToken).ConfigureAwait(false);
+                    if (snapshot.Side != "comprando")
+                        throw new InvalidOperationException("A consulta de Comprando retornou outra aba.");
+                    if (LowestPricePolicy.FilterOffers(snapshot.Offers, snapshot.Side).Count == 0)
+                    {
+                        snapshot = await _marketClient.QuerySellOffersAsync(material, cancellationToken).ConfigureAwait(false);
+                        if (snapshot.Side != "vendendo")
+                            throw new InvalidOperationException("A alternativa de Vendendo retornou outra aba.");
+                    }
+                }
+                else
+                {
+                    snapshot = await _marketClient.QuerySellOffersAsync(material, cancellationToken).ConfigureAwait(false);
+                    if (snapshot.Side != "vendendo")
+                        throw new InvalidOperationException("A consulta de Vendendo retornou outra aba.");
+                }
 
                 snapshots[materialId] = snapshot;
             }
@@ -82,7 +112,7 @@ public sealed class QuoteCoordinator
             category,
             selectedEquipmentIds,
             state,
-            snapshots);
+            snapshots, mode: mode);
 
         return result;
     }

@@ -169,7 +169,7 @@
   "categories": [
     {
       "id": "milenar",
-      "name": "Milenar",
+      "name": "UP 2",
       "order": 1,
       "isDataConfirmed": true,
       "dataNote": null,
@@ -274,11 +274,17 @@
             }
           ]
         }
-      ]
+      ],
+      "equipmentItemIds": {
+        "peitoral": 59933,
+        "calca": 59944,
+        "bota": 59953,
+        "luva": 59962
+      }
     },
     {
       "id": "sagrado",
-      "name": "Sagrado",
+      "name": "UP 3",
       "order": 2,
       "isDataConfirmed": true,
       "dataNote": null,
@@ -439,7 +445,13 @@
             }
           ]
         }
-      ]
+      ],
+      "equipmentItemIds": {
+        "peitoral": 59934,
+        "calca": 59945,
+        "bota": 59954,
+        "luva": 59963
+      }
     }
   ]
 }

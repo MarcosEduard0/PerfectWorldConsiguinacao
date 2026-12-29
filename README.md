@@ -2,13 +2,22 @@
 
 Protótipo .NET para ler as ofertas reais da consignação e calcular o custo de forja. O preço de mercado vem dos anúncios dos jogadores.
 
-A interface clara apresenta uma lista consolidada de compras: selecione as peças na lateral e informe o estoque uma única vez por material em **Já Possuo**. Necessário soma as peças selecionadas; Falta Comprar desconta esse estoque sem duplicação. O filtro permite ocultar materiais não utilizados. O rodapé mostra total e progresso do estoque. [Prévia da interface](evidencias/interface-clara/interface-consolidada.png).
+A interface permite navegar pelas peças na lateral e informar **Já Possuo** para cada equipamento. Bota, Luva, Calça e Peitoral têm estoques independentes, também separados entre **UP 2** e **UP 3**. Os ícones originais acompanham o UP selecionado. [Prévia clara](evidencias/interface-clara/release-1.0.4.png) e [escura](evidencias/interface-clara/release-1.0.4.escuro.png).
 
-**Calcular cotação** pesquisa pelo cliente aberto. Preço Unitário mostra a média ponderada das unidades cotadas, considerando anúncios e conversões; o tooltip detalha a composição. Alterar peças/estoque limpa os valores antigos e não pesquisa automaticamente. Seleção/estoque ficam guardados por categoria durante a execução. Sagrado continua pendente. Os preços da imagem de referência não foram usados como dados.
+Os checkboxes incluem as peças no cálculo; clicar no cartão muda a peça exibida. **Resumo do Set** consolida necessário, disponível e falta das peças marcadas, sem permitir edição: edite o estoque na peça correspondente. Sobras de uma peça não cobrem outra. O rodapé mostra total e progresso de cobertura do set. Alterar seleção, estoque ou modalidade limpa a cotação anterior, sem pesquisar automaticamente. O estado fica preservado em memória durante a execução.
+
+Escolha a modalidade abaixo do personagem:
+
+- **Cotação mais baixa (padrão):** simula colocar uma oferta de compra competitiva, **igualando o maior preço válido em Comprando**. Primeiro filtra anúncios por mediana/MAD de `ln(preço)` (`|z modificado| ≤ 3,5`); depois escolhe quem paga mais por cada item de origem. Entre material pronto e conversões, mantém a alternativa de menor custo efetivo. Sem compras válidas, usa a menor venda. Multiplica toda a falta pelo preço fixo, ignorando quantidades anunciadas. Exemplo da imagem fornecida: Morte a 26.500.000, portanto 20 unidades = 530.000.000 moedas. A regra usa o mesmo valor do comprador; não adiciona um centavo automaticamente. Sem piso monetário; zero/negativos são inválidos para logaritmo. Itens e fragmentos são analisados separadamente, sem ponderar pelo estoque. Com apenas 1–2 anúncios ou maioria de preços artificiais, o MAD não identifica valores irreais com segurança. É uma simulação, sem garantia de estoque ou execução de uma oferta.
+- **Total vendendo:** somente anúncios de Vendendo, consumindo primeiro os mais baratos e respeitando quantidades. Estoque insuficiente ou desconhecido sinaliza cotação incompleta. Preço Unitário mostra média ponderada do custo das unidades cotadas.
+
+Ambas preservam as conversões cadastradas (10 fragmentos por Roda); tooltip explica a composição. **Calcular cotação** restaura/foca a janela do personagem selecionado e, se a consignação estiver fechada, abre **Função (ícone do baú) → Loja de Consignação**. Expande Função somente quando recolhida, confirma cada etapa e evita clicar para fechar um menu ou loja já abertos. A barra principal precisa estar acessível. Se o Windows impedir o foco, o controle não estiver acessível ou o resultado for incerto, interrompe e informa, sem repetir cliques. Quando a tela de resultados bloquear a troca de aba, volta à Lista de Lojas pelo botão Vendedores antes de escolher Comprando/Vendendo. Temas claro/escuro, receitas, seletor de personagem e atualizador foram preservados. As imagens de validação usam fixtures. [Teste real anterior de abertura e diagnóstico da Lâmina](evidencias/abertura-menu/RESULTADO.md). A expansão automática de Função foi validada offline e ainda aguarda teste operacional.
 
 ## Abrir o aplicativo .NET
 
-Executável Debug x64: [CotacaoForja.exe](dotnet/CotacaoForja/bin/x64/Debug/net9.0-windows/CotacaoForja.exe). Essa compilação de desenvolvimento requer .NET Desktop Runtime 9 x64. A receita Milenar está preenchida; Sagrado ainda aguarda confirmação.
+Versão **1.0.4**: [release e download](https://github.com/MarcosEduard0/PerfectWorldConsiguinacao/releases/tag/v1.0.4), publicada pelo workflow da tag `v1.0.4`. [Notas da versão](RELEASE_NOTES.md). O executável de distribuição é único e autocontido; as cópias com atualizador detectam a release estável mais nova ao abrir.
+
+As receitas de UP 2 e UP 3 estão preenchidas. O EXE local de uso fica em `dotnet/aplicativo/CotacaoForja.exe`; se estiver em uso, sua substituição precisa aguardar o fechamento. Debug x64 em `dotnet/CotacaoForja/bin/x64/Debug/net9.0-windows/` requer .NET Desktop Runtime 9 x64.
 
 Na raiz do projeto, para atualizar a compilação usada acima:
 
@@ -30,7 +39,7 @@ A versão atual aparece na barra de título, ao lado do estado da pesquisa. Ao a
 
 O aplicativo agora percorre as páginas da pesquisa, incluindo resultados mistos. Para Roda do Destino, compara a compra pronta com a conversão de **10 fragmentos por Roda**, podendo combinar fontes conforme preços e estoque. A linha da receita continua em Rodas; a composição usada aparece no tooltip da estimativa. No teste real, leu 2 páginas e 33 anúncios. Os materiais para 10 Rodas saíram por 298 milhões em fragmentos, contra 427 milhões nas prontas, nos preços daquele instante. Detalhes no [resultado da paginação](RESULTADO_PAGINACAO.md).
 
-A tabela usa os ícones originais dos materiais da receita, extraídos do atlas do jogo e incorporados ao executável. Os 20 PNGs (normais e variantes negociáveis) e seu manifesto ficam em `dotnet/CotacaoForja/Assets/Items/`; não é necessário abrir sELedit nem disponibilizar o atlas para executar o app.
+A tabela e os cartões usam ícones originais incorporados. Em `dotnet/CotacaoForja/Assets/Items/` há 20 PNGs de materiais (normais e variantes negociáveis) e 8 de equipamentos. O manifesto dos materiais está nessa pasta; o mapeamento dos equipamentos em `evidencias/icones/equipamentos-20261227.json`. Não é necessário abrir sELedit nem disponibilizar o atlas para executar o app.
 
 Fluxo definido pelo usuário: manter o jogo aberto e abrir o programa quando quiser consultar as cotações dos itens configurados. A consulta será feita pelo cliente do jogo. O leitor aceita `elementclient_64` e `elementclient_64_beta` quando o SHA-256 coincide com um dos dois hashes documentados no handoff. O acesso já valida pesquisar um novo item e ler os dois lados, com a janela de consignação aberta.
 

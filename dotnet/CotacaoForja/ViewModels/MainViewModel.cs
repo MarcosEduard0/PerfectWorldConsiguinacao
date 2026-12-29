@@ -25,7 +25,13 @@ public sealed class EquipmentCardViewModel : ViewModelBase
 
     public string Id { get; }
     public string Name { get; }
-    public Geometry? IconGeometry { get; }
+    private ImageSource? _iconImage;
+    public ImageSource? IconImage { get => _iconImage; private set => SetProperty(ref _iconImage, value); }
+    public int IconItemId { get; private set; }
+    public void SetIcon(int itemId, ImageSource? image)
+    {
+        IconItemId = itemId; OnPropertyChanged(nameof(IconItemId)); IconImage = image;
+    }
 
     /// <summary>Checkbox: inclui ou exclui o equipamento do cálculo final (Total Estimado).</summary>
     public bool IsSelected
@@ -65,12 +71,12 @@ public sealed class EquipmentCardViewModel : ViewModelBase
 
     public EquipmentCardViewModel(
         EquipmentDefinition definition,
-        Geometry? iconGeometry,
+        ImageSource? iconImage,
         Action<string, bool> onSelectionChanged)
     {
         Id = definition.Id;
         Name = definition.Name;
-        IconGeometry = iconGeometry;
+        _iconImage = iconImage;
         _onSelectionChanged = onSelectionChanged;
     }
 
@@ -141,6 +147,8 @@ public sealed class CategoryTabViewModel : ViewModelBase
     }
 }
 
+public sealed record QuoteModeOption(QuoteMode Mode, string Name);
+
 public sealed class MainViewModel : ViewModelBase, IDisposable
 {
     private static readonly CultureInfo PtBr = CultureInfo.GetCultureInfo("pt-BR");
@@ -179,6 +187,28 @@ public sealed class MainViewModel : ViewModelBase, IDisposable
     public ObservableCollection<EquipmentCardViewModel> Equipments { get; } = new();
     public ObservableCollection<CategoryTabViewModel> Categories { get; } = new();
     public ObservableCollection<ConsolidatedMaterialViewModel> MaterialRows { get; } = new();
+    public IReadOnlyList<QuoteModeOption> QuoteModes { get; } = new[]
+    {
+        new QuoteModeOption(QuoteMode.LowestPrice, "Cotação mais baixa"),
+        new QuoteModeOption(QuoteMode.TotalSelling, "Total vendendo")
+    };
+    private QuoteModeOption _selectedQuoteMode = new(QuoteMode.LowestPrice, "Cotação mais baixa");
+    public QuoteModeOption SelectedQuoteMode
+    {
+        get => _selectedQuoteMode;
+        set
+        {
+            if (value is null || IsBusy || !SetProperty(ref _selectedQuoteMode, value)) return;
+            foreach (var category in _catalog.Categories) _state.GetCategoryState(category.Id).LastQuote = null;
+            ApplyCategoryQuote(null);
+        }
+    }
+    public string QuoteModeHelp => $"Cotação mais baixa: após filtrar todas as compras pela mediana/MAD dos logaritmos (corte {LowestPricePolicy.OutlierCutoff.ToString(PtBr)}), iguala o maior preço válido em Comprando por item de origem, para competir com quem paga mais. Sem compras válidas, usa o menor em Vendendo. Entre item pronto e conversões, escolhe o menor custo efetivo. " +
+        "Multiplica toda a falta por esse preço, sem limitar pelo estoque anunciado.\n\n" +
+        "MAD zero usa tolerância numérica na escala logarítmica. Não há piso monetário. Com apenas 1–2 anúncios ou maioria de preços artificiais, o filtro não distingue valores irreais com segurança.\n\n" +
+        "Total vendendo: usa somente Vendendo, dos menores preços aos maiores, respeitando o estoque de cada anúncio. " +
+        "Sem quantidade confirmada ou estoque suficiente, a cotação fica incompleta.\n\n" +
+        "Ambos consideram as conversões cadastradas (10 fragmentos por Roda) e se aplicam às peças e ao Resumo do Set.";
 
     public ClientProcessOption? SelectedClient
     {
@@ -233,12 +263,9 @@ public sealed class MainViewModel : ViewModelBase, IDisposable
             long totalCovered = 0;
             foreach (var materialId in category.MaterialIds)
             {
-                var needed = _catalog.Equipments
-                    .Where(e => catState.SelectedEquipmentIds.Contains(e.Id))
-                    .Sum(e => _catalog.GetRequiredQuantity(category.Id, e.Id, materialId));
-                var owned = catState.SharedOwned.GetValueOrDefault(materialId);
-                totalNeeded += needed;
-                totalCovered += Math.Min(owned, needed);
+                var totals = EquipmentInventory.Summarize(_catalog, category, catState, catState.SelectedEquipmentIds, materialId);
+                totalNeeded += totals.Needed;
+                totalCovered += totals.Needed - totals.Missing;
             }
             return totalNeeded > 0 ? 100.0 * totalCovered / totalNeeded : 0;
         }
@@ -446,7 +473,7 @@ public sealed class MainViewModel : ViewModelBase, IDisposable
 
         foreach (var eq in _catalog.Equipments)
         {
-            var icon = Application.Current?.TryFindResource(eq.IconKey) as Geometry;
+            var icon = Application.Current?.TryFindResource(eq.IconKey) as ImageSource;
             Equipments.Add(new EquipmentCardViewModel(eq, icon, OnEquipmentSelectionChanged));
         }
 
@@ -686,7 +713,11 @@ public sealed class MainViewModel : ViewModelBase, IDisposable
             catState.ActiveViewId = _catalog.Equipments[0].Id;
 
         foreach (var card in Equipments)
+        {
             card.SetSelectionSilent(catState.SelectedEquipmentIds.Contains(card.Id));
+            var itemId = category.EquipmentItemIds?.GetValueOrDefault(card.Id) ?? 0;
+            card.SetIcon(itemId, Application.Current?.TryFindResource($"ItemIcon{itemId}") as ImageSource);
+        }
 
         MaterialRows.Clear();
         foreach (var materialId in category.MaterialIds)
@@ -694,7 +725,7 @@ public sealed class MainViewModel : ViewModelBase, IDisposable
             var material = _catalog.GetMaterial(materialId);
             var icon = Application.Current?.TryFindResource(material.IconKey) as ImageSource;
             var row = new ConsolidatedMaterialViewModel(material, icon,
-                catState.SharedOwned.GetValueOrDefault(materialId), OnSharedOwnedChanged);
+                0, OnOwnedChanged);
             MaterialRows.Add(row);
         }
 
@@ -732,19 +763,17 @@ public sealed class MainViewModel : ViewModelBase, IDisposable
         if (showSummary)
         {
             ActiveViewTitle = "Resumo do Set";
-            foreach (var row in MaterialRows)
-            {
-                row.SetNeeded(_catalog.Equipments
-                    .Where(e => catState.SelectedEquipmentIds.Contains(e.Id))
-                    .Sum(e => _catalog.GetRequiredQuantity(category.Id, e.Id, row.MaterialId)));
-            }
         }
         else
         {
             var eq = _catalog.GetEquipment(activeId);
             ActiveViewTitle = $"Materiais: {eq.Name}";
-            foreach (var row in MaterialRows)
-                row.SetNeeded(_catalog.GetRequiredQuantity(category.Id, eq.Id, row.MaterialId));
+        }
+        foreach (var row in MaterialRows)
+        {
+            var ids = showSummary ? catState.SelectedEquipmentIds.AsEnumerable() : new[] { activeId };
+            var totals = EquipmentInventory.Summarize(_catalog, category, catState, ids, row.MaterialId);
+            row.SetInventory(totals.Needed, totals.Owned, totals.Missing, !showSummary);
         }
     }
 
@@ -763,12 +792,7 @@ public sealed class MainViewModel : ViewModelBase, IDisposable
         if (IsSummaryActive)
         {
             var category = _catalog.GetCategory(_state.ActiveCategoryId);
-            foreach (var row in MaterialRows)
-            {
-                row.SetNeeded(_catalog.Equipments
-                    .Where(e => catState.SelectedEquipmentIds.Contains(e.Id))
-                    .Sum(e => _catalog.GetRequiredQuantity(category.Id, e.Id, row.MaterialId)));
-            }
+            UpdateActiveViewState(category, catState);
         }
 
         catState.LastQuote = null;
@@ -776,10 +800,11 @@ public sealed class MainViewModel : ViewModelBase, IDisposable
         RefreshConsolidatedSummary();
     }
 
-    private void OnSharedOwnedChanged(string materialId, int owned)
+    private void OnOwnedChanged(string materialId, int owned)
     {
         var state = _state.GetCategoryState(_state.ActiveCategoryId);
-        state.SharedOwned[materialId] = owned;
+        if (IsSummaryActive || state.ActiveViewId is null) return;
+        state.SetOwned(state.ActiveViewId, materialId, owned);
         state.LastQuote = null;
         ApplyCategoryQuote(null);
         OnPropertyChanged(nameof(InventoryProgress)); OnPropertyChanged(nameof(InventoryProgressText));
@@ -810,7 +835,7 @@ public sealed class MainViewModel : ViewModelBase, IDisposable
         }
 
         foreach (var row in MaterialRows)
-            row.ApplyQuote(allocations);
+            row.ApplyQuote(allocations, quote?.Mode ?? SelectedQuoteMode.Mode);
     }
 
     private void ApplyCategoryQuote(CategoryQuoteResult? quote)
@@ -826,13 +851,11 @@ public sealed class MainViewModel : ViewModelBase, IDisposable
                 var catState = _state.GetCategoryState(category.Id);
                 foreach (var materialId in category.MaterialIds)
                 {
-                    var needed = _catalog.Equipments
-                        .Where(e => catState.SelectedEquipmentIds.Contains(e.Id))
-                        .Sum(e => _catalog.GetRequiredQuantity(category.Id, e.Id, materialId));
-                    if (needed > 0)
+                    var totals = EquipmentInventory.Summarize(_catalog, category, catState, catState.SelectedEquipmentIds, materialId);
+                    if (totals.Needed > 0)
                     {
                         hasSelectedNeeded = true;
-                        if (catState.SharedOwned.GetValueOrDefault(materialId) < needed)
+                        if (totals.Missing > 0)
                             allSatisfied = false;
                     }
                 }
@@ -982,13 +1005,16 @@ public sealed class MainViewModel : ViewModelBase, IDisposable
             });
 
             var selectedSnapshot = new HashSet<string>(catState.SelectedEquipmentIds, StringComparer.OrdinalIgnoreCase);
-            var inventorySnapshot = SharedInventory.Allocate(_catalog, category, selectedSnapshot, catState.SharedOwned);
+            var inventorySnapshot = new CategoryState();
+            foreach (var (key, quantity) in catState.GetOwnedSnapshot())
+                inventorySnapshot.SetOwned(key.EquipmentId, key.MaterialId, quantity);
             var result = await _coordinator.ExecuteAsync(
                 category,
                 selectedSnapshot,
                 inventorySnapshot,
                 progress,
-                _activeQueryCts.Token);
+                _activeQueryCts.Token,
+                SelectedQuoteMode.Mode);
 
             catState.LastQuote = result;
 

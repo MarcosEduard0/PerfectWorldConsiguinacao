@@ -1,5 +1,11 @@
 namespace CotacaoForja.Core.Models;
 
+public enum QuoteMode
+{
+    LowestPrice,
+    TotalSelling
+}
+
 public enum QuoteStatus
 {
     None,
@@ -18,7 +24,8 @@ public sealed record MaterialAllocation(
     int UnfulfilledUnits,
     long CostCoins,
     bool HasUnconfirmedOfferQuantities,
-    IReadOnlyList<MaterialPurchase>? Purchases = null);
+    IReadOnlyList<MaterialPurchase>? Purchases = null,
+    string? PriceSourceSide = null);
 
 public sealed record MaterialPurchase(
     string ItemName,
@@ -43,7 +50,8 @@ public sealed record CategoryQuoteResult(
     long TotalCostCoins,
     QuoteStatus Status,
     IReadOnlyDictionary<string, EquipmentQuote> EquipmentQuotes,
-    IReadOnlyList<string> Warnings);
+    IReadOnlyList<string> Warnings,
+    QuoteMode Mode = QuoteMode.TotalSelling);
 
 public sealed record QuoteProgress(
     int CompletedSteps,

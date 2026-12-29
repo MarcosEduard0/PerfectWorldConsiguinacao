@@ -103,6 +103,15 @@ internal static class NativeMethods
     internal static extern bool IsIconic(IntPtr hwnd);
 
     [DllImport("user32.dll")]
+    internal static extern bool ShowWindowAsync(IntPtr hwnd, int command);
+
+    [DllImport("user32.dll")]
+    internal static extern bool SetForegroundWindow(IntPtr hwnd);
+
+    [DllImport("user32.dll")]
+    internal static extern IntPtr GetForegroundWindow();
+
+    [DllImport("user32.dll")]
     internal static extern uint GetWindowThreadProcessId(IntPtr hwnd, out uint processId);
 
     [DllImport("user32.dll", SetLastError = true, CharSet = CharSet.Unicode)]

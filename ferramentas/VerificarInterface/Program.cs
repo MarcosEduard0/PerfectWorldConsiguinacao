@@ -20,6 +20,21 @@ internal static class Program
     {
         public List<string> Queries = new();
         public int? SelectedProcessId;
+        public int FocusCount;
+        public List<string> BuyQueries = new();
+        public Task FocusSelectedClientAsync(CancellationToken ct)
+        { ct.ThrowIfCancellationRequested(); FocusCount++; return Task.CompletedTask; }
+        public Task<SearchWindowStatus> EnsureConsignmentOpenAsync(CancellationToken ct) => CheckSearchWindowStatusAsync(ct);
+        public Task<MarketSnapshot> QueryBuyOffersAsync(MaterialDefinition material, CancellationToken ct)
+        {
+            BuyQueries.Add(material.Id);
+            return Task.FromResult(new MarketSnapshot(material.SearchQuery, material.ExpectedOfferName, "comprando",
+                DateTimeOffset.UtcNow, new[] { new MarketOffer(1, material.ExpectedOfferName, 1, "1", "99999", 99999),
+                    new MarketOffer(2, material.ExpectedOfferName, 2000, "2000", "", null),
+                    new MarketOffer(3, material.ExpectedOfferName, 2000, "2000", "1", 1),
+                    new MarketOffer(4, material.ExpectedOfferName, 2100, "2100", "5", 5),
+                    new MarketOffer(5, material.ExpectedOfferName, 2200, "2200", "2", 2) }, "Fixture offline"));
+        }
         public List<ClientProcessOption> AvailableClients = new()
         {
             new(1234, 100, "Coitadinho", 10880, true, true),
@@ -39,9 +54,9 @@ internal static class Program
     }
     private sealed class FakeUpdates : IAppUpdateChecker
     {
-        public Version CurrentVersion { get; } = new(1, 0, 3, 0);
-        public string CurrentVersionText => "v1.0.3";
-        public AppUpdateCheckResult Next { get; set; } = AppUpdateCheckResult.None(new Version(1, 0, 3, 0));
+        public Version CurrentVersion { get; } = new(1, 0, 4, 0);
+        public string CurrentVersionText => "v1.0.4";
+        public AppUpdateCheckResult Next { get; set; } = AppUpdateCheckResult.None(new Version(1, 0, 4, 0));
         public Task<AppUpdateCheckResult> CheckAsync(CancellationToken cancellationToken) => Task.FromResult(Next);
     }
     private static void Check(bool condition, string message)
@@ -87,14 +102,17 @@ internal static class Program
         Check(vm.VisibleMaterialRows.Cast<object>().Count() == 4, "Bota mostra só 4 materiais usados");
         Check(vm.MaterialRows.Single(r => r.MaterialId == "anel_crepusculo").Needed == 400, "necessidade inicial correta");
         Check(vm.MaterialRows.All(r => r.UnitPriceText == "—"), "nenhum preço fictício na interface inicial");
-        Check(vm.AppVersionText == "v1.0.3", "tag de versão atual aparece na barra de título");
+        Check(vm.AppVersionText == "v1.0.4", "tag de versão atual aparece na barra de título");
         Check(!vm.IsUpdateAvailable && string.IsNullOrEmpty(vm.UpdateBadgeText), "pill de nova versão permanece oculta sem atualização");
+        Check(vm.SelectedQuoteMode.Mode == QuoteMode.LowestPrice, "Cotação mais baixa inicia selecionada por padrão");
 
         var bitmap = new RenderTargetBitmap((int)window.ActualWidth, (int)window.ActualHeight, 96, 96, PixelFormats.Pbgra32);
         bitmap.Render(window);
         var output = Path.GetFullPath(args[1]); Directory.CreateDirectory(Path.GetDirectoryName(output)!);
         if (File.Exists(output)) throw new IOException("Captura já existe");
         using (var stream = File.Create(output)) { var png = new PngBitmapEncoder(); png.Frames.Add(BitmapFrame.Create(bitmap)); png.Save(stream); }
+        // Verifica também a modalidade alternativa antes de testar novamente a padrão.
+        vm.SelectedQuoteMode = vm.QuoteModes[1];
 
         var anel = vm.MaterialRows.Single(r => r.MaterialId == "anel_crepusculo");
         var spinner = Descendants<NumericSpinner>(window).Single(s => ReferenceEquals(s.DataContext, anel));
@@ -113,12 +131,20 @@ internal static class Program
         Check(anel.Needed == 400 && vm.VisibleMaterialRows.Cast<object>().Count() == 4,
             "marcar checkbox não mistura materiais na tabela individual");
 
-        // Navegar para Luva mostra apenas materiais da Luva, mantendo estoque global sincronizado.
+        // Cada peça preserva o seu estoque, independentemente da seleção do set.
         vm.ActivateEquipmentCommand.Execute(vm.Equipments.Single(e => e.Id == "luva"));
         Check(vm.ActiveViewTitle == "Materiais: Luva" && vm.Equipments.Single(e => e.Id == "luva").IsActive && !vm.Equipments.Single(e => e.Id == "bota").IsActive,
             "clicar no card da Luva troca aba ativa");
-        Check(anel.Needed == 400 && anel.Owned == 120 && anel.Missing == 280,
-            "estoque global permanece sincronizado ao trocar para Luva");
+        Check(anel.Needed == 400 && anel.Owned == 0 && anel.Missing == 400,
+            "Luva inicia zerada, sem herdar estoque da Bota");
+        anel.Owned = 50;
+        vm.ActivateEquipmentCommand.Execute("bota");
+        Check(anel.Owned == 120, "retorno à Bota preserva estoque próprio");
+        vm.ActivateEquipmentCommand.Execute("peitoral");
+        Check(anel.Owned == 0, "Peitoral inicia sem anéis atribuídos à Bota");
+        vm.ActivateEquipmentCommand.Execute("luva");
+        Check(anel.Owned == 50, "retorno à Luva preserva estoque próprio");
+        anel.Owned = 0;
         Check(vm.MaterialRows.Single(r => r.MaterialId == "malicia_conselheiro").Needed == 200 &&
               vm.MaterialRows.Single(r => r.MaterialId == "mascara_tsu").Needed == 0,
             "Luva mostra somente materiais da Luva");
@@ -128,12 +154,15 @@ internal static class Program
         Check(vm.IsSummaryActive && vm.ActiveViewTitle == "Resumo do Set", "Resumo do Set ativa visão consolidada");
         Check(anel.Needed == 800 && anel.Owned == 120 && anel.Missing == 680,
             "Resumo do Set soma peças marcadas sem duplicar estoque");
+        anel.Owned = 999;
+        Check(!anel.IsOwnedEditable && anel.Owned == 120, "Resumo é somente leitura e não redistribui estoque");
         Check(fake.Queries.Count == 0, "navegar, editar estoque e seleção não dispara pesquisa");
 
         vm.CalculateCommand.Execute(null);
         var deadline = DateTime.UtcNow.AddSeconds(5);
         while (vm.IsBusy && DateTime.UtcNow < deadline) Dispatcher.CurrentDispatcher.Invoke(() => { }, DispatcherPriority.Background);
         Check(!vm.IsBusy && vm.TotalText != "—", "cotação com fixture offline conclui");
+        Check(fake.FocusCount == 1 && fake.BuyQueries.Count == 0, "Total vendendo foca uma vez e consulta somente venda");
         Check(anel.SubtotalText == "68.000" && anel.UnitPriceText == "100,00", "subtotal consolidado usa 680 unidades e média ponderada");
         Check(fake.Queries.Count == fake.Queries.Distinct().Count(), "pesquisas deduplicadas entre equipamentos");
 
@@ -145,10 +174,48 @@ internal static class Program
         anel.Owned = 121;
         Check(vm.TotalText == "—" && anel.UnitPriceText == "—", "editar estoque invalida cotação anterior");
 
-        vm.SwitchCategory("sagrado"); vm.SwitchCategory("milenar");
+        Check(vm.Categories.Select(c => c.Name).SequenceEqual(new[] { "UP 2", "UP 3" }), "abas renomeadas para UP 2 e UP 3");
+        Check(vm.Equipments.All(e => e.IconImage is not null) && vm.Equipments.Single(e => e.Id == "bota").IconItemId == 59953,
+            "quatro ícones originais UP 2 carregam como recursos");
+        vm.SwitchCategory("sagrado");
+        var up3Anel = vm.MaterialRows.Single(r => r.MaterialId == "anel_crepusculo");
+        Check(up3Anel.Owned == 0 && up3Anel.Needed == 800, "UP 3 tem estoque independente de UP 2");
+        up3Anel.Owned = 77;
+        Check(vm.Equipments.All(e => e.IconImage is not null) && vm.Equipments.Single(e => e.Id == "bota").IconItemId == 59954,
+            "ícones mudam automaticamente para UP 3");
+        window.UpdateLayout(); Dispatcher.CurrentDispatcher.Invoke(() => { }, DispatcherPriority.ContextIdle); window.UpdateLayout();
+        var up3Shot = new RenderTargetBitmap((int)window.ActualWidth, (int)window.ActualHeight, 96, 96, PixelFormats.Pbgra32);
+        up3Shot.Render(window);
+        using (var stream = new FileStream(Path.ChangeExtension(output, ".up3.png"), FileMode.CreateNew))
+        { var png = new PngBitmapEncoder(); png.Frames.Add(BitmapFrame.Create(up3Shot)); png.Save(stream); }
+        vm.SwitchCategory("milenar");
         Check(vm.MaterialRows.Single(r => r.MaterialId == "anel_crepusculo").Owned == 121 && vm.Equipments.Count(e => e.IsSelected) == 2 &&
               vm.ActiveViewTitle == "Materiais: Bota",
             "troca de categoria preserva inventário, seleção e aba ativa");
+        vm.SwitchCategory("sagrado");
+        Check(vm.MaterialRows.Single(r => r.MaterialId == "anel_crepusculo").Owned == 77, "retorno ao UP 3 preserva 77 próprios");
+        vm.SwitchCategory("milenar");
+        anel = vm.MaterialRows.Single(r => r.MaterialId == "anel_crepusculo");
+        anel.Owned = 120;
+        vm.ActivateSummaryCommand.Execute(null);
+        var modeBox = (ComboBox)window.FindName("QuoteModeComboBox");
+        modeBox.SelectedItem = vm.QuoteModes[0];
+        Check(vm.SelectedQuoteMode.Mode == QuoteMode.LowestPrice && vm.TotalText == "—", "dropdown altera modalidade e invalida preços antigos");
+        var sellingBefore = fake.Queries.Count;
+        vm.CalculateCommand.Execute(null);
+        deadline = DateTime.UtcNow.AddSeconds(5);
+        while (vm.IsBusy && DateTime.UtcNow < deadline) Dispatcher.CurrentDispatcher.Invoke(() => { }, DispatcherPriority.Background);
+        Check(anel.SubtotalText == "1.496.000" && anel.UnitPriceText == "2.200,00", "resumo iguala maior comprador válido após filtro MAD");
+        Check(fake.Queries.Count == sellingBefore && fake.BuyQueries.Count > 0 && fake.FocusCount == 2, "menor compra foca uma vez sem consultar venda desnecessariamente");
+        vm.ActivateEquipmentCommand.Execute("bota");
+        Check(anel.SubtotalText == "616.000" && anel.QuoteTooltip!.Contains("MAD") && anel.QuoteTooltip.Contains("maior") && vm.QuoteModeHelp.Contains("maior"),
+            "filtro de mediana/MAD se aplica à peça e aparece nos tooltips");
+        modeBox.SelectedItem = vm.QuoteModes[1];
+        Check(anel.SubtotalText == "—", "trocar modalidade limpa cotação individual anterior");
+        anel.Owned = 900;
+        vm.ActivateSummaryCommand.Execute(null);
+        Check(anel.Needed == 800 && anel.Owned == 900 && anel.Missing == 400, "Resumo preserva falta da Luva mesmo com excesso na Bota");
+        vm.ActivateEquipmentCommand.Execute("bota"); anel.Owned = 121;
 
         vm.HideUnused = false; Check(vm.VisibleMaterialRows.Cast<object>().Count() == 10, "filtro pode mostrar todos os materiais");
         vm.ActivateSummaryCommand.Execute(null);

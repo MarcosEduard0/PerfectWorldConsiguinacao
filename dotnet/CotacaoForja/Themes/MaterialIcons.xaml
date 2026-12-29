@@ -31,4 +31,12 @@
     <BitmapImage x:Key="ItemIcon200886" UriSource="/CotacaoForja;component/Assets/Items/200886.png" CacheOption="OnLoad" />
     <BitmapImage x:Key="ItemIcon200887" UriSource="/CotacaoForja;component/Assets/Items/200887.png" CacheOption="OnLoad" />
     <BitmapImage x:Key="ItemIcon200888" UriSource="/CotacaoForja;component/Assets/Items/200888.png" CacheOption="OnLoad" />
+    <BitmapImage x:Key="ItemIcon59933" UriSource="/CotacaoForja;component/Assets/Items/59933.png" CacheOption="OnLoad" />
+    <BitmapImage x:Key="ItemIcon59944" UriSource="/CotacaoForja;component/Assets/Items/59944.png" CacheOption="OnLoad" />
+    <BitmapImage x:Key="ItemIcon59953" UriSource="/CotacaoForja;component/Assets/Items/59953.png" CacheOption="OnLoad" />
+    <BitmapImage x:Key="ItemIcon59962" UriSource="/CotacaoForja;component/Assets/Items/59962.png" CacheOption="OnLoad" />
+    <BitmapImage x:Key="ItemIcon59934" UriSource="/CotacaoForja;component/Assets/Items/59934.png" CacheOption="OnLoad" />
+    <BitmapImage x:Key="ItemIcon59945" UriSource="/CotacaoForja;component/Assets/Items/59945.png" CacheOption="OnLoad" />
+    <BitmapImage x:Key="ItemIcon59954" UriSource="/CotacaoForja;component/Assets/Items/59954.png" CacheOption="OnLoad" />
+    <BitmapImage x:Key="ItemIcon59963" UriSource="/CotacaoForja;component/Assets/Items/59963.png" CacheOption="OnLoad" />
 </ResourceDictionary>

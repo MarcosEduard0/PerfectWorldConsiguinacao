@@ -5,7 +5,7 @@ using CotacaoForja.Core.State;
 
 namespace CotacaoForja.Tests;
 
-internal static class Program
+internal static partial class Program
 {
     private sealed class FakeMarketClient : IMarketClient
     {
@@ -13,6 +13,33 @@ internal static class Program
         public Dictionary<string, MarketSnapshot> Snapshots { get; } = new(StringComparer.OrdinalIgnoreCase);
         public List<string> QueriedMaterialIds { get; } = new();
         public int? SelectedProcessId { get; private set; }
+        public Dictionary<string, MarketSnapshot> BuySnapshots { get; } = new(StringComparer.OrdinalIgnoreCase);
+        public List<string> BuyQueries { get; } = new();
+        public List<string> Events { get; } = new();
+        public bool FocusFails { get; set; }
+        public bool OpenSucceeds { get; set; }
+        public bool OpenTimesOut { get; set; }
+        public int OpenCount { get; private set; }
+        public Task<SearchWindowStatus> EnsureConsignmentOpenAsync(CancellationToken ct)
+        {
+            ct.ThrowIfCancellationRequested(); OpenCount++; Events.Add("open");
+            if (OpenTimesOut) throw new TimeoutException("Abertura incerta");
+            if (OpenSucceeds) Status = Status with { IsSearchWindowOpen = true };
+            return Task.FromResult(Status);
+        }
+        public Task FocusSelectedClientAsync(CancellationToken cancellationToken)
+        {
+            cancellationToken.ThrowIfCancellationRequested(); Events.Add("focus");
+            if (FocusFails) throw new InvalidOperationException("Foco indisponível");
+            return Task.CompletedTask;
+        }
+        public Task<MarketSnapshot> QueryBuyOffersAsync(MaterialDefinition material, CancellationToken cancellationToken)
+        {
+            BuyQueries.Add(material.Id); Events.Add("buy:" + material.Id);
+            return Task.FromResult(BuySnapshots.GetValueOrDefault(material.Id) ??
+                new MarketSnapshot(material.SearchQuery, material.ExpectedOfferName, "comprando", DateTimeOffset.UtcNow,
+                    Array.Empty<MarketOffer>(), "Fixture vazia"));
+        }
 
         public Task<IReadOnlyList<ClientProcessOption>> ListClientsAsync(CancellationToken cancellationToken) =>
             Task.FromResult<IReadOnlyList<ClientProcessOption>>(Array.Empty<ClientProcessOption>());
@@ -20,12 +47,13 @@ internal static class Program
         public void SelectClient(int? processId, ulong? creationFileTime = null) =>
             SelectedProcessId = processId;
 
-        public Task<SearchWindowStatus> CheckSearchWindowStatusAsync(CancellationToken cancellationToken) =>
-            Task.FromResult(Status);
+        public Task<SearchWindowStatus> CheckSearchWindowStatusAsync(CancellationToken cancellationToken)
+        { Events.Add("status"); return Task.FromResult(Status); }
 
         public Task<MarketSnapshot> QuerySellOffersAsync(MaterialDefinition material, CancellationToken cancellationToken)
         {
             QueriedMaterialIds.Add(material.Id);
+            Events.Add("sell:" + material.Id);
             if (!Snapshots.TryGetValue(material.Id, out var snap))
                 throw new InvalidOperationException($"Snapshot não configurado para {material.Id}");
             return Task.FromResult(snap);
@@ -65,6 +93,7 @@ internal static class Program
         Run("GitHub latest release parser reads the installable exe asset", TestGitHubReleaseParserInstallableAsset);
         Run("Self-update helpers parse SHA-256 and gate the published exe", TestAppSelfUpdateHelpers);
 
+        await RunImprovementTests();
         Console.WriteLine($"OK: {_passed} testes passaram.");
         return 0;
     }

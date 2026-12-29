@@ -38,6 +38,17 @@ public static class BetaBuildProfile
     public const ulong ShopDialogVTableRva = 0x14A2E18;
     public const string ShopListDialogName = "Win_ShopList";
     public const ulong ShopListDialogVTableRva = 0x14A3690;
+    // Menu observado no cliente normal em 27/12; tipo/nome/pai/visibilidade validados em runtime.
+    public static readonly string[] MainMenuDialogNames = ["Win_Main4", "Win_Main4b"];
+    public const ulong MainMenuDialogVTableRva = 0x14DFCD8;
+    // RTTI CDlgSystem no hash normal: evidencias/menu-funcao/rtti.json.
+    public static readonly string[] FunctionMenuRootNames = ["Win_Main", "Win_Mainb"];
+    public const ulong FunctionMenuRootVTableRva = 0x14DF6A8;
+    public const string ExpandFunctionMenuButton = "Btn_Function";
+    public const ulong StillImageButtonVTableRva = 0x1656320;
+    public const ulong DialogNamePtrOffset = 0x80;
+    public const string OpenConsignmentButton = "Btn_OfflineShop";
+    public const string BackToShopListButton = "Btn_Back";
 
     // Campos do diálogo.
     public const ulong DialogVisibleOffset = 0xD8;

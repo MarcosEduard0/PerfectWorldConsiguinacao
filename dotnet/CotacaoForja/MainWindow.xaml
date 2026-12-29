@@ -3,7 +3,7 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:shell="clr-namespace:System.Windows.Shell;assembly=PresentationFramework"
         xmlns:controls="clr-namespace:CotacaoForja.Controls"
-        Title="Cotação de Forja" Width="1340" Height="780" MinWidth="1240" MinHeight="740" Language="pt-BR"
+        Title="Cotação de Forja" Width="1340" Height="820" MinWidth="1240" MinHeight="800" Language="pt-BR"
         Icon="/CotacaoForja;component/consiguinacao.ico"
         WindowStartupLocation="CenterScreen" WindowStyle="None"
         Background="{DynamicResource BgWindowBrush}" Foreground="{DynamicResource TextPrimaryBrush}" FontFamily="Segoe UI" FontSize="13">
@@ -73,7 +73,7 @@
                     <Grid.ColumnDefinitions><ColumnDefinition Width="260"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
                     <Border BorderBrush="{DynamicResource BorderSubtleBrush}" BorderThickness="0,0,1,0" Background="{DynamicResource BgSidebarBrush}" CornerRadius="10,0,0,10">
                         <Grid Margin="20,20,20,24">
-                            <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+                            <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
                             <!-- Seletor compacto de conta online + botão discreto de tema -->
                             <Grid Grid.Row="0" Margin="0,0,0,18">
                                 <Grid.ColumnDefinitions>
@@ -139,8 +139,18 @@
                                 </Button>
                             </Grid>
 
-                            <TextBlock Grid.Row="1" Text="Equipamentos" FontSize="19" FontWeight="SemiBold" Margin="0,0,0,16"/>
-                            <ItemsControl Grid.Row="2" ItemsSource="{Binding Equipments}">
+                            <Grid Grid.Row="1" Margin="0,0,0,18">
+                                <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                <ComboBox x:Name="QuoteModeComboBox" ItemsSource="{Binding QuoteModes}" SelectedItem="{Binding SelectedQuoteMode, Mode=TwoWay}"
+                                          DisplayMemberPath="Name" Height="32" ToolTip="Modalidade de cotação">
+                                    <ComboBox.Style><Style TargetType="ComboBox" BasedOn="{StaticResource {x:Type ComboBox}}"><Style.Triggers><DataTrigger Binding="{Binding IsBusy}" Value="True"><Setter Property="IsEnabled" Value="False"/></DataTrigger></Style.Triggers></Style></ComboBox.Style>
+                                </ComboBox>
+                                <TextBlock Grid.Column="1" Text="ⓘ" FontSize="17" Margin="9,0,0,0" VerticalAlignment="Center" Foreground="{DynamicResource TextSecondaryBrush}">
+                                    <TextBlock.ToolTip><ToolTip MaxWidth="380"><TextBlock Text="{Binding QuoteModeHelp}" TextWrapping="Wrap"/></ToolTip></TextBlock.ToolTip>
+                                </TextBlock>
+                            </Grid>
+                            <TextBlock Grid.Row="2" Text="Equipamentos" FontSize="19" FontWeight="SemiBold" Margin="0,0,0,16"/>
+                            <ItemsControl Grid.Row="3" ItemsSource="{Binding Equipments}">
                                 <ItemsControl.Style><Style TargetType="ItemsControl"><Style.Triggers><DataTrigger Binding="{Binding IsBusy}" Value="True"><Setter Property="IsEnabled" Value="False"/></DataTrigger></Style.Triggers></Style></ItemsControl.Style>
                                 <ItemsControl.ItemTemplate><DataTemplate>
                                     <Border Margin="0,0,0,9" CornerRadius="7" BorderThickness="1" Cursor="Hand"
@@ -164,8 +174,8 @@
                                             <CheckBox Grid.Column="0" IsChecked="{Binding IsSelected, Mode=TwoWay}"
                                                       VerticalAlignment="Center" Margin="12,0,6,0"
                                                       ToolTip="Incluir ou excluir do cálculo total"/>
-                                            <StackPanel Grid.Column="1" Orientation="Horizontal" Margin="2,13,10,13" VerticalAlignment="Center" Background="Transparent">
-                                                <Viewbox Width="24" Height="28" Margin="0,0,10,0"><Path Data="{Binding IconGeometry}" Fill="{DynamicResource EquipmentIconBrush}"/></Viewbox>
+                                            <StackPanel Grid.Column="1" Orientation="Horizontal" Margin="2,9,10,9" VerticalAlignment="Center" Background="Transparent">
+                                                <Image Source="{Binding IconImage}" Width="28" Height="28" Margin="0,0,10,0" RenderOptions.BitmapScalingMode="HighQuality"/>
                                                 <StackPanel>
                                                     <TextBlock Text="{Binding Name}" FontWeight="SemiBold" FontSize="14"/>
                                                     <TextBlock Text="{Binding EstimateText, StringFormat='Estimativa: {0}'}" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="11" Margin="0,3,0,0"/>
@@ -175,7 +185,7 @@
                                     </Border>
                                 </DataTemplate></ItemsControl.ItemTemplate>
                             </ItemsControl>
-                            <Border Grid.Row="3" VerticalAlignment="Top" Margin="0,4,0,0" CornerRadius="7" BorderThickness="1" Cursor="Hand"
+                            <Border Grid.Row="4" VerticalAlignment="Top" Margin="0,4,0,0" CornerRadius="7" BorderThickness="1" Cursor="Hand"
                                     MouseLeftButtonDown="OnSummaryCardMouseLeftButtonDown"
                                     ToolTip="Ver lista consolidada de compras de todos os equipamentos marcados">
                                 <Border.Style><Style TargetType="Border">
@@ -198,7 +208,7 @@
                                     </StackPanel>
                                 </Grid>
                             </Border>
-                            <ItemsControl Grid.Row="4" ItemsSource="{Binding Categories}" Margin="0,18,0,0">
+                            <ItemsControl Grid.Row="5" ItemsSource="{Binding Categories}" Margin="0,18,0,0">
                                 <ItemsControl.Style><Style TargetType="ItemsControl"><Style.Triggers><DataTrigger Binding="{Binding IsBusy}" Value="True"><Setter Property="IsEnabled" Value="False"/></DataTrigger></Style.Triggers></Style></ItemsControl.Style>
                                 <ItemsControl.ItemsPanel><ItemsPanelTemplate><UniformGrid Rows="1"/></ItemsPanelTemplate></ItemsControl.ItemsPanel>
                                 <ItemsControl.ItemTemplate><DataTemplate>
@@ -250,7 +260,13 @@
                                     </DataTemplate></DataGridTemplateColumn.CellTemplate></DataGridTemplateColumn>
                                     <DataGridTextColumn Header="Necessário" Binding="{Binding Needed, StringFormat=N0}" Width="94"/>
                                     <DataGridTemplateColumn Header="Já Possuo" Width="112"><DataGridTemplateColumn.CellTemplate><DataTemplate>
-                                        <controls:NumericSpinner Width="86" Height="32" Value="{Binding Owned, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" HorizontalAlignment="Left" ToolTip="Estoque compartilhado entre os equipamentos selecionados"/>
+                                        <Grid>
+                                            <controls:NumericSpinner Width="86" Height="32" Value="{Binding Owned, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" HorizontalAlignment="Left"
+                                                Visibility="{Binding IsOwnedEditable, Converter={StaticResource BoolToVisibility}}" ToolTip="Quantidade atribuída somente a este equipamento e UP"/>
+                                            <TextBlock Text="{Binding Owned, StringFormat=N0}" VerticalAlignment="Center"
+                                                Visibility="{Binding IsOwnedReadOnly, Converter={StaticResource BoolToVisibility}}"
+                                                ToolTip="Soma dos estoques das peças marcadas. Edite na peça correspondente; sobras não são transferidas."/>
+                                        </Grid>
                                     </DataTemplate></DataGridTemplateColumn.CellTemplate></DataGridTemplateColumn>
                                     <DataGridTemplateColumn Header="Falta Comprar" Width="136"><DataGridTemplateColumn.CellTemplate><DataTemplate>
                                         <TextBlock Text="{Binding MissingText}"><TextBlock.Style><Style TargetType="TextBlock"><Setter Property="Foreground" Value="{DynamicResource TextBodyBrush}"/><Style.Triggers><DataTrigger Binding="{Binding IsComplete}" Value="True"><Setter Property="Foreground" Value="{DynamicResource TextCompleteBrush}"/></DataTrigger></Style.Triggers></Style></TextBlock.Style></TextBlock>
