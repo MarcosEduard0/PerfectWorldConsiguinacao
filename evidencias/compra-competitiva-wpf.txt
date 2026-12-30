@@ -1,0 +1,55 @@
+PASS receita embutida carrega Milenar confirmada
+PASS inicialização carrega o catálogo pelo arquivo ao lado do executável ou pela receita embutida
+PASS título inicial é Materiais: Bota
+PASS dropdown lista nick quando disponível e PID como fallback
+PASS cliente com janela aberta é vinculado inicialmente
+PASS Bota inicia como aba ativa
+PASS Bota mostra só 4 materiais usados
+PASS necessidade inicial correta
+PASS nenhum preço fictício na interface inicial
+PASS tag de versão atual aparece na barra de título
+PASS pill de nova versão permanece oculta sem atualização
+PASS Cotação mais baixa inicia selecionada por padrão
+PASS digitação e seta atualizam estoque e preservam binding
+PASS campo numérico respeita largura para seis dígitos
+PASS estoque edita falta e conclusão imediatamente
+PASS marcar checkbox da Luva mantém Bota como aba ativa
+PASS marcar checkbox não mistura materiais na tabela individual
+PASS clicar no card da Luva troca aba ativa
+PASS Luva inicia zerada, sem herdar estoque da Bota
+PASS retorno à Bota preserva estoque próprio
+PASS Peitoral inicia sem anéis atribuídos à Bota
+PASS retorno à Luva preserva estoque próprio
+PASS Luva mostra somente materiais da Luva
+PASS Resumo do Set ativa visão consolidada
+PASS Resumo do Set soma peças marcadas sem duplicar estoque
+PASS Resumo é somente leitura e não redistribui estoque
+PASS navegar, editar estoque e seleção não dispara pesquisa
+PASS cotação com fixture offline conclui
+PASS Total vendendo foca uma vez e consulta somente venda
+PASS subtotal consolidado usa 680 unidades e média ponderada
+PASS pesquisas deduplicadas entre equipamentos
+PASS visão individual mostra alocação da Bota após cotação
+PASS editar estoque invalida cotação anterior
+PASS abas renomeadas para UP 2 e UP 3
+PASS quatro ícones originais UP 2 carregam como recursos
+PASS UP 3 tem estoque independente de UP 2
+PASS ícones mudam automaticamente para UP 3
+PASS troca de categoria preserva inventário, seleção e aba ativa
+PASS retorno ao UP 3 preserva 77 próprios
+PASS dropdown altera modalidade e invalida preços antigos
+PASS resumo iguala maior comprador válido após filtro MAD
+PASS menor compra foca uma vez sem consultar venda desnecessariamente
+PASS filtro de mediana/MAD se aplica à peça e aparece nos tooltips
+PASS trocar modalidade limpa cotação individual anterior
+PASS Resumo preserva falta da Luva mesmo com excesso na Bota
+PASS filtro pode mostrar todos os materiais
+PASS Resumo do Set com seleção vazia limpa a tabela
+PASS Resumo do Set completo mostra dez materiais e progresso válido
+PASS tema claro é o padrão inicial
+PASS botão de tema alterna para modo escuro
+PASS botão de tema retorna para modo claro
+PASS pill discreta anuncia a nova versão disponível
+PASS modal da atualização mostra as notas da versão
+PASS harness sem exe publicado mantém o fallback da página da release
+PASS modal de atualização pode ser fechado

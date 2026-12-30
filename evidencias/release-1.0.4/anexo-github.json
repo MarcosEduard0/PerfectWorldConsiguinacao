@@ -1,0 +1,11 @@
+{
+  "Tag": "v1.0.4",
+  "ProductVersion": "1.0.4",
+  "Bytes": 134731819,
+  "SHA256": "5e72fec23c646b951a2598c9a7cb853f1d606bccd0432cf9e1952ea428cc2a2d",
+  "ChecksumMatches": true,
+  "ApiDigestMatches": true,
+  "RequiresAdministrator": true,
+  "DownloadedExe": "C:\\Users\\Marcos Eduardo\\Desktop\\Programas PW\\Projetos\\PerfectWorldConsiguinacao\\dotnet\\validacao-publicacao\\release-1.0.4-github\\CotacaoForja.exe",
+  "Executed": false
+}

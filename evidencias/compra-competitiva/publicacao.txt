@@ -1,0 +1,7 @@
+
+Executable        : C:\Users\Marcos Eduardo\Desktop\Programas PW\Projetos\PerfectWorldConsiguinacao\dotnet\validacao-publicacao\compra-competitiva-20261229\CotacaoForja.exe
+SizeBytes         : 134731819
+SHA256            : 95AA2E6F4952664777B83C4AC1F37583FE28D2F2675E1BAE0792517410673DF3
+RuntimeIdentifier : win-x64
+Validation        : Publicacao autocontida com um unico arquivo; execucao ainda nao validada.
+

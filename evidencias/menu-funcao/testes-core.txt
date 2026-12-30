@@ -1,0 +1,65 @@
+[PASS] CalculateMissing clamps cleanly
+[PASS] Shared offer pool avoids double counting across equipments
+[PASS] Crafting fee added per selected equipment
+[PASS] Insufficient offers mark quote as Incomplete
+[PASS] Null quantity offers are never silently assumed as 1
+[PASS] WorkspaceState preserves state independently per category
+[PASS] GetDistinctMaterialsToQuery deduplicates and skips satisfied items
+[PASS] Coordinator checks closed window before querying
+[PASS] Coordinator blocks unconfirmed category data
+[PASS] Coordinator deduplicates queries and reports progress
+[PASS] App Data/receitas.json loads cleanly
+[PASS] ClientProcessOption DisplayText uses nick or PID fallback
+[PASS] Ten wheels need one hundred fragments
+[PASS] Fragments from separate offers form complete groups
+[PASS] Incomplete fragment groups do not create fractional wheels
+[PASS] Ready wheels and fragments compete by real marginal cost
+[PASS] Ready wheel wins when cheaper than ten fragments
+[PASS] Converted stock is shared across equipments
+[PASS] Owned wheels reduce fragment purchases
+[PASS] Page collection preserves exact names and repeated valid lots
+[PASS] Conversion ratio must be valid
+[PASS] Consolidated inventory is consumed once across selected pieces
+[PASS] Excess consolidated inventory never becomes a negative missing quantity
+[PASS] App version parser accepts tags and rejects prereleases
+[PASS] GitHub latest release parser detects a newer stable tag
+[PASS] GitHub latest release parser ignores current, draft and invalid payloads
+[PASS] GitHub latest release parser reads the installable exe asset
+[PASS] Self-update helpers parse SHA-256 and gate the published exe
+[PASS] Inventário por peça e UP é independente
+[PASS] Resumo soma faltas por peça sem transferir excesso e sem duplicar IDs
+[PASS] Preço fixo ignora quantidade nula e usa menor preço
+[PASS] Preço fixo respeita razão de conversão sem limitar quantidade
+[PASS] Total vendendo recusa ofertas de Comprando
+[PASS] Comprando combina páginas mistas e mantém somente nomes exatos
+[PASS] Ambas modalidades sinalizam ausência de ofertas
+[PASS] Menor compra tem precedência, com foco antes da consulta
+[PASS] Sem compras usa menor venda sem limitar estoque
+[PASS] Total vendendo não consulta Comprando
+[PASS] Falha de foco interrompe antes das pesquisas
+[PASS] Cancelamento interrompe antes do foco
+[PASS] Coordenador rejeita aba incorreta sem simular preços
+[PASS] Catálogo mantém IDs internos e mapeia os oito equipamentos
+[PASS] MAD remove extremos baixos e altos sem piso monetário
+[PASS] Coordenador e cálculo usam o mesmo filtro MAD
+[PASS] Sem anúncios dos dois lados a cotação fica incompleta
+[PASS] MAD separa distribuições de materiais e fragmentos
+[PASS] MAD zero trata preços repetidos sem dividir por zero
+[PASS] Mediana par usa os dois valores centrais
+[PASS] Uma ou duas ofertas não permitem identificar outlier isolado
+[PASS] Corte MAD aceita score 3,5 e rejeita acima
+[PASS] Distribuição real da Lâmina descarta 1 com MAD logarítmico
+[PASS] Filtro alcança todos os materiais de UP 2 e UP 3
+[PASS] Janela fechada abre uma vez antes de pesquisar
+[PASS] Abertura incerta interrompe sem repetir ou pesquisar
+[PASS] Consignação já aberta não recebe clique de abertura
+[PASS] Função recolhida expande antes de abrir a loja
+[PASS] Função expandida não é recolhida ao abrir a loja
+[PASS] Loja aberta não recebe nenhum clique no fluxo
+[PASS] Expansão incerta interrompe sem clicar na loja
+[PASS] Abertura incerta não repete o clique na loja
+[PASS] Abertura externa durante expansão evita segundo clique
+[PASS] Menu recolhido após espera interrompe a sequência
+[PASS] Cancelamento inicial evita cliques de abertura
+[PASS] Cancelamento após expansão evita clique na loja
+OK: 64 testes passaram.

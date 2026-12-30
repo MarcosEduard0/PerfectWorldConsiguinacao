@@ -1,0 +1,136 @@
+{
+  "elements_sha256": "641a07df6529a57cf31faf2cc9fa312ee8d4c6a53ad3a614f7c358d63f82f010",
+  "atlases": {
+    "C:\\Users\\Marcos Eduardo\\Desktop\\Programas PW\\Codigos PW\\sufaces\\iconlist_ivtrm.dds": "394ea76d967a2d5af74baf77b0cdf4338eb2640cc2e088eff7361604cc7538fb"
+  },
+  "items": [
+    {
+      "category": "milenar",
+      "equipment": "peitoral",
+      "id": 59933,
+      "nome": "★★Túnica do Arcanjo da Justiça",
+      "icone": "217法甲.dds",
+      "lista": "NEW_ARMOR_ESSENCE",
+      "atlas": "C:\\Users\\Marcos Eduardo\\Desktop\\Programas PW\\Codigos PW\\sufaces\\iconlist_ivtrm.dds",
+      "rectangle": [
+        3776,
+        704,
+        3808,
+        736
+      ],
+      "pixel_sha256": "99ed01d8016b5bc166a175ab08e82bb0b2da0ef7c0ad5d6282370fadd44afef4"
+    },
+    {
+      "category": "milenar",
+      "equipment": "calca",
+      "id": 59944,
+      "nome": "★★Manta do Arcanjo da Justiça",
+      "icone": "217法腿.dds",
+      "lista": "NEW_ARMOR_ESSENCE",
+      "atlas": "C:\\Users\\Marcos Eduardo\\Desktop\\Programas PW\\Codigos PW\\sufaces\\iconlist_ivtrm.dds",
+      "rectangle": [
+        3840,
+        704,
+        3872,
+        736
+      ],
+      "pixel_sha256": "22f08ec95a04803c0c1e5320d765aa2a9f751a0b23e7bb1fa944c0dc1c72013f"
+    },
+    {
+      "category": "milenar",
+      "equipment": "bota",
+      "id": 59953,
+      "nome": "★★Botas do Arcanjo da Justiça",
+      "icone": "217法靴.dds",
+      "lista": "NEW_ARMOR_ESSENCE",
+      "atlas": "C:\\Users\\Marcos Eduardo\\Desktop\\Programas PW\\Codigos PW\\sufaces\\iconlist_ivtrm.dds",
+      "rectangle": [
+        3872,
+        704,
+        3904,
+        736
+      ],
+      "pixel_sha256": "e05ba6a51f4f62710c58b2dc9c7ebbe80368b7a908dd48bb1ea3a3f2872b5a0e"
+    },
+    {
+      "category": "milenar",
+      "equipment": "luva",
+      "id": 59962,
+      "nome": "★★Mangas do Arcanjo da Justiça",
+      "icone": "217法腕.dds",
+      "lista": "NEW_ARMOR_ESSENCE",
+      "atlas": "C:\\Users\\Marcos Eduardo\\Desktop\\Programas PW\\Codigos PW\\sufaces\\iconlist_ivtrm.dds",
+      "rectangle": [
+        3808,
+        704,
+        3840,
+        736
+      ],
+      "pixel_sha256": "b4064af1bf8522c97ff13f3e2e563e62a0d0375ee3aec7fd8c73e8b178d4669c"
+    },
+    {
+      "category": "sagrado",
+      "equipment": "peitoral",
+      "id": 59934,
+      "nome": "★★★Túnica do Arcanjo da Justiça",
+      "icone": "317法甲.dds",
+      "lista": "NEW_ARMOR_ESSENCE",
+      "atlas": "C:\\Users\\Marcos Eduardo\\Desktop\\Programas PW\\Codigos PW\\sufaces\\iconlist_ivtrm.dds",
+      "rectangle": [
+        1600,
+        800,
+        1632,
+        832
+      ],
+      "pixel_sha256": "b46276b32565a3d7e366cffa8d3bd7209d626f1a9ad3491c83d065cddca341be"
+    },
+    {
+      "category": "sagrado",
+      "equipment": "calca",
+      "id": 59945,
+      "nome": "★★★Manta do Arcanjo da Justiça",
+      "icone": "317法腿.dds",
+      "lista": "NEW_ARMOR_ESSENCE",
+      "atlas": "C:\\Users\\Marcos Eduardo\\Desktop\\Programas PW\\Codigos PW\\sufaces\\iconlist_ivtrm.dds",
+      "rectangle": [
+        1664,
+        800,
+        1696,
+        832
+      ],
+      "pixel_sha256": "bf29fd47e122e0ea7487bbc8a18a1b5514efdd3205183628d99b0ca6e82cc742"
+    },
+    {
+      "category": "sagrado",
+      "equipment": "bota",
+      "id": 59954,
+      "nome": "★★★Botas do Arcanjo da Justiça",
+      "icone": "317法靴.dds",
+      "lista": "NEW_ARMOR_ESSENCE",
+      "atlas": "C:\\Users\\Marcos Eduardo\\Desktop\\Programas PW\\Codigos PW\\sufaces\\iconlist_ivtrm.dds",
+      "rectangle": [
+        1696,
+        800,
+        1728,
+        832
+      ],
+      "pixel_sha256": "2fbd8bb4346cd512c6c4fb653327a2919c2e31360e20625ead3c4c7d05039b85"
+    },
+    {
+      "category": "sagrado",
+      "equipment": "luva",
+      "id": 59963,
+      "nome": "★★★Mangas do Arcanjo da Justiça",
+      "icone": "317法腕.dds",
+      "lista": "NEW_ARMOR_ESSENCE",
+      "atlas": "C:\\Users\\Marcos Eduardo\\Desktop\\Programas PW\\Codigos PW\\sufaces\\iconlist_ivtrm.dds",
+      "rectangle": [
+        1632,
+        800,
+        1664,
+        832
+      ],
+      "pixel_sha256": "4514aa0595167d706647f5bd1fd9c91636cea72d4c0e65996d7bbb3d046a7226"
+    }
+  ]
+}

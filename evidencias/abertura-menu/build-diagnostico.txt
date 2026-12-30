@@ -1,0 +1,13 @@
+  Determinando os projetos a serem restaurados...
+  C:\Users\Marcos Eduardo\Desktop\Programas PW\Projetos\PerfectWorldConsiguinacao\dotnet\CotacaoForja.GameClient\CotacaoForja.GameClient.csproj restaurado (em 2 ms).
+  C:\Users\Marcos Eduardo\Desktop\Programas PW\Projetos\PerfectWorldConsiguinacao\dotnet\CotacaoForja.Core\CotacaoForja.Core.csproj restaurado (em 2 ms).
+  1 de 3 projetos estão atualizados para restauração.
+  CotacaoForja.Core -> C:\Users\Marcos Eduardo\Desktop\Programas PW\Projetos\PerfectWorldConsiguinacao\dotnet\CotacaoForja.Core\bin\x64\Diagnostico\net9.0\CotacaoForja.Core.dll
+  CotacaoForja.GameClient -> C:\Users\Marcos Eduardo\Desktop\Programas PW\Projetos\PerfectWorldConsiguinacao\dotnet\CotacaoForja.GameClient\bin\x64\Diagnostico\net9.0-windows\CotacaoForja.GameClient.dll
+  DiagnosticoLeitura -> C:\Users\Marcos Eduardo\Desktop\Programas PW\Projetos\PerfectWorldConsiguinacao\ferramentas\DiagnosticoLeitura\bin\x64\Diagnostico\net9.0-windows\DiagnosticoLeitura.dll
+
+Compilação com êxito.
+    0 Aviso(s)
+    0 Erro(s)
+
+Tempo Decorrido 00:00:01.57

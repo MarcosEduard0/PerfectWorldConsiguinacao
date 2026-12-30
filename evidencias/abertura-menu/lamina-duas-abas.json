@@ -1,0 +1,10 @@
+{
+  "success": false,
+  "capturedUtc": "2026-12-27T23:51:15.3169675+00:00",
+  "pid": 20888,
+  "Id": "lamina_demoniaca",
+  "ExpectedOfferName": "L\u00E2mina Demon\u00EDaca Bruta",
+  "errorType": "InvalidOperationException",
+  "error": "Controle \u0027Rdo_Sell\u0027 indispon\u00EDvel no jogo.",
+  "mechanism": "Navega\u00E7\u00E3o solicitada; resultado interrompido, n\u00E3o reenviar automaticamente."
+}

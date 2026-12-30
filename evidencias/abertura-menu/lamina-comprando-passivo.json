@@ -1,0 +1,76 @@
+{
+  "success": true,
+  "capturedUtc": "2026-12-27T23:53:31.3571079+00:00",
+  "pid": 20888,
+  "Id": "lamina_demoniaca",
+  "ExpectedOfferName": "L\u00E2mina Demon\u00EDaca Bruta",
+  "profileSha256": "1d94b83f312f6c32386e0006d183534d3a687bdc80734d1513c15fef639cd795",
+  "Snapshot": {
+    "SearchText": "L\u00E2mina Demon\u00EDaca",
+    "ExpectedItemName": "L\u00E2mina Demon\u00EDaca Bruta",
+    "Side": "comprando",
+    "CapturedUtc": "2026-12-27T23:53:31.356044+00:00",
+    "Offers": [
+      {
+        "Slot": 1,
+        "ItemName": "L\u00E2mina Demon\u00EDaca Bruta",
+        "UnitPriceCoins": 2060000,
+        "PriceText": "2,060,000",
+        "QuantityText": "90",
+        "QuantityShown": 90,
+        "UnitsPerMaterial": 1,
+        "PageIndex": 0
+      },
+      {
+        "Slot": 2,
+        "ItemName": "L\u00E2mina Demon\u00EDaca Bruta",
+        "UnitPriceCoins": 2030000,
+        "PriceText": "2,030,000",
+        "QuantityText": "166",
+        "QuantityShown": 166,
+        "UnitsPerMaterial": 1,
+        "PageIndex": 0
+      },
+      {
+        "Slot": 3,
+        "ItemName": "L\u00E2mina Demon\u00EDaca Bruta",
+        "UnitPriceCoins": 1440000,
+        "PriceText": "1,440,000",
+        "QuantityText": "100",
+        "QuantityShown": 100,
+        "UnitsPerMaterial": 1,
+        "PageIndex": 0
+      },
+      {
+        "Slot": 4,
+        "ItemName": "L\u00E2mina Demon\u00EDaca Bruta",
+        "UnitPriceCoins": 1430000,
+        "PriceText": "1,430,000",
+        "QuantityText": "98",
+        "QuantityShown": 98,
+        "UnitsPerMaterial": 1,
+        "PageIndex": 0
+      },
+      {
+        "Slot": 5,
+        "ItemName": "L\u00E2mina Demon\u00EDaca Bruta",
+        "UnitPriceCoins": 1,
+        "PriceText": "1",
+        "QuantityText": "9999",
+        "QuantityShown": 9999,
+        "UnitsPerMaterial": 1,
+        "PageIndex": 0
+      }
+    ],
+    "CoverageNote": "P\u00E1gina 1 de 1; captura individual.",
+    "PagesRead": 1,
+    "AllPagesRead": false
+  },
+  "Quote": null,
+  "FinalPaging": {
+    "ManagerAddress": 3602882768,
+    "PageIndex": 0,
+    "PageCount": 1
+  },
+  "mechanism": "OpenProcess(0x1010) \u002B ReadProcessMemory; nenhuma entrada enviada."
+}

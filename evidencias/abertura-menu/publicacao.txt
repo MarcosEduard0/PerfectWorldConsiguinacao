@@ -1,0 +1,7 @@
+
+Executable        : C:\Users\Marcos Eduardo\Desktop\Programas PW\Projetos\PerfectWorldConsiguinacao\dotnet\validacao-publicacao\mad-log-abertura\CotacaoForja.exe
+SizeBytes         : 134724651
+SHA256            : 75F9D0D16A90FFACA281065C1F99A1CBF87A2CDEDE113C706A8D45C044A7D659
+RuntimeIdentifier : win-x64
+Validation        : Publicacao autocontida com um unico arquivo; execucao ainda nao validada.
+

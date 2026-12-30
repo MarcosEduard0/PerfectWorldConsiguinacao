@@ -1,0 +1,305 @@
+{
+  "captured_utc": "2026-12-27T23:48:57.096157+00:00",
+  "before": {
+    "identity": {
+      "pid": 20888,
+      "creation_filetime": 134428133293212005,
+      "image_path": "C:\\Users\\Marcos Eduardo\\Documents\\The Classic PW 1.8.7\\x64\\elementclient_64.exe",
+      "sha256": "1d94b83f312f6c32386e0006d183534d3a687bdc80734d1513c15fef639cd795",
+      "architecture": "AMD64",
+      "base": "0x140000000",
+      "image_size": 31502336,
+      "game": "0x141c43390",
+      "run": "0x1ad6dea0",
+      "host": "0x9c8d4c520",
+      "player_id": 10880,
+      "character_name": "Coitadinho",
+      "ui_state": "0x3d34300",
+      "ui": "0x16994cca0"
+    },
+    "window": {
+      "hwnd": 66914,
+      "minimized": false,
+      "rect": [
+        -8,
+        -31,
+        1928,
+        1040
+      ],
+      "client_size": [
+        1920,
+        1032
+      ]
+    },
+    "dialogs": [
+      {
+        "name": "Win_Main4",
+        "address": "0x165caa6a0",
+        "vtable_rva": "0x14dfcd8",
+        "visible": 1,
+        "x": 1608,
+        "y": 939
+      },
+      {
+        "name": "Win_Main4b",
+        "address": "0x165c45ee0",
+        "vtable_rva": "0x14dfcd8",
+        "visible": 0,
+        "x": 1824,
+        "y": 720
+      },
+      {
+        "name": "Win_ShopList",
+        "address": "0x9d67ed370",
+        "vtable_rva": "0x14a3690",
+        "visible": 0,
+        "x": 1149,
+        "y": 250
+      },
+      {
+        "name": "Win_ShopItemList",
+        "address": "0xd15ab5d0",
+        "vtable_rva": "0x14a2e18",
+        "visible": 0,
+        "x": 1149,
+        "y": 250
+      }
+    ],
+    "menu": [
+      {
+        "parent": {
+          "name": "Win_Main4",
+          "address": "0x165caa6a0",
+          "vtable_rva": "0x14dfcd8",
+          "visible": 1,
+          "x": 1608,
+          "y": 939
+        },
+        "control": {
+          "name": "Btn_OfflineShop",
+          "address": "0x94db6b70",
+          "vtable_rva": "0x1656320",
+          "enabled": 1,
+          "x": 273,
+          "y": 0,
+          "width": 38,
+          "height": 38
+        }
+      },
+      {
+        "parent": {
+          "name": "Win_Main4b",
+          "address": "0x165c45ee0",
+          "vtable_rva": "0x14dfcd8",
+          "visible": 0,
+          "x": 1824,
+          "y": 720
+        },
+        "control": {
+          "name": "Btn_OfflineShop",
+          "address": "0x94db4530",
+          "vtable_rva": "0x1656320",
+          "enabled": 1,
+          "x": 2,
+          "y": 273,
+          "width": 38,
+          "height": 38
+        }
+      }
+    ],
+    "cached_item_list": [
+      {
+        "visible": 0,
+        "query": "Morte do Demônio Ancião",
+        "rows": [
+          {
+            "slot": 1,
+            "name": "Morte do Demônio Ancião Bruto",
+            "price": "24,600,000"
+          },
+          {
+            "slot": 2,
+            "name": "Morte do Demônio Ancião Bruto",
+            "price": "24,500,000"
+          },
+          {
+            "slot": 3,
+            "name": "Morte do Demônio Ancião Bruto",
+            "price": "24,100,000"
+          },
+          {
+            "slot": 4,
+            "name": "Morte do Demônio Ancião Bruto",
+            "price": "24,100,000"
+          },
+          {
+            "slot": 5,
+            "name": "Morte do Demônio Ancião Bruto",
+            "price": "23,900,000"
+          },
+          {
+            "slot": 6,
+            "name": "Morte do Demônio Ancião Bruto",
+            "price": "1"
+          }
+        ],
+        "note": "Dados do objeto, possivelmente em cache quando janela fechada; não é pesquisa nova."
+      }
+    ]
+  },
+  "sent_click": true,
+  "click_target": {
+    "parent": "Win_Main4",
+    "control": "Btn_OfflineShop",
+    "x": 1900,
+    "y": 958
+  },
+  "success": true,
+  "after": {
+    "identity": {
+      "pid": 20888,
+      "creation_filetime": 134428133293212005,
+      "image_path": "C:\\Users\\Marcos Eduardo\\Documents\\The Classic PW 1.8.7\\x64\\elementclient_64.exe",
+      "sha256": "1d94b83f312f6c32386e0006d183534d3a687bdc80734d1513c15fef639cd795",
+      "architecture": "AMD64",
+      "base": "0x140000000",
+      "image_size": 31502336,
+      "game": "0x141c43390",
+      "run": "0x1ad6dea0",
+      "host": "0x9c8d4c520",
+      "player_id": 10880,
+      "character_name": "Coitadinho",
+      "ui_state": "0x3d34300",
+      "ui": "0x16994cca0"
+    },
+    "window": {
+      "hwnd": 66914,
+      "minimized": false,
+      "rect": [
+        -8,
+        -31,
+        1928,
+        1040
+      ],
+      "client_size": [
+        1920,
+        1032
+      ]
+    },
+    "dialogs": [
+      {
+        "name": "Win_Main4",
+        "address": "0x165caa6a0",
+        "vtable_rva": "0x14dfcd8",
+        "visible": 1,
+        "x": 1608,
+        "y": 939
+      },
+      {
+        "name": "Win_Main4b",
+        "address": "0x165c45ee0",
+        "vtable_rva": "0x14dfcd8",
+        "visible": 0,
+        "x": 1824,
+        "y": 720
+      },
+      {
+        "name": "Win_ShopList",
+        "address": "0x9d67ed370",
+        "vtable_rva": "0x14a3690",
+        "visible": 1,
+        "x": 1149,
+        "y": 250
+      },
+      {
+        "name": "Win_ShopItemList",
+        "address": "0xd15ab5d0",
+        "vtable_rva": "0x14a2e18",
+        "visible": 0,
+        "x": 1149,
+        "y": 250
+      }
+    ],
+    "menu": [
+      {
+        "parent": {
+          "name": "Win_Main4",
+          "address": "0x165caa6a0",
+          "vtable_rva": "0x14dfcd8",
+          "visible": 1,
+          "x": 1608,
+          "y": 939
+        },
+        "control": {
+          "name": "Btn_OfflineShop",
+          "address": "0x94db6b70",
+          "vtable_rva": "0x1656320",
+          "enabled": 1,
+          "x": 273,
+          "y": 0,
+          "width": 38,
+          "height": 38
+        }
+      },
+      {
+        "parent": {
+          "name": "Win_Main4b",
+          "address": "0x165c45ee0",
+          "vtable_rva": "0x14dfcd8",
+          "visible": 0,
+          "x": 1824,
+          "y": 720
+        },
+        "control": {
+          "name": "Btn_OfflineShop",
+          "address": "0x94db4530",
+          "vtable_rva": "0x1656320",
+          "enabled": 1,
+          "x": 2,
+          "y": 273,
+          "width": 38,
+          "height": 38
+        }
+      }
+    ],
+    "cached_item_list": [
+      {
+        "visible": 0,
+        "query": "Morte do Demônio Ancião",
+        "rows": [
+          {
+            "slot": 1,
+            "name": "Morte do Demônio Ancião Bruto",
+            "price": "24,600,000"
+          },
+          {
+            "slot": 2,
+            "name": "Morte do Demônio Ancião Bruto",
+            "price": "24,500,000"
+          },
+          {
+            "slot": 3,
+            "name": "Morte do Demônio Ancião Bruto",
+            "price": "24,100,000"
+          },
+          {
+            "slot": 4,
+            "name": "Morte do Demônio Ancião Bruto",
+            "price": "24,100,000"
+          },
+          {
+            "slot": 5,
+            "name": "Morte do Demônio Ancião Bruto",
+            "price": "23,900,000"
+          },
+          {
+            "slot": 6,
+            "name": "Morte do Demônio Ancião Bruto",
+            "price": "1"
+          }
+        ],
+        "note": "Dados do objeto, possivelmente em cache quando janela fechada; não é pesquisa nova."
+      }
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "sha256": "1d94b83f312f6c32386e0006d183534d3a687bdc80734d1513c15fef639cd795",
+  "image_base": "0x140000000",
+  "menus": [
+    {
+      "type": ".?AVCDlgSystem@@",
+      "descriptor_rva": "0x1b74bc0",
+      "matches": [
+        {
+          "col_rva": "0x16ddcc0",
+          "vtable_rva": "0x14df6a8"
+        }
+      ]
+    },
+    {
+      "type": ".?AVCDlgSystem4@@",
+      "descriptor_rva": "0x1b74c68",
+      "matches": [
+        {
+          "col_rva": "0x16ddef0",
+          "vtable_rva": "0x14dfcd8"
+        }
+      ]
+    }
+  ],
+  "note": "RTTI estático; não comprova visibilidade nem cliques no processo atual."
+}

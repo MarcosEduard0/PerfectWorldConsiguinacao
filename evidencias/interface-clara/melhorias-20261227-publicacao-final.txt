@@ -1,0 +1,7 @@
+
+Executable        : C:\Users\Marcos Eduardo\Desktop\Programas PW\Projetos\PerfectWorldConsiguinacao\dotnet\validacao-publicacao\melhorias-20261227-final\CotacaoForja.exe
+SizeBytes         : 134713899
+SHA256            : 7BC6046D84C21D524BEE5AE267233369225CFC20FEE3F1154680472983747BA5
+RuntimeIdentifier : win-x64
+Validation        : Publicacao autocontida com um unico arquivo; execucao ainda nao validada.
+

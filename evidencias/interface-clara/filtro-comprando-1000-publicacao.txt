@@ -1,0 +1,7 @@
+
+Executable        : C:\Users\Marcos Eduardo\Desktop\Programas PW\Projetos\PerfectWorldConsiguinacao\dotnet\validacao-publicacao\filtro-comprando-1000\CotacaoForja.exe
+SizeBytes         : 134717995
+SHA256            : 25027A699C484D1EE3247B0FE6B9B2D5F3370D2B507CE45D1CF1E49E2F92311F
+RuntimeIdentifier : win-x64
+Validation        : Publicacao autocontida com um unico arquivo; execucao ainda nao validada.
+
